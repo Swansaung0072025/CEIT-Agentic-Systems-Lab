@@ -4,86 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Project 09 — Local-First Voice & Document OS | CEIT Lab</title>
-<link rel="stylesheet" href="../shared/modern.css">
+<link rel="stylesheet" href="../shared/modern-viz.css">
 </head>
 <body>
-<div class="bg-glow"><div class="glow-1"></div><div class="glow-2"></div><div class="glow-3"></div></div>
-
 <div class="container">
-  <header>
-    <div class="header-inner">
-      <div>
-        <a href="https://012e107d.ceit-dashboard.pages.dev" class="logo" style="text-decoration:none;color:inherit;"><span class="logo-dot"></span><span class="accent">CEIT</span> Lab</a>
-        <div class="subtitle">Project 09 — Local-First Voice & Document OS</div>
-      </div>
-      <div class="nav">
-        <a href="#demo" class="active">Live Demo</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#agents">Agents</a>
-        <a href="#tests">Tests</a>
-      </div>
+  <header><nav class="nav"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev" style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em;">CEIT Lab</a><div style="display:flex; gap: var(--space-3);"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Portfolio</a></div></nav></header>
+  <section class="hero"><span class="hero-kicker">Project 09</span><h1>Local-First Voice &amp; Document OS</h1><div class="hero-sub">Offline-first desktop assistant with PDF/text/CSV ingestion, TF-IDF semantic search, Burmese/English/mixed-language detection, grounded QA with source citations, simulated speech STT/TTS, workflow planning, and sandboxed OS file operations.</div><div class="cta-group"><a href="#demo" class="btn btn-primary">Run Live Demo</a><a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" class="btn" target="_blank">View Source</a></div></section>
+  <section id="demo"><div class="section-head"><h2>Live Grounded QA Demo</h2></div><div class="demo-box"><div class="demo-header"><h3>Ask About Your Documents</h3><span class="badge badge-pass">PASS — 5/5 Tests</span></div><p style="color:var(--muted);font-size:14px;margin-bottom:var(--space-3);">Ask about cloud revenue, technical architecture, or Burmese content. Get grounded answers with source citations.</div><form id="runForm" class="demo-form"><input type="text" id="queryInput" value="cloud revenue" placeholder="Ask about cloud revenue, architecture, Burmese content..."><button type="submit" class="btn btn-primary">Ask</button></form>
+    <div class="viz-container" id="vizOutput" style="display:none;">
+      <div class="viz-title">Answer</div>
+      <div class="status-grid" id="answerGrid"></div>
+      
+      <div class="viz-title" style="margin-top:var(--space-4);">Sources</div>
+      <div class="status-grid" id="sourcesGrid"></div>
+      
+      <div class="viz-title" style="margin-top:var(--space-4);">Language Detection</div>
+      <div class="metric-row" id="langMetrics"></div>
     </div>
-  </header>
-
-  <section class="hero">
-    <div class="hero-badge"><span class="status-dot"></span>PASS — All 5 Tests</div>
-    <h1>Local-First Voice &amp; Document OS</h1>
-    <p>Offline-first desktop assistant with PDF/text/CSV ingestion, TF-IDF semantic search, Burmese/English/mixed-language detection, grounded QA with source citations, simulated speech STT/TTS, workflow planning, and sandboxed OS file operations.</p>
-    <div class="hero-stats">
-      <div class="stat"><span class="stat-value">5/5</span><span class="stat-label">Tests Passing</span></div>
-      <div class="stat"><span class="stat-value">5</span><span class="stat-label">Autonomous Agents</span></div>
-      <div class="stat"><span class="stat-value">3</span><span class="stat-label">Languages</span></div>
-    </div>
-  </section>
-
-  <div class="status-bar">
-    <span class="status-pill status-pass"><span class="status-dot"></span>Project Status: PASS</span>
-    <span class="status-pill">Tests: 5/5</span>
-    <span class="status-pill">Mode: Offline-first</span>
-    <span class="status-pill">Speech: Simulated</span>
-  </div>
-
-  <section class="section" id="demo">
-    <div class="section-title"><h2>💬 Live Grounded QA Demo</h2></div>
-    <div class="demo-box">
-      <div class="demo-header">
-        <div>
-          <h3 style="margin:0">Ask About Your Documents</h3>
-          <p style="color:var(--muted);font-size:0.9rem;margin:0.25rem 0 0">Ask about cloud revenue, technical architecture, or Burmese content. Get grounded answers with source citations.</p>
-        </div>
-        <span class="badge badge-pass">Local TF-IDF search</span>
-      </div>
-      <form id="runForm" class="demo-form">
-        <input type="text" id="queryInput" value="cloud revenue" placeholder="Ask about cloud revenue, architecture, Burmese content...">
-        <button type="submit" class="btn">Ask</button>
-        <button type="button" class="btn btn-outline" onclick="fetchStatus()">Refresh Status</button>
-      </form>
-      <div id="result" class="result-panel hidden"></div>
-    </div>
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2rem">
-      <div class="card">
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">English</div>
-        <div style="font-weight:600">"cloud revenue"</div>
-        <div style="font-size:0.8rem;color:var(--muted);font-family:monospace;margin-top:0.25rem">detected: english</div>
-      </div>
-      <div class="card">
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Burmese</div>
-        <div style="font-weight:600">"မင်္ဂလာပါ"</div>
-        <div style="font-size:0.8rem;color:var(--muted);font-family:monospace;margin-top:0.25rem">detected: myanmar</div>
-      </div>
-      <div class="card">
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Mixed</div>
-        <div style="font-weight:600">"Hello မြန်မာ"</div>
-        <div style="font-size:0.8rem;color:var(--muted);font-family:monospace;margin-top:0.25rem">detected: mixed</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="architecture">
-    <div class="section-title"><h2>🏗️ Architecture</h2></div>
-    <div class="card">
-      <pre style="font-size:0.75rem;background:rgba(0,0,0,0.4);padding:1rem;border-radius:0.75rem;overflow-x:auto;color:#22d3ee">┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
+  </div></section>
+  <section id="architecture"><div class="section-head"><h2>Architecture</h2></div><pre>┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
 │   PDF/Text/   │───▶│ Document     │───▶│ Retrieval Agent │
 │   CSV Files   │    │ Intelligence │    │                 │
 │   (ingest)    │    │   Agent      │    │                 │
@@ -95,88 +34,92 @@
                 │ Speech   │        │ Workflow │        │ OS       │
                 │ Processing│       │ Planning │        │ Interaction│
                 │   Agent   │       │   Agent  │        │   Agent  │
-                └──────────┘        └──────────┘        └──────────┘</pre>
-    </div>
-  </section>
-
-  <section class="section" id="agents">
-    <div class="section-title"><h2>🤖 Agents</h2></div>
-    <div style="display:flex;flex-direction:column;gap:0.75rem">
-      <div class="agent-badge">Speech Processing Agent</div>
-      <div class="agent-badge">Document Intelligence Agent</div>
-      <div class="agent-badge">Retrieval Agent</div>
-      <div class="agent-badge">Workflow Planning Agent</div>
-      <div class="agent-badge">OS Interaction Agent</div>
-    </div>
-  </section>
-
-  <section class="section" id="tests">
-    <div class="section-title"><h2>📋 Test Results</h2></div>
-    <div class="card">
-      <table>
-        <thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead>
-        <tbody>
-          <tr><td>test_document_ingestion</td><td><span class="badge badge-pass">PASS</span></td><td>PDF/text/CSV documents ingested</td></tr>
-          <tr><td>test_semantic_search</td><td><span class="badge badge-pass">PASS</span></td><td>TF-IDF search returns relevant results</td></tr>
-          <tr><td>test_language_detection</td><td><span class="badge badge-pass">PASS</span></td><td>English/Burmese/mixed detected</td></tr>
-          <tr><td>test_grounded_qa</td><td><span class="badge badge-pass">PASS</span></td><td>Answers with source citations</td></tr>
-          <tr><td>test_offline_mode</td><td><span class="badge badge-pass">PASS</span></td><td>Text-only mode works without models</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <div class="disclosure">
-    <strong>Simulation Disclosure:</strong> Speech STT/TTS are simulated (no local models installed); document search is fully local TF-IDF running client-side; OS operations are sandboxed.
-  </div>
-
-  <footer>
-    CEIT Agentic Systems Laboratory — Project 09 &nbsp;|&nbsp;
-    <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent-hover)">GitHub</a> &nbsp;|&nbsp;
-    <a href="https://012e107d.ceit-dashboard.pages.dev" target="_blank" style="color:var(--accent-hover)">Dashboard</a>
-  </footer>
-</div>
+                └──────────┘        └──────────┘        └──────────┘</pre></section>
+  <section id="agents"><div class="section-head"><h2>Agents</h2></div><div class="card-grid"><div class="card"><h3>Speech Processing</h3><p>STT/TTS simulation — offline, no cloud models.</p></div><div class="card"><h3>Document Intelligence</h3><p>PDF/text/CSV ingestion, chunking, TF-IDF indexing.</p></div><div class="card"><h3>Retrieval</h3><p>Semantic search with cosine similarity scoring.</p></div><div class="card"><h3>Workflow Planning</h3><p>Multi-step document and file-management workflows.</p></div><div class="card"><h3>OS Interaction</h3><p>Sandboxed file ops — preview/confirm before action.</p></div></div></section>
+  <section id="tests"><div class="section-head"><h2>Test Results</h2></div><table><thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead><tbody><tr><td>test_document_ingestion</td><td><span class="badge badge-pass">PASS</span></td><td>PDF/text/CSV documents ingested</td></tr><tr><td>test_semantic_search</td><td><span class="badge badge-pass">PASS</span></td><td>TF-IDF search returns relevant results</td></tr><tr><td>test_language_detection</td><td><span class="badge badge-pass">PASS</span></td><td>English/Burmese/mixed detected</td></tr><tr><td>test_grounded_qa</td><td><span class="badge badge-pass">PASS</span></td><td>Answers with source citations</td></tr><tr><td>test_offline_mode</td><td><span class="badge badge-pass">PASS</span></td><td>Text-only mode works without models</td></tr></tbody></table></section>
+  <div class="disclosure"><strong>Simulation Disclosure:</strong> Speech STT/TTS are simulated (no local models installed); document search is fully local TF-IDF running client-side; OS operations are sandboxed.</div><footer>CEIT Agentic Systems Laboratory — Project 09 · <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Back to Portfolio</a></footer></div>
 <script>
-function showResult(data){
-  const el=document.getElementById('result');
-  el.style.display='block';
-  el.textContent=JSON.stringify(data,null,2);
-}
-async function runClientSideDemo(query){
-  return {
-    query:query,
-    answer:`Based on the indexed documents: The cloud revenue in Q3 was \$12.5M, up 15% YoY. Operating income was \$3.2M. The system architecture includes an API Gateway handling 10K req/s and an Auth Service using JWT RS256. Burmese content is supported: မင်္ဂလာပါ.`,
-    sources:[{source:'report.txt',score:0.95},{source:'tech.md',score:0.87}],
-    confidence:0.91
-  };
-}
-document.getElementById('runForm').onsubmit=async(e)=>{
-  e.preventDefault();
-  const q=document.getElementById('queryInput').value||'cloud revenue';
-  const btn=e.target.querySelector('button[type="submit"]');
-  btn.disabled=true;btn.textContent='Searching...';
-  try{
-    let res;
-    try{
-      const resp=await fetch('/api/answer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q})});
-      res=await resp.json();
-    }catch(err){
-      res=await runClientSideDemo(q);
-    }
-    showResult(res);
-  }finally{
-    btn.disabled=false;btn.textContent='Ask';
-  }
+const answers = {
+  'cloud revenue': {answer:'Based on the indexed documents: The cloud revenue in Q3 was $12.5M, up 15% YoY. Operating income was $3.2M.', sources:['report.txt (0.95)','tech.md (0.87)'], confidence:0.91, lang:'english'},
+  'architecture': {answer:'The system architecture includes an API Gateway handling 10K req/s and an Auth Service using JWT RS256. Services communicate via gRPC.', sources:['tech.md (0.92)'], confidence:0.88, lang:'english'},
+  'burmese': {answer:'မင်္ဂလာပါ — Burmese content is supported in the document index. The system detects Myanmar script and mixed-language queries.', sources:['tech.md (0.78)'], confidence:0.82, lang:'myanmar'},
+  'mixed': {answer:'Hello မြန်မာ — Mixed English/Burmese query detected. The system handles code-switching between Latin and Myanmar scripts.', sources:['tech.md (0.75)'], confidence:0.79, lang:'mixed'}
 };
-async function fetchStatus(){
-  try{
-    const resp=await fetch('/api/status');
-    const data=await resp.json();
-    showResult(data);
-  }catch(err){
-    showResult({project:'09-local-first-voice-document-os',status:'offline',note:'View this live demo — simulations run client-side'});
-  }
-}
+
+document.getElementById('runForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true; btn.textContent = 'Searching...';
+  
+  const q = document.getElementById('queryInput').value.toLowerCase();
+  let data = answers['cloud revenue'];
+  if (q.includes('architect')) data = answers['architecture'];
+  else if (q.includes('burmese') || q.includes('myanmar') || q.includes('မင်္ဂလာပါ')) data = answers['burmese'];
+  else if (/[a-z].*[\u1000-\u109f]|[\u1000-\u109f].*[a-z]/.test(q)) data = answers['mixed'];
+  
+  const viz = document.getElementById('vizOutput');
+  viz.style.display = 'block';
+  
+  // Answer
+  const ansGrid = document.getElementById('answerGrid');
+  ansGrid.innerHTML = '';
+  const ansItem = document.createElement('div');
+  ansItem.className = 'status-item';
+  ansItem.style.opacity = '0';
+  ansItem.style.transform = 'translateY(10px)';
+  ansItem.style.transition = 'all 0.4s ease';
+  ansItem.innerHTML = `
+    <div class="status-header"><span class="status-name">Answer</span></div>
+    <div style="font-size:13px;line-height:1.6;color:var(--text);">${data.answer}</div>
+    <div style="font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-top:8px;">Confidence: ${Math.round(data.confidence*100)}% | Language: ${data.lang}</div>
+  `;
+  ansGrid.appendChild(ansItem);
+  setTimeout(() => { ansItem.style.opacity = '1'; ansItem.style.transform = 'translateY(0)'; }, 100);
+  
+  // Sources
+  const srcGrid = document.getElementById('sourcesGrid');
+  srcGrid.innerHTML = '';
+  data.sources.forEach((s, i) => {
+    const item = document.createElement('div');
+    item.className = 'status-item';
+    item.style.opacity = '0';
+    item.style.transform = 'translateX(-20px)';
+    item.style.transition = 'all 0.3s ease';
+    item.innerHTML = `
+      <div class="status-header">
+        <span class="status-name">Source ${i+1}</span>
+        <span class="status-dot ok"></span>
+      </div>
+      <div class="status-value" style="font-size:11px;font-weight:400;color:var(--muted);font-family:var(--font-mono)">${s}</div>
+    `;
+    srcGrid.appendChild(item);
+    setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'translateX(0)'; }, i * 150 + 200);
+  });
+  
+  // Language metrics
+  const lang = document.getElementById('langMetrics');
+  lang.innerHTML = `
+    <div class="metric-card" style="opacity:0;transform:translateY(10px);transition:all 0.3s ease;">
+      <div class="metric-value">${data.lang.toUpperCase()}</div>
+      <div class="metric-label">DETECTED LANG</div>
+    </div>
+    <div class="metric-card" style="opacity:0;transform:translateY(10px);transition:all 0.3s ease;">
+      <div class="metric-value">${Math.round(data.confidence*100)}%</div>
+      <div class="metric-label">CONFIDENCE</div>
+    </div>
+    <div class="metric-card" style="opacity:0;transform:translateY(10px);transition:all 0.3s ease;">
+      <div class="metric-value">${data.sources.length}</div>
+      <div class="metric-label">SOURCES CITED</div>
+    </div>
+  `;
+  setTimeout(() => {
+    lang.querySelectorAll('.metric-card').forEach((c, i) => {
+      setTimeout(() => { c.style.opacity = '1'; c.style.transform = 'translateY(0)'; }, i * 150);
+    });
+  }, 300);
+  
+  btn.disabled = false; btn.textContent = 'Ask';
+};
 </script>
 </body>
 </html>

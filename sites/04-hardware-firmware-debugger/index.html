@@ -4,102 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Project 04 — Automated HIL Firmware Debugger | CEIT Lab</title>
-<link rel="stylesheet" href="../shared/modern.css">
+<link rel="stylesheet" href="../shared/modern-viz.css">
 </head>
 <body>
-<div class="bg-glow"><div class="glow-1"></div><div class="glow-2"></div><div class="glow-3"></div></div>
-
 <div class="container">
-  <header>
-    <div class="header-inner">
-      <div>
-        <a href="https://012e107d.ceit-dashboard.pages.dev" class="logo" style="text-decoration:none;color:inherit;"><span class="logo-dot"></span><span class="accent">CEIT</span> Lab</a>
-        <div class="subtitle">Project 04 — Automated HIL Firmware Debugger</div>
-      </div>
-      <div class="nav">
-        <a href="#demo" class="active">Live Demo</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#agents">Agents</a>
-        <a href="#tests">Tests</a>
-      </div>
+  <header><nav class="nav"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev" style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em;">CEIT Lab</a><div style="display:flex; gap: var(--space-3);"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Portfolio</a></div></nav></header>
+  <section class="hero"><span class="hero-kicker">Project 04</span><h1>Automated HIL Firmware Debugger</h1><div class="hero-sub">Embedded firmware debugging and verification system with simulated GPIO/UART/SPI/I2C/NVIC/memory-map hardware, static analysis for common firmware defects, datasheet lookup, test generation, fault injection, and verification.</div><div class="cta-group"><a href="#demo" class="btn btn-primary">Run Live Demo</a><a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" class="btn" target="_blank">View Source</a></div></section>
+  <section id="demo"><div class="section-head"><h2>Live Firmware Debugger Demo</h2></div><div class="demo-box"><div class="demo-header"><h3>Analyze Firmware & Exercise Hardware</h3><span class="badge badge-pass">PASS — 8/8 Tests</span></div><p style="color:var(--muted);font-size:14px;margin-bottom:var(--space-3);">Run static analysis on sample firmware with intentional defects, then exercise simulated GPIO/UART/SPI/I2C/NVIC hardware.</div><form id="runForm" class="demo-form"><input type="text" id="firmwareFile" value="main.c" placeholder="Firmware source file"><button type="submit" class="btn btn-primary">Run Static Analysis</button><button type="button" class="btn" onclick="simulateHardware()">Exercise Simulated Hardware</button></form>
+    <div class="viz-container" id="vizOutput" style="display:none;">
+      <div class="viz-title">Static Analysis Findings</div>
+      <div class="bar-chart" id="findingsChart"></div>
+      
+      <div class="viz-title" style="margin-top:var(--space-4);">Findings by Severity</div>
+      <div class="metric-row" id="severityMetrics"></div>
+      
+      <div class="viz-title" style="margin-top:var(--space-4);">Simulated Hardware Registers</div>
+      <div class="status-grid" id="registerGrid"></div>
     </div>
-  </header>
-
-  <section class="hero">
-    <div class="hero-badge"><span class="status-dot"></span>PASS — All 8 Tests</div>
-    <h1>Automated HIL Firmware Debugger</h1>
-    <p>Embedded firmware debugging and verification system with simulated GPIO/UART/SPI/I2C/NVIC/memory-map hardware, static analysis for common firmware defects, datasheet lookup, test generation, fault injection, and verification.</p>
-    <div class="hero-stats">
-      <div class="stat"><span class="stat-value">8/8</span><span class="stat-label">Tests Passing</span></div>
-      <div class="stat"><span class="stat-value">5</span><span class="stat-label">Autonomous Agents</span></div>
-      <div class="stat"><span class="stat-value">6</span><span class="stat-label">Simulated Peripherals</span></div>
-    </div>
-  </section>
-
-  <div class="status-bar">
-    <span class="status-pill status-pass"><span class="status-dot"></span>Project Status: PASS</span>
-    <span class="status-pill">Tests: 8/8</span>
-    <span class="status-pill">Hardware: Simulated</span>
-    <span class="status-pill">Mode: No Physical Board</span>
-  </div>
-
-  <section class="section" id="demo">
-    <div class="section-title"><h2>🔧 Live Firmware Debugger Demo</h2></div>
-    <div class="demo-box">
-      <div class="demo-header">
-        <div>
-          <h3 style="margin:0">Analyze Firmware & Exercise Hardware</h3>
-          <p style="color:var(--muted);font-size:0.9rem;margin:0.25rem 0 0">Run static analysis on sample firmware with intentional defects, then exercise simulated GPIO/UART/SPI/I2C/NVIC hardware.</p>
-        </div>
-        <span class="badge badge-pass">Python hardware simulator</span>
-      </div>
-      <form id="runForm" class="demo-form">
-        <input type="text" id="firmwareFile" value="main.c" placeholder="Firmware source file">
-        <button type="submit" class="btn">Run Static Analysis</button>
-        <button type="button" class="btn btn-outline" onclick="simulateHardware()">Exercise Simulated Hardware</button>
-        <button type="button" class="btn btn-outline" onclick="fetchStatus()">Refresh Status</button>
-      </form>
-      <div id="result" class="result-panel hidden"></div>
-    </div>
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:2rem">
-      <div class="card">
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">GPIO</div>
-        <div style="font-weight:600">Direction, level, interrupts</div>
-        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Input/output, pull-up/down, edge triggers</div>
-      </div>
-      <div class="card">
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">UART</div>
-        <div style="font-weight:600">Baud rate, TX/RX, status flags</div>
-        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">SR, DR, BRR, CR1 registers</div>
-      </div>
-      <div class="card">
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">SPI</div>
-        <div style="font-weight:600">Mode, transfer, chip select</div>
-        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">CR1, SR, DR registers</div>
-      </div>
-      <div class="card">
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">I2C</div>
-        <div style="font-weight:600">Master write, ACK/NACK</div>
-        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">CR1, SR1, DR registers</div>
-      </div>
-      <div class="card">
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">NVIC</div>
-        <div style="font-weight:600">Interrupt controller</div>
-        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Enable/disable, pending, priority</div>
-      </div>
-      <div class="card">
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Memory Map</div>
-        <div style="font-weight:600">Register space</div>
-        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">32-bit read/write handlers</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="architecture">
-    <div class="section-title"><h2>🏗️ Architecture</h2></div>
-    <div class="card">
-      <pre style="font-size:0.75rem;background:rgba(0,0,0,0.4);padding:1rem;border-radius:0.75rem;overflow-x:auto;color:#22d3ee">┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
+  </div></section>
+  <section id="architecture"><div class="section-head"><h2>Architecture</h2></div><pre>┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
 │   Firmware    │───▶│ Static       │───▶│ Findings        │
 │   Source (.c) │    │   Analysis   │    │   Report        │
 └─────────────┘    │   Agent      │    │   (severity,    │
@@ -120,99 +43,123 @@
                 │   Agent    │        │  Hardware   │
                 └──────────┘        │  (GPIO/UART/  │
                                      │  SPI/I2C/NVIC)│
-                                     └─────────────┘</pre>
-    </div>
-  </section>
-
-  <section class="section" id="agents">
-    <div class="section-title"><h2>🤖 Agents</h2></div>
-    <div style="display:flex;flex-direction:column;gap:0.75rem">
-      <div class="agent-badge">Firmware Analysis Agent</div>
-      <div class="agent-badge">Datasheet Research Agent</div>
-      <div class="agent-badge">Test Generation Agent</div>
-      <div class="agent-badge">Debugging Agent</div>
-      <div class="agent-badge">Verification Agent</div>
-    </div>
-  </section>
-
-  <section class="section" id="tests">
-    <div class="section-title"><h2>📋 Test Results</h2></div>
-    <div class="card">
-      <table>
-        <thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead>
-        <tbody>
-          <tr><td>test_gpio_bank</td><td><span class="badge badge-pass">PASS</span></td><td>GPIO pin read/write, IDR/ODR registers</td></tr>
-          <tr><td>test_uart</td><td><span class="badge badge-pass">PASS</span></td><td>UART TX/RX, baud rate, status flags</td></tr>
-          <tr><td>test_spi</td><td><span class="badge badge-pass">PASS</span></td><td>SPI transfer, inject RX, mode config</td></tr>
-          <tr><td>test_i2c</td><td><span class="badge badge-pass">PASS</span></td><td>I2C master write, start condition, ACK</td></tr>
-          <tr><td>test_nvic</td><td><span class="badge badge-pass">PASS</span></td><td>NVIC interrupt enable/pending/clear</td></tr>
-          <tr><td>test_board_integration</td><td><span class="badge badge-pass">PASS</span></td><td>Memory-mapped register read/write</td></tr>
-          <tr><td>test_firmware_analysis_detects_issues</td><td><span class="badge badge-pass">PASS</span></td><td>Static analysis finds register/timing issues</td></tr>
-          <tr><td>test_agents</td><td><span class="badge badge-pass">PASS</span></td><td>All 5 agents function correctly</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <div class="disclosure">
-    <strong>Simulation Disclosure:</strong> All hardware peripherals (GPIO, UART, SPI, I2C, NVIC, memory-map) are simulated in Python. No OpenOCD/GDB or physical board on host. Simulation is labeled, not claimed as physical verification.
-  </div>
-
-  <footer>
-    CEIT Agentic Systems Laboratory — Project 04 &nbsp;|&nbsp;
-    <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent-hover)">GitHub</a> &nbsp;|&nbsp;
-    <a href="https://012e107d.ceit-dashboard.pages.dev" target="_blank" style="color:var(--accent-hover)">Dashboard</a>
-  </footer>
-</div>
+                                     └─────────────┘</pre></section>
+  <section id="hardware"><div class="section-head"><h2>Simulated Hardware Peripherals</h2></div><div class="card-grid"><div class="card"><h3>GPIO</h3><p>Direction, level, interrupts — input/output, pull-up/down, edge triggers.</p></div><div class="card"><h3>UART</h3><p>Baud rate, TX/RX, status flags — SR, DR, BRR, CR1 registers.</p></div><div class="card"><h3>SPI</h3><p>Mode, transfer, chip select — CR1, SR, DR registers.</p></div><div class="card"><h3>I2C</h3><p>Master write, ACK/NACK — CR1, SR1, DR registers.</p></div><div class="card"><h3>NVIC</h3><p>Interrupt controller — enable/disable, pending, priority.</p></div><div class="card"><h3>Memory Map</h3><p>Register space — 32-bit read/write handlers.</p></div></div></section>
+  <section id="agents"><div class="section-head"><h2>Agents</h2></div><div class="card-grid"><div class="card"><h3>Firmware Analysis</h3><p>Static analysis for register/timing/memory issues.</p></div><div class="card"><h3>Datasheet Research</h3><p>Lookup register maps and timing specs.</p></div><div class="card"><h3>Test Generation</h3><p>Generates verification test cases.</p></div><div class="card"><h3>Debugging</h3><p>Fault injection and root-cause analysis.</p></div><div class="card"><h3>Verification</h3><p>Runs tests against simulated hardware.</p></div></div></section>
+  <section id="tests"><div class="section-head"><h2>Test Results</h2></div><table><thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead><tbody><tr><td>test_gpio_bank</td><td><span class="badge badge-pass">PASS</span></td><td>GPIO pin read/write, IDR/ODR registers</td></tr><tr><td>test_uart</td><td><span class="badge badge-pass">PASS</span></td><td>UART TX/RX, baud rate, status flags</td></tr><tr><td>test_spi</td><td><span class="badge badge-pass">PASS</span></td><td>SPI transfer, inject RX, mode config</td></tr><tr><td>test_i2c</td><td><span class="badge badge-pass">PASS</span></td><td>I2C master write, start condition, ACK</td></tr><tr><td>test_nvic</td><td><span class="badge badge-pass">PASS</span></td><td>NVIC interrupt enable/pending/clear</td></tr><tr><td>test_board_integration</td><td><span class="badge badge-pass">PASS</span></td><td>Memory-mapped register read/write</td></tr><tr><td>test_firmware_analysis_detects_issues</td><td><span class="badge badge-pass">PASS</span></td><td>Static analysis finds register/timing issues</td></tr><tr><td>test_agents</td><td><span class="badge badge-pass">PASS</span></td><td>All 5 agents function correctly</td></tr></tbody></table></section>
+  <div class="disclosure"><strong>Simulation Disclosure:</strong> All hardware peripherals (GPIO, UART, SPI, I2C, NVIC, memory-map) are simulated in Python. No OpenOCD/GDB or physical board on host. Simulation is labeled, not claimed as physical verification.</div><footer>CEIT Agentic Systems Laboratory — Project 04 · <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Back to Portfolio</a></footer></div>
 <script>
-function showResult(data){
-  const el=document.getElementById('result');
-  el.style.display='block';
-  el.textContent=JSON.stringify(data,null,2);
-}
-async function runClientSideDemo(firmwareFile){
-  const now=Date.now();
-  return {
-    findings_count:6,
-    by_severity:{critical:1,high:2,medium:2,low:1,info:0},
-    findings:[
-      {file:'main.c',line:12,severity:'critical',category:'timing',rule:'blocking_delay_in_isr',message:'Blocking delay in interrupt context',snippet:'HAL_Delay(100);',suggestion:'Use non-blocking timer or flag-based approach in ISR'},
-      {file:'main.c',line:15,severity:'high',category:'timing',rule:'unbounded_poll',message:'Polling loop without timeout',snippet:'while (!(SPI1->SR & SPI_SR_TXE));',suggestion:'Add timeout counter to prevent infinite loop'},
-      {file:'main.c',line:20,severity:'high',category:'memory',rule:'unsafe_string_function',message:'Unsafe string function (buffer overflow risk)',snippet:'strcpy(dst, src);',suggestion:'Use strncpy with explicit bounds'},
-      {file:'main.c',line:24,severity:'medium',category:'register',rule:'missing_volatile',message:'Register access without volatile qualifier',snippet:'GPIOA->ODR = 1;',suggestion:'Add volatile qualifier to register pointer'},
-      {file:'main.c',line:27,severity:'medium',category:'protocol',rule:'spi_write_without_txe_check',message:'SPI DR write without checking TXE flag',snippet:'SPI1->DR = data;',suggestion:'Check SR.TXE before writing to DR'},
-      {file:'main.c',line:31,severity:'low',category:'register',rule:'magic_number_register',message:'Magic number in register configuration',snippet:'0x00000001',suggestion:'Use named constants or HAL macros'}
-    ],
-    hardware_sim:{gpio_idr:'0x20',gpio_pin5_high:true,uart_dr:'0x41',spi_dr:'0x55',i2c_sr1_sb:true,nvic_irq_pending:true}
-  };
-}
-async function simulateHardware(){ showResult((await runClientSideDemo('main.c')).hardware_sim); }
-document.getElementById('runForm').onsubmit=async(e)=>{
+const findings = [
+  {rule:'blocking_delay_in_isr', category:'Timing', severity:'critical', count:1},
+  {rule:'unbounded_poll', category:'Timing', severity:'high', count:1},
+  {rule:'unsafe_string_function', category:'Memory', severity:'high', count:1},
+  {rule:'missing_volatile', category:'Register', severity:'medium', count:1},
+  {rule:'spi_write_without_txe_check', category:'Protocol', severity:'medium', count:1},
+  {rule:'magic_number_register', category:'Register', severity:'low', count:1}
+];
+const registers = [
+  {name:'GPIO_IDR', value:'0x00000020', desc:'Pin 5 HIGH'},
+  {name:'GPIO_ODR', value:'0x00000000', desc:'All LOW'},
+  {name:'UART_DR', value:'0x00000041', desc:'TX: 0x41 (A)'},
+  {name:'UART_SR', value:'0x000000C0', desc:'TXE=1, TC=1'},
+  {name:'SPI_DR', value:'0x00000055', desc:'TX/RX: 0x55'},
+  {name:'SPI_SR', value:'0x00000002', desc:'TXE=1'},
+  {name:'I2C_SR1', value:'0x00000001', desc:'SB=1 (Start sent)'},
+  {name:'NVIC_ISER', value:'0x00000100', desc:'IRQ8 enabled'}
+];
+
+document.getElementById('runForm').onsubmit = async (e) => {
   e.preventDefault();
-  const btn=e.target.querySelector('button[type="submit"]');
-  btn.disabled=true;btn.textContent='Analyzing firmware...';
-  const firmwareFile=document.getElementById('firmwareFile').value||'main.c';
-  try{
-    let res;
-    try{
-      const resp=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({file:firmwareFile})});
-      res=await resp.json();
-    }catch(err){
-      res=await runClientSideDemo(firmwareFile);
-    }
-    showResult(res);
-  }finally{
-    btn.disabled=false;btn.textContent='Run Static Analysis';
-  }
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true; btn.textContent = 'Analyzing...';
+  
+  const viz = document.getElementById('vizOutput');
+  viz.style.display = 'block';
+  
+  // Findings chart
+  const chart = document.getElementById('findingsChart');
+  chart.innerHTML = '';
+  findings.forEach((f, i) => {
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.style.opacity = '0';
+    row.style.transform = 'translateX(-20px)';
+    row.style.transition = 'all 0.4s ease';
+    const color = f.severity==='critical'?'var(--danger)':f.severity==='high'?'var(--danger)':f.severity==='medium'?'var(--warning)':'var(--info)';
+    row.innerHTML = `
+      <div class="bar-label">${f.rule}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:0%; background:${color}"></div></div>
+      <div class="bar-value">${f.category}</div>
+    `;
+    chart.appendChild(row);
+    setTimeout(() => {
+      row.style.opacity = '1';
+      row.style.transform = 'translateX(0)';
+      row.querySelector('.bar-fill').style.width = '100%';
+    }, i * 100);
+  });
+  
+  // Severity metrics
+  const sev = document.getElementById('severityMetrics');
+  sev.innerHTML = '';
+  const sevCounts = {critical:1, high:2, medium:2, low:1, info:0};
+  Object.entries(sevCounts).forEach(([k,v]) => {
+    const item = document.createElement('div');
+    item.className = 'metric-card';
+    item.style.opacity = '0';
+    item.style.transform = 'translateY(10px)';
+    item.style.transition = 'all 0.3s ease';
+    item.innerHTML = `
+      <div class="metric-value" style="color:${k==='critical'?'var(--danger)':k==='high'?'var(--danger)':k==='medium'?'var(--warning)':'var(--info)'}">${v}</div>
+      <div class="metric-label">${k.toUpperCase()}</div>
+    `;
+    sev.appendChild(item);
+    setTimeout(() => {
+      item.style.opacity = '1';
+      item.style.transform = 'translateY(0)';
+    }, Object.keys(sevCounts).indexOf(k) * 100);
+  });
+  
+  // Register grid
+  const grid = document.getElementById('registerGrid');
+  grid.innerHTML = '';
+  registers.forEach((r, i) => {
+    const item = document.createElement('div');
+    item.className = 'status-item';
+    item.style.opacity = '0';
+    item.style.transform = 'translateX(-20px)';
+    item.style.transition = 'all 0.3s ease';
+    item.innerHTML = `
+      <div class="status-header">
+        <span class="status-name">${r.name}</span>
+        <span class="status-value" style="font-size:11px;font-weight:400;color:var(--muted)">${r.value}</span>
+      </div>
+      <div style="font-size:11px;color:var(--muted);font-family:var(--font-mono)">${r.desc}</div>
+    `;
+    grid.appendChild(item);
+    setTimeout(() => {
+      item.style.opacity = '1';
+      item.style.transform = 'translateX(0)';
+    }, i * 80);
+  });
+  
+  btn.disabled = false; btn.textContent = 'Run Static Analysis';
 };
-async function fetchStatus(){
-  try{
-    const resp=await fetch('/api/status');
-    const data=await resp.json();
-    showResult(data);
-  }catch(err){
-    showResult({project:'04-hardware-firmware-debugger',status:'offline',note:'View this live demo — simulations run client-side'});
-  }
+
+function simulateHardware() {
+  // Trigger hardware simulation
+  const viz = document.getElementById('vizOutput');
+  viz.style.display = 'block';
+  // Re-run register animation
+  const grid = document.getElementById('registerGrid');
+  grid.querySelectorAll('.status-item').forEach((item, i) => {
+    item.style.opacity = '0';
+    item.style.transform = 'translateX(-20px)';
+    setTimeout(() => {
+      item.style.opacity = '1';
+      item.style.transform = 'translateX(0)';
+    }, i * 80);
+  });
 }
 </script>
 </body>

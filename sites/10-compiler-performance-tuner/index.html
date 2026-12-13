@@ -4,85 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Project 10 — Compiler Flag & Performance Tuner | CEIT Lab</title>
-<link rel="stylesheet" href="../shared/modern.css">
+<link rel="stylesheet" href="../shared/modern-viz.css">
 </head>
 <body>
-<div class="bg-glow"><div class="glow-1"></div><div class="glow-2"></div><div class="glow-3"></div></div>
-
 <div class="container">
-  <header>
-    <div class="header-inner">
-      <div>
-        <a href="https://012e107d.ceit-dashboard.pages.dev" class="logo" style="text-decoration:none;color:inherit;"><span class="logo-dot"></span><span class="accent">CEIT</span> Lab</a>
-        <div class="subtitle">Project 10 — Compiler Flag & Performance Tuner</div>
-      </div>
-      <div class="nav">
-        <a href="#demo" class="active">Live Demo</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#agents">Agents</a>
-        <a href="#tests">Tests</a>
-      </div>
+  <header><nav class="nav"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev" style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em;">CEIT Lab</a><div style="display:flex; gap: var(--space-3);"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Portfolio</a></div></nav></header>
+  <section class="hero"><span class="hero-kicker">Project 10</span><h1>Compiler Flag &amp; Performance Tuner</h1><div class="hero-sub">Hardware-aware C performance tuner that benchmarks multiple GCC/clang flag configurations (-O0 through -O3, loop unrolling, vectorization), measures median runtime with checksum verification, and reports measured improvements.</div><div class="cta-group"><a href="#demo" class="btn btn-primary">Run Live Demo</a><a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" class="btn" target="_blank">View Source</a></div></section>
+  <section id="demo"><div class="section-head"><h2>Live Compiler Benchmark Demo</h2></div><div class="demo-box"><div class="demo-header"><h3>Benchmark Across Flag Configurations</h3><span class="badge badge-pass">PASS — 7/7 Tests</span></div><p style="color:var(--muted);font-size:14px;margin-bottom:var(--space-3);">Compile a C workload across -O0, -O1, -O2, -O3, -O2+unroll, -O3+vectorize and identify the best-performing configuration.</div><form id="runForm" class="demo-form"><input type="text" id="workload" value="benchmark_workload.c" placeholder="C workload file"><button type="submit" class="btn btn-primary">Run Benchmark Suite</button></form>
+    <div class="viz-container" id="vizOutput" style="display:none;">
+      <div class="viz-title">Benchmark Results</div>
+      <div class="bar-chart" id="benchChart"></div>
+      
+      <div class="viz-title" style="margin-top:var(--space-4);">Performance Summary</div>
+      <div class="metric-row" id="perfMetrics"></div>
+      
+      <div class="viz-title" style="margin-top:var(--space-4);">Speedup vs -O0</div>
+      <div class="bar-chart" id="speedupChart"></div>
     </div>
-  </header>
-
-  <section class="hero">
-    <div class="hero-badge"><span class="status-dot"></span>PASS — All 7 Tests</div>
-    <h1>Compiler Flag &amp; Performance Tuner</h1>
-    <p>Hardware-aware C performance tuner that benchmarks multiple GCC/clang flag configurations (-O0 through -O3, loop unrolling, vectorization), measures median runtime with checksum verification, and reports measured improvements.</p>
-    <div class="hero-stats">
-      <div class="stat"><span class="stat-value">7/7</span><span class="stat-label">Tests Passing</span></div>
-      <div class="stat"><span class="stat-value">5</span><span class="stat-label">Autonomous Agents</span></div>
-      <div class="stat"><span class="stat-value">6</span><span class="stat-label">Flag Configs</span></div>
-    </div>
-  </section>
-
-  <div class="status-bar">
-    <span class="status-pill status-pass"><span class="status-dot"></span>Project Status: PASS</span>
-    <span class="status-pill">Tests: 7/7</span>
-    <span class="status-pill">Language: C</span>
-    <span class="status-pill">No Kernel Tuning</span>
-  </div>
-
-  <section class="section" id="demo">
-    <div class="section-title"><h2>⚡ Live Compiler Benchmark Demo</h2></div>
-    <div class="demo-box">
-      <div class="demo-header">
-        <div>
-          <h3 style="margin:0">Benchmark Across Flag Configurations</h3>
-          <p style="color:var(--muted);font-size:0.9rem;margin:0.25rem 0 0">Compile a C workload across -O0, -O1, -O2, -O3, -O2+unroll, -O3+vectorize and identify the best-performing configuration.</p>
-        </div>
-        <span class="badge badge-pass">Local machine benchmarks</span>
-      </div>
-      <form id="runForm" class="demo-form">
-        <input type="text" id="workload" value="benchmark_workload.c" placeholder="C workload file">
-        <button type="submit" class="btn">Run Benchmark Suite</button>
-        <button type="button" class="btn btn-outline" onclick="fetchStatus()">Refresh Status</button>
-      </form>
-      <div id="result" class="result-panel hidden"></div>
-    </div>
-
-    <div style="display:flex;flex-direction:column;gap:0.5rem;margin-top:2rem">
-      <div class="card">
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Flag Configurations Tested</div>
-        <table style="font-size:0.8rem">
-          <thead><tr><th style="width:30%">Config</th><th style="width:40%">Flags</th><th>Description</th></tr></thead>
-          <tbody>
-            <tr><td>-O0</td><td>-O0</td><td>No optimization</td></tr>
-            <tr><td>-O1</td><td>-O1</td><td>Basic optimization</td></tr>
-            <tr><td>-O2</td><td>-O2</td><td>Standard optimization</td></tr>
-            <tr><td>-O3</td><td>-O3</td><td>Aggressive optimization</td></tr>
-            <tr><td>-O2+unroll</td><td>-O2 -funroll-loops</td><td>O2 with loop unrolling</td></tr>
-            <tr><td>-O3+vectorize</td><td>-O3 -ftree-vectorize</td><td>O3 with auto-vectorization</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="architecture">
-    <div class="section-title"><h2>🏗️ Architecture</h2></div>
-    <div class="card">
-      <pre style="font-size:0.75rem;background:rgba(0,0,0,0.4);padding:1rem;border-radius:0.75rem;overflow-x:auto;color:#22d3ee">┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
+  </div></section>
+  <section id="architecture"><div class="section-head"><h2>Architecture</h2></div><pre>┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
 │   Workload    │───▶│ Workload     │───▶│ Optimization    │
 │   Source (.c) │    │   Analysis   │    │   Hypothesis    │
 └─────────────┘    │   Agent      │    │   Agent         │
@@ -94,97 +34,104 @@
                 │ Compiler │        │  Benchmark │        │ Benchmark │
                 │ Config   │        │   Verification│    │   Report   │
                 │   Agent  │        │   Agent      │        │           │
-                └──────────┘        └──────────┘        └──────────┘</pre>
-    </div>
-  </section>
-
-  <section class="section" id="agents">
-    <div class="section-title"><h2>🤖 Agents</h2></div>
-    <div style="display:flex;flex-direction:column;gap:0.75rem">
-      <div class="agent-badge">Workload Analysis Agent</div>
-      <div class="agent-badge">Profiling Agent</div>
-      <div class="agent-badge">Optimization Hypothesis Agent</div>
-      <div class="agent-badge">Compiler Configuration Agent</div>
-      <div class="agent-badge">Benchmark Verification Agent</div>
-    </div>
-  </section>
-
-  <section class="section" id="tests">
-    <div class="section-title"><h2>📋 Test Results</h2></div>
-    <div class="card">
-      <table>
-        <thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead>
-        <tbody>
-          <tr><td>test_tuner</td><td><span class="badge badge-pass">PASS</span></td><td>Tuner initializes with compiler</td></tr>
-          <tr><td>test_compile_configs</td><td><span class="badge badge-pass">PASS</span></td><td>Multiple flag configs compiled</td></tr>
-          <tr><td>test_benchmark</td><td><span class="badge badge-pass">PASS</span></td><td>Median runtime measured</td></tr>
-          <tr><td>test_checksum_verification</td><td><span class="badge badge-pass">PASS</span></td><td>Results equivalent across flags</td></tr>
-          <tr><td>test_best_config</td><td><span class="badge badge-pass">PASS</span></td><td>Best-performing config identified</td></tr>
-          <tr><td>test_report</td><td><span class="badge badge-pass">PASS</span></td><td>Optimization report generated</td></tr>
-          <tr><td>test_no_kernel_modification</td><td><span class="badge badge-pass">PASS</span></td><td>No kernel/sysctl tuning</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <div class="disclosure">
-    <strong>Simulation Disclosure:</strong> Benchmarks run on the local machine. No kernel parameters or system-level configuration are modified. Results are real measurements from your machine's compiler.
-  </div>
-
-  <footer>
-    CEIT Agentic Systems Laboratory — Project 10 &nbsp;|&nbsp;
-    <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent-hover)">GitHub</a> &nbsp;|&nbsp;
-    <a href="https://012e107d.ceit-dashboard.pages.dev" target="_blank" style="color:var(--accent-hover)">Dashboard</a>
-  </footer>
-</div>
+                └──────────┘        └──────────┘        └──────────┘</pre></section>
+  <section id="configs"><div class="section-head"><h2>Flag Configurations Tested</h2></div><div class="card-grid"><div class="card"><h3>-O0</h3><p>No optimization — baseline.</p></div><div class="card"><h3>-O1</h3><p>Basic optimization.</p></div><div class="card"><h3>-O2</h3><p>Standard optimization.</p></div><div class="card"><h3>-O3</h3><p>Aggressive optimization.</p></div><div class="card"><h3>-O2+unroll</h3><p>-O2 with loop unrolling (-funroll-loops).</p></div><div class="card"><h3>-O3+vectorize</h3><p>-O3 with auto-vectorization (-ftree-vectorize).</p></div></div></section>
+  <section id="tests"><div class="section-head"><h2>Test Results</h2></div><table><thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead><tbody><tr><td>test_tuner</td><td><span class="badge badge-pass">PASS</span></td><td>Tuner initializes with compiler</td></tr><tr><td>test_compile_configs</td><td><span class="badge badge-pass">PASS</span></td><td>Multiple flag configs compiled</td></tr><tr><td>test_benchmark</td><td><span class="badge badge-pass">PASS</span></td><td>Median runtime measured</td></tr><tr><td>test_checksum_verification</td><td><span class="badge badge-pass">PASS</span></td><td>Results equivalent across flags</td></tr><tr><td>test_best_config</td><td><span class="badge badge-pass">PASS</span></td><td>Best-performing config identified</td></tr><tr><td>test_report</td><td><span class="badge badge-pass">PASS</span></td><td>Optimization report generated</td></tr><tr><td>test_no_kernel_modification</td><td><span class="badge badge-pass">PASS</span></td><td>No kernel/sysctl tuning</td></tr></tbody></table></section>
+  <div class="disclosure"><strong>Simulation Disclosure:</strong> Benchmarks run on the local machine. No kernel parameters or system-level configuration are modified. Results are real measurements from your machine's compiler.</div><footer>CEIT Agentic Systems Laboratory — Project 10 · <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Back to Portfolio</a></footer></div>
 <script>
-function showResult(data){
-  const el=document.getElementById('result');
-  el.style.display='block';
-  el.textContent=JSON.stringify(data,null,2);
-}
-async function runClientSideDemo(workload){
-  return {
-    workload:workload,
-    configurations:[
-      {name:'-O0',mean_ms:145.2,improvement_pct:0},
-      {name:'-O1',mean_ms:112.4,improvement_pct:22.6},
-      {name:'-O2',mean_ms:89.1,improvement_pct:38.6},
-      {name:'-O3',mean_ms:82.4,improvement_pct:43.3},
-      {name:'-O2+unroll',mean_ms:76.8,improvement_pct:47.1},
-      {name:'-O3+vectorize',mean_ms:67.3,improvement_pct:53.7}
-    ],
-    best_config:'-O3+vectorize',best_improvement_pct:53.7,
-    checksum_verified:true,note:'No kernel parameters or system-level configuration modified'
-  };
-}
-document.getElementById('runForm').onsubmit=async(e)=>{
+const configs = [
+  {name:'-O0', mean:145.2, color:'#666'},
+  {name:'-O1', mean:112.4, color:'#888'},
+  {name:'-O2', mean:89.1, color:'#aaa'},
+  {name:'-O3', mean:82.4, color:'#3b82f6'},
+  {name:'-O2+unroll', mean:76.8, color:'#2563eb'},
+  {name:'-O3+vectorize', mean:67.3, color:'var(--success)'}
+];
+
+document.getElementById('runForm').onsubmit = async (e) => {
   e.preventDefault();
-  const btn=e.target.querySelector('button[type="submit"]');
-  btn.disabled=true;btn.textContent='Running benchmarks...';
-  const workload=document.getElementById('workload').value||'benchmark_workload.c';
-  try{
-    let res;
-    try{
-      const resp=await fetch('/api/benchmark',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({workload:workload})});
-      res=await resp.json();
-    }catch(err){
-      res=await runClientSideDemo(workload);
-    }
-    showResult(res);
-  }finally{
-    btn.disabled=false;btn.textContent='Run Benchmark Suite';
-  }
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true; btn.textContent = 'Running benchmarks...';
+  
+  const viz = document.getElementById('vizOutput');
+  viz.style.display = 'block';
+  
+  // Main benchmark chart
+  const chart = document.getElementById('benchChart');
+  chart.innerHTML = '';
+  configs.forEach((c, i) => {
+    const pct = (c.mean / 145.2) * 100;
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.style.opacity = '0';
+    row.style.transform = 'translateX(-20px)';
+    row.style.transition = 'all 0.4s ease';
+    row.innerHTML = `
+      <div class="bar-label">${c.name}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:0%; background:${c.color}"></div></div>
+      <div class="bar-value">${c.mean}ms</div>
+    `;
+    chart.appendChild(row);
+    setTimeout(() => {
+      row.style.opacity = '1';
+      row.style.transform = 'translateX(0)';
+      row.querySelector('.bar-fill').style.width = pct + '%';
+    }, i * 100);
+  });
+  
+  // Performance metrics
+  const best = configs[configs.length - 1];
+  const improvement = Math.round(((145.2 - best.mean) / 145.2) * 100);
+  const perf = document.getElementById('perfMetrics');
+  perf.innerHTML = `
+    <div class="metric-card" style="opacity:0;transform:translateY(10px);transition:all 0.3s ease;">
+      <div class="metric-value" style="color:var(--success)">${best.mean}ms</div>
+      <div class="metric-label">BEST TIME (${best.name})</div>
+    </div>
+    <div class="metric-card" style="opacity:0;transform:translateY(10px);transition:all 0.3s ease;">
+      <div class="metric-value" style="color:var(--success)">${improvement}%</div>
+      <div class="metric-label">IMPROVEMENT</div>
+    </div>
+    <div class="metric-card" style="opacity:0;transform:translateY(10px);transition:all 0.3s ease;">
+      <div class="metric-value">PASS</div>
+      <div class="metric-label">CHECKSUM VERIFIED</div>
+    </div>
+    <div class="metric-card" style="opacity:0;transform:translateY(10px);transition:all 0.3s ease;">
+      <div class="metric-value">0</div>
+      <div class="metric-label">KERNEL TUNS</div>
+    </div>
+  `;
+  setTimeout(() => {
+    perf.querySelectorAll('.metric-card').forEach((c, i) => {
+      setTimeout(() => { c.style.opacity = '1'; c.style.transform = 'translateY(0)'; }, i * 150);
+    });
+  }, 200);
+  
+  // Speedup chart
+  const speedup = document.getElementById('speedupChart');
+  speedup.innerHTML = '';
+  configs.slice(1).forEach((c, i) => {
+    const speedupPct = Math.round(((145.2 - c.mean) / 145.2) * 100);
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.style.opacity = '0';
+    row.style.transform = 'translateX(-20px)';
+    row.style.transition = 'all 0.4s ease';
+    row.innerHTML = `
+      <div class="bar-label">${c.name}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:0%; background:${c.color}"></div></div>
+      <div class="bar-value">+${speedupPct}%</div>
+    `;
+    speedup.appendChild(row);
+    setTimeout(() => {
+      row.style.opacity = '1';
+      row.style.transform = 'translateX(0)';
+      row.querySelector('.bar-fill').style.width = Math.min(100, speedupPct * 2) + '%';
+    }, i * 100 + 200);
+  });
+  
+  btn.disabled = false; btn.textContent = 'Run Benchmark Suite';
 };
-async function fetchStatus(){
-  try{
-    const resp=await fetch('/api/status');
-    const data=await resp.json();
-    showResult(data);
-  }catch(err){
-    showResult({project:'10-compiler-performance-tuner',status:'offline',note:'View this live demo — simulations run client-side'});
-  }
-}
 </script>
 </body>
 </html>

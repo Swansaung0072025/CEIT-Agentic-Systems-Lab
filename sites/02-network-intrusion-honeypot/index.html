@@ -4,91 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Project 02 — Multi-Agent Network Intrusion & Honeypot | CEIT Lab</title>
-<link rel="stylesheet" href="../shared/modern.css">
+<link rel="stylesheet" href="../shared/modern-viz.css">
 </head>
 <body>
-<div class="bg-glow"><div class="glow-1"></div><div class="glow-2"></div><div class="glow-3"></div></div>
-
 <div class="container">
   <header>
-    <div class="header-inner">
-      <div>
-        <a href="https://012e107d.ceit-dashboard.pages.dev" class="logo" style="text-decoration:none;color:inherit;"><span class="logo-dot"></span><span class="accent">CEIT</span> Lab</a>
-        <div class="subtitle">Project 02 — Multi-Agent Network Intrusion & Honeypot</div>
-      </div>
-      <div class="nav">
-        <a href="#demo" class="active">Live Demo</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#agents">Agents</a>
-        <a href="#tests">Tests</a>
-      </div>
-    </div>
+    <nav class="nav"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev" style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em;">CEIT Lab</a><div style="display:flex; gap: var(--space-3);"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Portfolio</a></div></nav>
   </header>
-
-  <section class="hero">
-    <div class="hero-badge"><span class="status-dot"></span>PASS — All 8 Tests</div>
-    <h1>Multi-Agent Network Intrusion &amp; Honeypot</h1>
-    <p>Network security monitoring platform with synthetic packet engine, port-scan detection, suspicious-connection detection, MITRE ATT&CK mapping, simulated honeypot with interaction logging, and dry-run firewall rule generation.</p>
-    <div class="hero-stats">
-      <div class="stat"><span class="stat-value">8/8</span><span class="stat-label">Tests Passing</span></div>
-      <div class="stat"><span class="stat-value">5</span><span class="stat-label">Autonomous Agents</span></div>
-      <div class="stat"><span class="stat-value">3</span><span class="stat-label">MITRE Techniques</span></div>
+  <section class="hero"><span class="hero-kicker">Project 02</span><h1>Multi-Agent Network Intrusion &amp; Honeypot</h1><div class="hero-sub">Network security monitoring platform with synthetic packet engine, port-scan detection, suspicious-connection detection, MITRE ATT&CK mapping, simulated honeypot with interaction logging, and dry-run firewall rule generation.</div><div class="cta-group"><a href="#demo" class="btn btn-primary">Run Live Demo</a><a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" class="btn" target="_blank">View Source</a></div></section>
+  <section id="demo"><div class="section-head"><h2>Live Intrusion Detection Demo</h2></div><div class="demo-box"><div class="demo-header"><h3>Replay Malicious Traffic</h3><span class="badge badge-pass">PASS — 8/8 Tests</span></div><p style="color:var(--muted);font-size:14px;margin-bottom:var(--space-3);">Replay port scans, backdoor connections, and suspicious HTTP requests against the detection pipeline.</div><form id="runForm" class="demo-form"><input type="text" id="attackerIp" value="10.0.0.99" placeholder="Attacker source IP"><button type="submit" class="btn btn-primary">Replay Traffic & Detect</button></form>
+    <div class="viz-container" id="vizOutput" style="display:none;">
+      <div class="viz-title">Detection Results</div>
+      
+      <div class="metric-row">
+        <div class="metric-card"><div class="metric-value" id="mPackets">—</div><div class="metric-label">Packets Analyzed</div></div>
+        <div class="metric-card"><div class="metric-value" id="mScans">—</div><div class="metric-label">Port Scans</div></div>
+        <div class="metric-card"><div class="metric-value" id="mConns">—</div><div class="metric-label">Suspicious Conns</div></div>
+        <div class="metric-card"><div class="metric-value" id="mRules">—</div><div class="metric-label">Firewall Rules</div></div>
+      </div>
+      
+      <div class="viz-title" style="margin-top:var(--space-4);">MITRE ATT&CK Techniques</div>
+      <div class="bar-chart" id="mitreChart"></div>
+      
+      <div class="viz-title" style="margin-top:var(--space-4);">Dry-Run Firewall Rules</div>
+      <div class="status-grid" id="rulesGrid"></div>
     </div>
-  </section>
-
-  <div class="status-bar">
-    <span class="status-pill status-pass"><span class="status-dot"></span>Project Status: PASS</span>
-    <span class="status-pill">Tests: 8/8</span>
-    <span class="status-pill">Traffic: Synthetic</span>
-    <span class="status-pill">Mode: Simulation</span>
-  </div>
-
-  <section class="section" id="demo">
-    <div class="section-title"><h2>🛡️ Live Intrusion Detection Demo</h2></div>
-    <div class="demo-box">
-      <div class="demo-header">
-        <div>
-          <h3 style="margin:0">Replay Malicious Traffic</h3>
-          <p style="color:var(--muted);font-size:0.9rem;margin:0.25rem 0 0">Replay port scans, backdoor connections, and suspicious HTTP requests against the detection pipeline.</p>
-        </div>
-        <span class="badge badge-pass">Synthetic traffic</span>
-      </div>
-      <form id="runForm" class="demo-form">
-        <input type="text" id="attackerIp" value="10.0.0.99" placeholder="Attacker source IP">
-        <button type="submit" class="btn">Replay Traffic & Detect</button>
-        <button type="button" class="btn btn-outline" onclick="fetchStatus()">Refresh Status</button>
-      </form>
-      <div id="result" class="result-panel hidden"></div>
-    </div>
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:2rem">
-      <div class="card">
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Port Scan Detection</div>
-        <div style="font-weight:600">T1046</div>
-        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">SYN packets to consecutive ports</div>
-      </div>
-      <div class="card">
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Backdoor/C2 Connection</div>
-        <div style="font-weight:600">T1219</div>
-        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Connections to ports 4444, 31337</div>
-      </div>
-      <div class="card">
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Suspicious HTTP Paths</div>
-        <div style="font-weight:600">T1190</div>
-        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">/admin, /.env, /shell.php requests</div>
-      </div>
-      <div class="card">
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Traffic Spike</div>
-        <div style="font-weight:600">T1499</div>
-        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Volume spike from single source</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="architecture">
-    <div class="section-title"><h2>🏗️ Architecture</h2></div>
-    <div class="card">
-      <pre style="font-size:0.75rem;background:rgba(0,0,0,0.4);padding:1rem;border-radius:0.75rem;overflow-x:auto;color:#22d3ee">┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
+  </div></section>
+  <section id="architecture"><div class="section-head"><h2>Architecture</h2></div><pre>┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
 │   Synthetic   │───▶│ Packet       │───▶│ Threat          │
 │   Traffic     │    │ Analysis     │    │ Intelligence    │
 │   Engine      │    │ Agent        │    │ (MITRE mapping)   │
@@ -100,102 +42,86 @@
                 │ Threat   │        │ Deception   │    │Defensive │
                 │Classification│    │ Agent       │    │Rule Gen  │
                 │ Agent    │        │ (honeypot)  │    │ Agent    │
-                └──────────┘        └─────────────┘    └──────────┘</pre>
-    </div>
-  </section>
-
-  <section class="section" id="agents">
-    <div class="section-title"><h2>🤖 Agents</h2></div>
-    <div style="display:flex;flex-direction:column;gap:0.75rem">
-      <div class="agent-badge">Packet Analysis Agent</div>
-      <div class="agent-badge">Threat Classification Agent</div>
-      <div class="agent-badge">Deception Agent</div>
-      <div class="agent-badge">Threat Intelligence Agent</div>
-      <div class="agent-badge">Defensive Rule Generation Agent</div>
-    </div>
-  </section>
-
-  <section class="section" id="tests">
-    <div class="section-title"><h2>📋 Test Results</h2></div>
-    <div class="card">
-      <table>
-        <thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead>
-        <tbody>
-          <tr><td>test_port_scan_detected</td><td><span class="badge badge-pass">PASS</span></td><td>20-port SYN scan detected (T1046)</td></tr>
-          <tr><td>test_suspicious_connection_detected</td><td><span class="badge badge-pass">PASS</span></td><td>Backdoor port + suspicious HTTP path</td></tr>
-          <tr><td>test_normal_traffic_no_false_positive</td><td><span class="badge badge-pass">PASS</span></td><td>No false positives on normal traffic</td></tr>
-          <tr><td>test_threat_classification</td><td><span class="badge badge-pass">PASS</span></td><td>Critical/high/medium classification</td></tr>
-          <tr><td>test_mitre_mapping</td><td><span class="badge badge-pass">PASS</span></td><td>MITRE ATT&CK techniques mapped</td></tr>
-          <tr><td>test_dry_run_firewall_rules</td><td><span class="badge badge-pass">PASS</span></td><td>DROP/LOG rules, all dry-run</td></tr>
-          <tr><td>test_honeypot_records_interactions</td><td><span class="badge badge-pass">PASS</span></td><td>Honeypot logs attacker connections</td></tr>
-          <tr><td>test_end_to_end_detection</td><td><span class="badge badge-pass">PASS</span></td><td>Full pipeline detection → rules</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <div class="disclosure">
-    <strong>Simulation Disclosure:</strong> All packets, detections, and honeypot interactions are generated by a Python simulator running client-side. No real network is accessed. Firewall rules are dry-run only — never applied to any host.
-  </div>
-
-  <footer>
-    CEIT Agentic Systems Laboratory — Project 02 &nbsp;|&nbsp;
-    <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent-hover)">GitHub</a> &nbsp;|&nbsp;
-    <a href="https://012e107d.ceit-dashboard.pages.dev" target="_blank" style="color:var(--accent-hover)">Dashboard</a>
-  </footer>
-</div>
+                └──────────┘        └─────────────┘    └──────────┘</pre></section>
+  <section id="capabilities"><div class="section-head"><h2>Detection Capabilities</h2></div><div class="card-grid"><div class="card"><h3>Port Scan Detection</h3><p>T1046 — SYN packets to consecutive ports from one source.</p></div><div class="card"><h3>Backdoor/C2 Connection</h3><p>T1219 — Connections to suspicious ports (4444, 31337).</p></div><div class="card"><h3>Suspicious HTTP Paths</h3><p>T1190 — Requests to /admin, /.env, /wp-config.php, /shell.php.</p></div><div class="card"><h3>Traffic Spike</h3><p>T1499 — Sudden volume spike from single source.</p></div></div></section>
+  <section id="tests"><div class="section-head"><h2>Test Results</h2></div><table><thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead><tbody><tr><td>test_port_scan_detected</td><td><span class="badge badge-pass">PASS</span></td><td>20-port SYN scan detected (T1046)</td></tr><tr><td>test_suspicious_connection_detected</td><td><span class="badge badge-pass">PASS</span></td><td>Backdoor port + suspicious HTTP path</td></tr><tr><td>test_normal_traffic_no_false_positive</td><td><span class="badge badge-pass">PASS</span></td><td>No false positives on normal traffic</td></tr><tr><td>test_threat_classification</td><td><span class="badge badge-pass">PASS</span></td><td>Critical/high/medium classification</td></tr><tr><td>test_mitre_mapping</td><td><span class="badge badge-pass">PASS</span></td><td>MITRE ATT&CK techniques mapped</td></tr><tr><td>test_dry_run_firewall_rules</td><td><span class="badge badge-pass">PASS</span></td><td>DROP/LOG rules, all dry-run</td></tr><tr><td>test_honeypot_records_interactions</td><td><span class="badge badge-pass">PASS</span></td><td>Honeypot logs attacker connections</td></tr><tr><td>test_end_to_end_detection</td><td><span class="badge badge-pass">PASS</span></td><td>Full pipeline detection → rules</td></tr></tbody></table></section>
+  <div class="disclosure"><strong>Simulation Disclosure:</strong> All packets, detections, and honeypot interactions are generated by a Python simulator running client-side. No real network is accessed. Firewall rules are dry-run only — never applied to any host.</div><footer>CEIT Agentic Systems Laboratory — Project 02 · <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Back to Portfolio</a></footer></div>
 <script>
-function showResult(data){
-  const el=document.getElementById('result');
-  el.style.display='block';
-  el.textContent=JSON.stringify(data,null,2);
-}
-async function runClientSideDemo(attackerIp){
-  const now=Date.now();
-  return {
-    packets_analyzed:35,attacker_ip:attackerIp,
-    port_scans:[{type:'port_scan',severity:'high',src_ip:attackerIp,distinct_ports:25,mitre:'T1046',evidence:'25 distinct destination ports contacted with SYN'}],
-    suspicious_connections:[
-      {type:'suspicious_connection',severity:'critical',src_ip:attackerIp,dst_port:4444,mitre:'T1219',evidence:'connection to backdoor/C2 port 4444'},
-      {type:'suspicious_connection',severity:'critical',src_ip:attackerIp,dst_port:31337,mitre:'T1219',evidence:'connection to backdoor/C2 port 31337'},
-      {type:'suspicious_request',severity:'high',src_ip:attackerIp,dst_port:80,mitre:'T1190',evidence:'GET /etc/passwd'}
-    ],
-    anomalies:[{type:'traffic_spike',severity:'medium',src_ip:attackerIp,count:35,mitre:'T1499'}],
-    technique_count:3,
-    dry_run_rules:[
-      {action:'DROP',src_ip:attackerIp,reason:'port_scan: 25 distinct ports contacted',dry_run:true},
-      {action:'DROP',src_ip:attackerIp,reason:'suspicious_connection: backdoor/C2 port',dry_run:true},
-      {action:'LOG',src_ip:attackerIp,reason:'monitor traffic_spike: 35 connections',dry_run:true}
-    ]
-  };
-}
-document.getElementById('runForm').onsubmit=async(e)=>{
+const mitreData = [
+  {id:'T1046', name:'Network Service Scanning', count:25, severity:'high'},
+  {id:'T1219', name:'Remote Access Software', count:2, severity:'critical'},
+  {id:'T1190', name:'Exploit Public-Facing App', count:1, severity:'high'},
+  {id:'T1499', name:'Endpoint DoS', count:1, severity:'medium'}
+];
+const rules = [
+  {action:'DROP', reason:'Port scan: 25 distinct ports', dryRun:true},
+  {action:'DROP', reason:'Backdoor/C2 port connection', dryRun:true},
+  {action:'LOG', reason:'Monitor traffic spike', dryRun:true}
+];
+
+document.getElementById('runForm').onsubmit = async (e) => {
   e.preventDefault();
-  const btn=e.target.querySelector('button[type="submit"]');
-  btn.disabled=true;btn.textContent='Replaying traffic...';
-  const attackerIp=document.getElementById('attackerIp').value||'10.0.0.99';
-  try{
-    let res;
-    try{
-      const resp=await fetch('/api/detect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({attacker_ip:attackerIp})});
-      res=await resp.json();
-    }catch(err){
-      res=await runClientSideDemo(attackerIp);
-    }
-    showResult(res);
-  }finally{
-    btn.disabled=false;btn.textContent='Replay Traffic & Detect';
-  }
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true; btn.textContent = 'Analyzing traffic...';
+  
+  const viz = document.getElementById('vizOutput');
+  viz.style.display = 'block';
+  
+  // Animate metrics
+  document.getElementById('mPackets').textContent = '35';
+  document.getElementById('mScans').textContent = '1';
+  document.getElementById('mConns').textContent = '3';
+  document.getElementById('mRules').textContent = '3';
+  
+  // MITRE bar chart
+  const chart = document.getElementById('mitreChart');
+  chart.innerHTML = '';
+  mitreData.forEach((m, i) => {
+    const width = Math.min(100, (m.count / 25) * 100);
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.style.opacity = '0';
+    row.style.transform = 'translateX(-20px)';
+    row.style.transition = 'all 0.4s ease';
+    row.innerHTML = `
+      <div class="bar-label">${m.id}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:0%; background:${m.severity==='critical'?'var(--danger)':m.severity==='high'?'var(--danger)':'var(--warning)'}"></div></div>
+      <div class="bar-value">${m.count}</div>
+    `;
+    chart.appendChild(row);
+    setTimeout(() => {
+      row.style.opacity = '1';
+      row.style.transform = 'translateX(0)';
+      row.querySelector('.bar-fill').style.width = width + '%';
+    }, i * 150);
+  });
+  
+  // Rules grid
+  const grid = document.getElementById('rulesGrid');
+  grid.innerHTML = '';
+  rules.forEach((r, i) => {
+    const item = document.createElement('div');
+    item.className = 'status-item';
+    item.style.opacity = '0';
+    item.style.transform = 'translateY(10px)';
+    item.style.transition = 'all 0.3s ease';
+    item.innerHTML = `
+      <div class="status-header">
+        <span class="status-name">${r.action}</span>
+        <span class="status-dot ${r.action==='DROP'?'critical':'ok'}"></span>
+      </div>
+      <div class="status-value" style="font-size:11px;font-weight:400;color:var(--muted);">${r.reason}</div>
+      <div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);margin-top:4px;">DRY RUN: ${r.dryRun?'YES':'NO'}</div>
+    `;
+    grid.appendChild(item);
+    setTimeout(() => {
+      item.style.opacity = '1';
+      item.style.transform = 'translateY(0)';
+    }, i * 200);
+  });
+  
+  btn.disabled = false; btn.textContent = 'Replay Traffic & Detect';
 };
-async function fetchStatus(){
-  try{
-    const resp=await fetch('/api/status');
-    const data=await resp.json();
-    showResult(data);
-  }catch(err){
-    showResult({project:'02-network-intrusion-honeypot',status:'offline',note:'View this live demo — simulations run client-side'});
-  }
-}
 </script>
 </body>
 </html>

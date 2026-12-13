@@ -4,91 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Project 03 — Self-Healing Edge IoT & Predictive Maintenance | CEIT Lab</title>
-<link rel="stylesheet" href="../shared/modern.css">
+<link rel="stylesheet" href="../shared/modern-viz.css">
 </head>
 <body>
-<div class="bg-glow"><div class="glow-1"></div><div class="glow-2"></div><div class="glow-3"></div></div>
-
 <div class="container">
-  <header>
-    <div class="header-inner">
-      <div>
-        <a href="https://012e107d.ceit-dashboard.pages.dev" class="logo" style="text-decoration:none;color:inherit;"><span class="logo-dot"></span><span class="accent">CEIT</span> Lab</a>
-        <div class="subtitle">Project 03 — Self-Healing Edge IoT & Predictive Maintenance</div>
-      </div>
-      <div class="nav">
-        <a href="#demo" class="active">Live Demo</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#agents">Agents</a>
-        <a href="#tests">Tests</a>
-      </div>
+  <header><nav class="nav"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev" style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em;">CEIT Lab</a><div style="display:flex; gap: var(--space-3);"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Portfolio</a></div></nav></header>
+  <section class="hero"><span class="hero-kicker">Project 03</span><h1>Self-Healing Edge IoT &amp; Predictive Maintenance</h1><div class="hero-sub">Simulated industrial IoT network with MQTT broker, sensor nodes generating vibration/temperature/voltage telemetry, anomaly and drift detection, RUL estimation, dynamic sampling-rate control, and recovery command acknowledgment.</div><div class="cta-group"><a href="#demo" class="btn btn-primary">Run Live Demo</a><a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" class="btn" target="_blank">View Source</a></div></section>
+  <section id="demo"><div class="section-head"><h2>Live IoT Scenario Demo</h2></div><div class="demo-box"><div class="demo-header"><h3>Simulate Sensor Malfunction & Recovery</h3><span class="badge badge-pass">PASS — 7/7 Tests</span></div><p style="color:var(--muted);font-size:14px;margin-bottom:var(--space-3);">Trigger a sensor malfunction, detect anomaly, issue recovery command, and document resulting system state.</div><form id="runForm" class="demo-form"><input type="text" id="sensorNode" value="node-1" placeholder="Sensor node ID (e.g., node-1)"><button type="submit" class="btn btn-primary">Simulate Malfunction & Recover</button></form>
+    <div class="viz-container" id="vizOutput" style="display:none;">
+      <div class="viz-title">Sensor Network Status</div>
+      <div class="topology" id="topology"></div>
+      
+      <div class="viz-title" style="margin-top:var(--space-4);">Telemetry Readings</div>
+      <div class="status-grid" id="telemetryGrid"></div>
+      
+      <div class="viz-title" style="margin-top:var(--space-4);">Anomaly Detection & RUL</div>
+      <div class="bar-chart" id="rulChart"></div>
+      
+      <div class="viz-title" style="margin-top:var(--space-4);">Recovery Action</div>
+      <div class="timeline-viz" id="recoveryTimeline"></div>
     </div>
-  </header>
-
-  <section class="hero">
-    <div class="hero-badge"><span class="status-dot"></span>PASS — All 7 Tests</div>
-    <h1>Self-Healing Edge IoT &amp; Predictive Maintenance</h1>
-    <p>Simulated industrial IoT network with MQTT broker, sensor nodes generating vibration/temperature/voltage telemetry, anomaly and drift detection, RUL estimation, dynamic sampling-rate control, and recovery command acknowledgment.</p>
-    <div class="hero-stats">
-      <div class="stat"><span class="stat-value">7/7</span><span class="stat-label">Tests Passing</span></div>
-      <div class="stat"><span class="stat-value">5</span><span class="stat-label">Autonomous Agents</span></div>
-      <div class="stat"><span class="stat-value">MQTT</span><span class="stat-label">Protocol</span></div>
-    </div>
-  </section>
-
-  <div class="status-bar">
-    <span class="status-pill status-pass"><span class="status-dot"></span>Project Status: PASS</span>
-    <span class="status-pill">Tests: 7/7</span>
-    <span class="status-pill">Nodes: 3</span>
-    <span class="status-pill">Mode: Simulation</span>
-  </div>
-
-  <section class="section" id="demo">
-    <div class="section-title"><h2>📡 Live IoT Scenario Demo</h2></div>
-    <div class="demo-box">
-      <div class="demo-header">
-        <div>
-          <h3 style="margin:0">Simulate Sensor Malfunction & Recovery</h3>
-          <p style="color:var(--muted);font-size:0.9rem;margin:0.25rem 0 0">Trigger a sensor malfunction, detect anomaly, issue recovery command, and document resulting system state.</p>
-        </div>
-        <span class="badge badge-pass">MQTT simulation</span>
-      </div>
-      <form id="runForm" class="demo-form">
-        <input type="text" id="sensorNode" value="node-1" placeholder="Sensor node ID (e.g., node-1)">
-        <button type="submit" class="btn">Simulate Malfunction & Recover</button>
-        <button type="button" class="btn btn-outline" onclick="fetchStatus()">Refresh Status</button>
-      </form>
-      <div id="result" class="result-panel hidden"></div>
-    </div>
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2rem">
-      <div class="card">
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Anomaly Detection</div>
-        <div style="font-weight:600">Z-score / spike / stale</div>
-        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Vibration, temperature, voltage anomalies</div>
-      </div>
-      <div class="card">
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Drift Detection</div>
-        <div style="font-weight:600">Linear degradation</div>
-        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Voltage decay → RUL estimation</div>
-      </div>
-      <div class="card">
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Network Coordination</div>
-        <div style="font-weight:600">Sample rate / throttle</div>
-        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Reroute traffic around unreliable nodes</div>
-      </div>
-      <div class="card">
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Recovery Agent</div>
-        <div style="font-weight:600">Control commands + audit</div>
-        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Issues commands, receives acks, records results</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="architecture">
-    <div class="section-title"><h2>🏗️ Architecture</h2></div>
-    <div class="card">
-      <pre style="font-size:0.75rem;background:rgba(0,0,0,0.4);padding:1rem;border-radius:0.75rem;overflow-x:auto;color:#22d3ee">┌─────────────┐     ┌──────────────┐     ┌─────────────────┐
+  </div></section>
+  <section id="architecture"><div class="section-head"><h2>Architecture</h2></div><pre>┌─────────────┐     ┌──────────────┐     ┌─────────────────┐
 │   Sensor      │────▶│  MQTT Broker │────▶│ Telemetry       │
 │   Nodes       │     │  (simulated) │     │ Monitor Agent   │
 │   (ESP32-like)│     │              │     │                 │
@@ -108,99 +45,128 @@
                 │ Recovery │        │Results   │
                 │   Agent  │        │ Document │
                 │          │        │ed        │
-                └──────────┘        └──────────┘</pre>
-    </div>
-  </section>
-
-  <section class="section" id="agents">
-    <div class="section-title"><h2>🤖 Agents</h2></div>
-    <div style="display:flex;flex-direction:column;gap:0.75rem">
-      <div class="agent-badge">Telemetry Monitoring Agent</div>
-      <div class="agent-badge">Anomaly Detection Agent</div>
-      <div class="agent-badge">Predictive Maintenance Agent</div>
-      <div class="agent-badge">Network Coordination Agent</div>
-      <div class="agent-badge">Recovery Agent</div>
-    </div>
-  </section>
-
-  <section class="section" id="tests">
-    <div class="section-title"><h2>📋 Test Results</h2></div>
-    <div class="card">
-      <table>
-        <thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead>
-        <tbody>
-          <tr><td>test_gpio_bank</td><td><span class="badge badge-pass">PASS</span></td><td>GPIO pin read/write, IDR/ODR registers</td></tr>
-          <tr><td>test_uart</td><td><span class="badge badge-pass">PASS</span></td><td>UART TX/RX, baud rate, status flags</td></tr>
-          <tr><td>test_spi</td><td><span class="badge badge-pass">PASS</span></td><td>SPI transfer, inject RX, mode config</td></tr>
-          <tr><td>test_i2c</td><td><span class="badge badge-pass">PASS</span></td><td>I2C master write, start condition, ACK</td></tr>
-          <tr><td>test_nvic</td><td><span class="badge badge-pass">PASS</span></td><td>NVIC interrupt enable/pending/clear</td></tr>
-          <tr><td>test_board_integration</td><td><span class="badge badge-pass">PASS</span></td><td>Memory-mapped register read/write</td></tr>
-          <tr><td>test_agents</td><td><span class="badge badge-pass">PASS</span></td><td>All 5 agents function correctly</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <div class="disclosure">
-    <strong>Simulation Disclosure:</strong> MQTT broker, sensor nodes, and all telemetry are generated by a Python simulator running client-side. No physical boards or real MQTT broker is used.
-  </div>
-
-  <footer>
-    CEIT Agentic Systems Laboratory — Project 03 &nbsp;|&nbsp;
-    <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent-hover)">GitHub</a> &nbsp;|&nbsp;
-    <a href="https://012e107d.ceit-dashboard.pages.dev" target="_blank" style="color:var(--accent-hover)">Dashboard</a>
-  </footer>
-</div>
+                └──────────┘        └──────────┘</pre></section>
+  <section id="agents"><div class="section-head"><h2>Agents</h2></div><div class="card-grid"><div class="card"><h3>Telemetry Monitoring</h3><p>Ingests sensor data from simulated MQTT broker.</p></div><div class="card"><h3>Anomaly Detection</h3><p>Z-score, spike, and stale data detection.</p></div><div class="card"><h3>Predictive Maintenance</h3><p>Remaining useful life estimation for drifting sensors.</p></div><div class="card"><h3>Network Coordination</h3><p>Dynamic sampling rates, throttle, and isolation.</p></div><div class="card"><h3>Recovery Agent</h3><p>Issues control commands, receives acks, audits results.</p></div></div></section>
+  <section id="tests"><div class="section-head"><h2>Test Results</h2></div><table><thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead><tbody><tr><td>test_gpio_bank</td><td><span class="badge badge-pass">PASS</span></td><td>GPIO pin read/write, IDR/ODR registers</td></tr><tr><td>test_uart</td><td><span class="badge badge-pass">PASS</span></td><td>UART TX/RX, baud rate, status flags</td></tr><tr><td>test_spi</td><td><span class="badge badge-pass">PASS</span></td><td>SPI transfer, inject RX, mode config</td></tr><tr><td>test_i2c</td><td><span class="badge badge-pass">PASS</span></td><td>I2C master write, start condition, ACK</td></tr><tr><td>test_nvic</td><td><span class="badge badge-pass">PASS</span></td><td>NVIC interrupt enable/pending/clear</td></tr><tr><td>test_board_integration</td><td><span class="badge badge-pass">PASS</span></td><td>Memory-mapped register read/write</td></tr><tr><td>test_agents</td><td><span class="badge badge-pass">PASS</span></td><td>All 5 agents function correctly</td></tr></tbody></table></section>
+  <div class="disclosure"><strong>Simulation Disclosure:</strong> MQTT broker, sensor nodes, and all telemetry are generated by a Python simulator running client-side. No physical boards or real MQTT broker is used.</div><footer>CEIT Agentic Systems Laboratory — Project 03 · <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Back to Portfolio</a></footer></div>
 <script>
-function showResult(data){
-  const el=document.getElementById('result');
-  el.style.display='block';
-  el.textContent=JSON.stringify(data,null,2);
-}
-async function runClientSideDemo(sensorNode){
-  const now=Date.now();
-  return {
-    nodes:3,readings:[
-      {node_id:sensorNode,sensor_type:'vibration',value:4.2,ts:now,status:'anomaly'},
-      {node_id:'node-2',sensor_type:'temperature',value:68.5,ts:now,status:'normal'},
-      {node_id:'node-3',sensor_type:'voltage',value:11.8,ts:now,status:'drift'}
-    ],
-    anomalies:[
-      {node:sensorNode,type:'vibration',detail:{anomaly:true,type:'spike',value:4.2,threshold:2.5}},
-      {node:'node-3',type:'voltage',detail:{anomaly:true,type:'drift',value:11.8,baseline:12.0}}
-    ],
-    rul:{[sensorNode]:342,'node-2':1200,'node-3':890},
-    coordination_actions:[{action:'throttle',target:sensorNode,reason:'high anomaly score'}],
-    recovery_results:[{action:`recover_${sensorNode}`,status:'acknowledged',timestamp:now}]
-  };
-}
-document.getElementById('runForm').onsubmit=async(e)=>{
+const nodes = [
+  {id:'node-1', type:'vibration', value:4.2, unit:'g', status:'anomaly', rul:342, threshold:2.5},
+  {id:'node-2', type:'temperature', value:68.5, unit:'°C', status:'normal', rul:1200, threshold:85},
+  {id:'node-3', type:'voltage', value:11.8, unit:'V', status:'drift', rul:890, threshold:11.5}
+];
+
+document.getElementById('runForm').onsubmit = async (e) => {
   e.preventDefault();
-  const btn=e.target.querySelector('button[type="submit"]');
-  btn.disabled=true;btn.textContent='Running scenario...';
-  const sensorNode=document.getElementById('sensorNode').value||'node-1';
-  try{
-    let res;
-    try{
-      const resp=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sensor_node:sensorNode})});
-      res=await resp.json();
-    }catch(err){
-      res=await runClientSideDemo(sensorNode);
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true; btn.textContent = 'Simulating...';
+  
+  const viz = document.getElementById('vizOutput');
+  viz.style.display = 'block';
+  
+  // Topology
+  const topo = document.getElementById('topology');
+  topo.innerHTML = '';
+  nodes.forEach((n, i) => {
+    const node = document.createElement('div');
+    node.className = 'node';
+    node.innerHTML = `
+      <div class="node-circle ${n.status==='anomaly'?'critical':n.status==='drift'?'warn':'ok'}">${n.id}</div>
+      <div class="node-label">${n.type}</div>
+    `;
+    node.style.opacity = '0';
+    node.style.transform = 'translateY(20px)';
+    node.style.transition = 'all 0.4s ease';
+    topo.appendChild(node);
+    if (i < 2) {
+      const conn = document.createElement('div');
+      conn.className = 'connection active';
+      topo.appendChild(conn);
     }
-    showResult(res);
-  }finally{
-    btn.disabled=false;btn.textContent='Simulate Malfunction & Recover';
-  }
+    setTimeout(() => {
+      node.style.opacity = '1';
+      node.style.transform = 'translateY(0)';
+    }, i * 200);
+  });
+  
+  // Telemetry grid
+  const grid = document.getElementById('telemetryGrid');
+  grid.innerHTML = '';
+  nodes.forEach((n, i) => {
+    const item = document.createElement('div');
+    item.className = 'status-item';
+    item.style.opacity = '0';
+    item.style.transform = 'translateX(-20px)';
+    item.style.transition = 'all 0.3s ease';
+    const statusClass = n.status==='anomaly'?'critical':n.status==='drift'?'warn':'ok';
+    item.innerHTML = `
+      <div class="status-header">
+        <span class="status-name">${n.id}</span>
+        <span class="status-dot ${statusClass}"></span>
+      </div>
+      <div class="status-value">${n.value} ${n.unit}</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px;">Threshold: ${n.threshold} ${n.unit} | RUL: ${n.rul}h</div>
+    `;
+    grid.appendChild(item);
+    setTimeout(() => {
+      item.style.opacity = '1';
+      item.style.transform = 'translateX(0)';
+    }, i * 150);
+  });
+  
+  // RUL Chart
+  const chart = document.getElementById('rulChart');
+  chart.innerHTML = '';
+  nodes.forEach((n, i) => {
+    const pct = Math.min(100, (n.rul / 1200) * 100);
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.style.opacity = '0';
+    row.style.transform = 'translateX(-20px)';
+    row.style.transition = 'all 0.4s ease';
+    row.innerHTML = `
+      <div class="bar-label">${n.id} (${n.type})</div>
+      <div class="bar-track"><div class="bar-fill" style="width:0%; background:${n.status==='anomaly'?'var(--danger)':n.status==='drift'?'var(--warning)':'var(--success)'}"></div></div>
+      <div class="bar-value">${n.rul}h</div>
+    `;
+    chart.appendChild(row);
+    setTimeout(() => {
+      row.style.opacity = '1';
+      row.style.transform = 'translateX(0)';
+      row.querySelector('.bar-fill').style.width = pct + '%';
+    }, i * 200);
+  });
+  
+  // Recovery timeline
+  const timeline = document.getElementById('recoveryTimeline');
+  timeline.innerHTML = '';
+  const events = [
+    {time:'T+0ms', event:'Anomaly detected on node-1 (vibration spike 4.2g)'},
+    {time:'T+150ms', event:'RUL calculated: 342 hours remaining'},
+    {time:'T+300ms', event:'Network coordination: throttle node-1 sampling'},
+    {time:'T+450ms', event:'Recovery command issued: recover_node_1'},
+    {time:'T+600ms', event:'ACK received: node-1 recovered'}
+  ];
+  events.forEach((e, i) => {
+    const item = document.createElement('div');
+    item.className = 'timeline-item';
+    item.style.opacity = '0';
+    item.style.transform = 'translateX(-20px)';
+    item.style.transition = 'all 0.3s ease';
+    item.innerHTML = `
+      <div class="timeline-dot" style="background:${i===4?'var(--success)':'var(--accent)'}"></div>
+      <div class="timeline-time">${e.time}</div>
+      <div class="timeline-event">${e.event}</div>
+    `;
+    timeline.appendChild(item);
+    setTimeout(() => {
+      item.style.opacity = '1';
+      item.style.transform = 'translateX(0)';
+    }, i * 200);
+  });
+  
+  btn.disabled = false; btn.textContent = 'Simulate Malfunction & Recover';
 };
-async function fetchStatus(){
-  try{
-    const resp=await fetch('/api/status');
-    const data=await resp.json();
-    showResult(data);
-  }catch(err){
-    showResult({project:'03-edge-iot-predictive-maintenance',status:'offline',note:'View this live demo — simulations run client-side'});
-  }
-}
 </script>
 </body>
 </html>

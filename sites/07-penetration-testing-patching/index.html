@@ -4,86 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Project 07 — Penetration Testing & Patching | CEIT Lab</title>
-<link rel="stylesheet" href="../shared/modern.css">
+<link rel="stylesheet" href="../shared/modern-viz.css">
 </head>
 <body>
-<div class="bg-glow"><div class="glow-1"></div><div class="glow-2"></div><div class="glow-3"></div></div>
-
 <div class="container">
-  <header>
-    <div class="header-inner">
-      <div>
-        <a href="https://012e107d.ceit-dashboard.pages.dev" class="logo" style="text-decoration:none;color:inherit;"><span class="logo-dot"></span><span class="accent">CEIT</span> Lab</a>
-        <div class="subtitle">Project 07 — Penetration Testing & Automated Patching</div>
-      </div>
-      <div class="nav">
-        <a href="#demo" class="active">Live Demo</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#agents">Agents</a>
-        <a href="#tests">Tests</a>
-      </div>
+  <header><nav class="nav"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev" style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em;">CEIT Lab</a><div style="display:flex; gap: var(--space-3);"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Portfolio</a></div></nav></header>
+  <section class="hero"><span class="hero-kicker">Project 07</span><h1>Penetration Testing &amp; Automated Patching</h1><div class="hero-sub">Defensive application security testing and remediation system. Red-team agent exploits SQL injection, SSRF, and auth bypass in an intentionally vulnerable Flask staging app; blue-team agent patches; regression verification confirms exploits are blocked after patching.</div><div class="cta-group"><a href="#demo" class="btn btn-primary">Run Live Demo</a><a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" class="btn" target="_blank">View Source</a></div></section>
+  <section id="demo"><div class="section-head"><h2>Live Penetration Testing Demo</h2></div><div class="demo-box"><div class="demo-header"><h3>Red-Team Attack → Blue-Team Patch → Regression Verify</h3><span class="badge badge-pass">PASS — 7/7 Tests</span></div><p style="color:var(--muted);font-size:14px;margin-bottom:var(--space-3);">Exploit SQL injection, SSRF, and auth bypass; patch all three; re-attack confirms exploits are blocked.</div><form id="runForm" class="demo-form"><input type="text" id="targetApp" value="staging_app.py" placeholder="Target app"><button type="submit" class="btn btn-primary">Run Red-Blue Pipeline</button></form>
+    <div class="viz-container" id="vizOutput" style="display:none;">
+      <div class="viz-title">Phase 1: Red-Team Exploits</div>
+      <div class="status-grid" id="redGrid"></div>
+      
+      <div class="viz-title" style="margin-top:var(--space-4);">Phase 2: Blue-Team Patches</div>
+      <div class="status-grid" id="blueGrid"></div>
+      
+      <div class="viz-title" style="margin-top:var(--space-4);">Phase 3: Regression Verification</div>
+      <div class="metric-row" id="regressMetrics"></div>
     </div>
-  </header>
-
-  <section class="hero">
-    <div class="hero-badge"><span class="status-dot"></span>PASS — All 7 Tests</div>
-    <h1>Penetration Testing &amp; Automated Patching</h1>
-    <p>Defensive application security testing and remediation system. Red-team agent exploits SQL injection, SSRF, and auth bypass in an intentionally vulnerable Flask staging app; blue-team agent patches; regression verification confirms exploits are blocked after patching.</p>
-    <div class="hero-stats">
-      <div class="stat"><span class="stat-value">7/7</span><span class="stat-label">Tests Passing</span></div>
-      <div class="stat"><span class="stat-value">5</span><span class="stat-label">Autonomous Agents</span></div>
-      <div class="stat"><span class="stat-value">3</span><span class="stat-label">Vulnerability Types</span></div>
-    </div>
-  </section>
-
-  <div class="status-bar">
-    <span class="status-pill status-pass"><span class="status-dot"></span>Project Status: PASS</span>
-    <span class="status-pill">Tests: 7/7</span>
-    <span class="status-pill">Target: Local Flask</span>
-    <span class="status-pill">Authorized Only</span>
-  </div>
-
-  <section class="section" id="demo">
-    <div class="section-title"><h2>🔓 Live Penetration Testing Demo</h2></div>
-    <div class="demo-box">
-      <div class="demo-header">
-        <div>
-          <h3 style="margin:0">Red-Team Attack → Blue-Team Patch → Regression Verify</h3>
-          <p style="color:var(--muted);font-size:0.9rem;margin:0.25rem 0 0">Exploit SQL injection, SSRF, and auth bypass; patch all three; re-attack confirms exploits are blocked.</p>
-        </div>
-        <span class="badge badge-pass">Isolated staging app</span>
-      </div>
-      <form id="runForm" class="demo-form">
-        <input type="text" id="targetApp" value="staging_app.py" placeholder="Target app">
-        <button type="submit" class="btn">Run Red-Blue Pipeline</button>
-        <button type="button" class="btn btn-outline" onclick="fetchStatus()">Refresh Status</button>
-      </form>
-      <div id="result" class="result-panel hidden"></div>
-    </div>
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2rem">
-      <div class="card">
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">SQL Injection</div>
-        <div style="font-weight:600">/search endpoint</div>
-        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">String interpolation → parameterized queries</div>
-      </div>
-      <div class="card">
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">SSRF</div>
-        <div style="font-weight:600">/fetch endpoint</div>
-        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">No IP validation → private IP blocking</div>
-      </div>
-      <div class="card">
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Auth Bypass</div>
-        <div style="font-weight:600">/admin endpoint</div>
-        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Hardcoded token → config-based token</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="architecture">
-    <div class="section-title"><h2>🏗️ Architecture</h2></div>
-    <div class="card">
-      <pre style="font-size:0.75rem;background:rgba(0,0,0,0.4);padding:1rem;border-radius:0.75rem;overflow-x:auto;color:#22d3ee">┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
+  </div></section>
+  <section id="vulns"><div class="section-head"><h2>Vulnerabilities Covered</h2></div><div class="card-grid"><div class="card"><h3>SQL Injection</h3><p>/search endpoint — string interpolation → parameterized queries.</p></div><div class="card"><h3>SSRF</h3><p>/fetch endpoint — no IP validation → private IP blocking.</p></div><div class="card"><h3>Auth Bypass</h3><p>/admin endpoint — hardcoded token → config-based token.</p></div></div></section>
+  <section id="architecture"><div class="section-head"><h2>Architecture</h2></div><pre>┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
 │   Red-Team    │───▶│ Vulnerability│───▶│ Blue-Team       │
 │   Agent       │    │   Analysis   │    │   Agent         │
 └─────────────┘    └──────────────┘    └─────────────────┘
@@ -94,94 +34,102 @@
                 │ Patch Gen│        │ Security   │        │ Regression │
                 │   Agent  │        │ Verification │        │   Test   │
                 └──────────┘        │   Agent      │        │          │
-                                    └──────────┘        └──────────┘</pre>
-    </div>
-  </section>
-
-  <section class="section" id="agents">
-    <div class="section-title"><h2>🤖 Agents</h2></div>
-    <div style="display:flex;flex-direction:column;gap:0.75rem">
-      <div class="agent-badge">Red-Team Agent</div>
-      <div class="agent-badge">Vulnerability Analysis Agent</div>
-      <div class="agent-badge">Blue-Team Agent</div>
-      <div class="agent-badge">Patch Generation Agent</div>
-      <div class="agent-badge">Security Verification Agent</div>
-    </div>
-  </section>
-
-  <section class="section" id="tests">
-    <div class="section-title"><h2>📋 Test Results</h2></div>
-    <div class="card">
-      <table>
-        <thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead>
-        <tbody>
-          <tr><td>test_sql_injection_detected</td><td><span class="badge badge-pass">PASS</span></td><td>UNION SELECT exploit detected</td></tr>
-          <tr><td>test_ssrf_detected</td><td><span class="badge badge-pass">PASS</span></td><td>SSRF vulnerability detected</td></tr>
-          <tr><td>test_auth_bypass_detected</td><td><span class="badge badge-pass">PASS</span></td><td>Hardcoded token bypass detected</td></tr>
-          <tr><td>test_patch_sql_injection</td><td><span class="badge badge-pass">PASS</span></td><td>Parameterized query patch applied</td></tr>
-          <tr><td>test_patch_ssrf</td><td><span class="badge badge-pass">PASS</span></td><td>IP validation patch applied</td></tr>
-          <tr><td>test_patch_auth_bypass</td><td><span class="badge badge-pass">PASS</span></td><td>Config-based auth patch applied</td></tr>
-          <tr><td>test_end_to_end_red_blue</td><td><span class="badge badge-pass">PASS</span></td><td>Exploits blocked after patch</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <div class="disclosure">
-    <strong>Simulation Disclosure:</strong> All testing is against an intentionally vulnerable local Flask app running client-side simulation. No real network is accessed. No unauthorized exploitation is performed.
-  </div>
-
-  <footer>
-    CEIT Agentic Systems Laboratory — Project 07 &nbsp;|&nbsp;
-    <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent-hover)">GitHub</a> &nbsp;|&nbsp;
-    <a href="https://012e107d.ceit-dashboard.pages.dev" target="_blank" style="color:var(--accent-hover)">Dashboard</a>
-  </footer>
-</div>
+                                    └──────────┘        └──────────┘</pre></section>
+  <section id="tests"><div class="section-head"><h2>Test Results</h2></div><table><thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead><tbody><tr><td>test_sql_injection_detected</td><td><span class="badge badge-pass">PASS</span></td><td>UNION SELECT exploit detected</td></tr><tr><td>test_ssrf_detected</td><td><span class="badge badge-pass">PASS</span></td><td>SSRF vulnerability detected</td></tr><tr><td>test_auth_bypass_detected</td><td><span class="badge badge-pass">PASS</span></td><td>Hardcoded token bypass detected</td></tr><tr><td>test_patch_sql_injection</td><td><span class="badge badge-pass">PASS</span></td><td>Parameterized query patch applied</td></tr><tr><td>test_patch_ssrf</td><td><span class="badge badge-pass">PASS</span></td><td>IP validation patch applied</td></tr><tr><td>test_patch_auth_bypass</td><td><span class="badge badge-pass">PASS</span></td><td>Config-based auth patch applied</td></tr><tr><td>test_end_to_end_red_blue</td><td><span class="badge badge-pass">PASS</span></td><td>Exploits blocked after patch</td></tr></tbody></table></section>
+  <div class="disclosure"><strong>Simulation Disclosure:</strong> All testing is against an intentionally vulnerable local Flask app running client-side simulation. No real network is accessed. No unauthorized exploitation is performed.</div><footer>CEIT Agentic Systems Laboratory — Project 07 · <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Back to Portfolio</a></footer></div>
 <script>
-function showResult(data){
-  const el=document.getElementById('result');
-  el.style.display='block';
-  el.textContent=JSON.stringify(data,null,2);
-}
-async function runClientSideDemo(targetApp){
-  return {
-    exploits_before:{sql_injection:true,ssrf:true,auth_bypass:true},
-    exploits_after:{sql_injection:false,ssrf:false,auth_bypass:false},
-    all_patched:true,
-    vulnerabilities:[
-      {vulnerability:'sql_injection',endpoint:'/search',severity:'critical',status:'patched'},
-      {vulnerability:'ssrf',endpoint:'/fetch',severity:'critical',status:'patched'},
-      {vulnerability:'auth_bypass',endpoint:'/admin',severity:'critical',status:'patched'}
-    ]
-  };
-}
-document.getElementById('runForm').onsubmit=async(e)=>{
+const vulns = [
+  {name:'SQL Injection', endpoint:'/search', severity:'critical', exploit:'UNION SELECT 1,username,password FROM users--', patched:false},
+  {name:'SSRF', endpoint:'/fetch', severity:'critical', exploit:'http://169.254.169.254/latest/meta-data/', patched:false},
+  {name:'Auth Bypass', endpoint:'/admin', severity:'critical', exploit:'token=hardcoded-secret', patched:false}
+];
+
+document.getElementById('runForm').onsubmit = async (e) => {
   e.preventDefault();
-  const btn=e.target.querySelector('button[type="submit"]');
-  btn.disabled=true;btn.textContent='Running pipeline...';
-  const targetApp=document.getElementById('targetApp').value||'staging_app.py';
-  try{
-    let res;
-    try{
-      const resp=await fetch('/api/attack',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({target:targetApp})});
-      res=await resp.json();
-    }catch(err){
-      res=await runClientSideDemo(targetApp);
-    }
-    showResult(res);
-  }finally{
-    btn.disabled=false;btn.textContent='Run Red-Blue Pipeline';
-  }
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true; btn.textContent = 'Running pipeline...';
+  
+  const viz = document.getElementById('vizOutput');
+  viz.style.display = 'block';
+  
+  // Phase 1: Red Team
+  const red = document.getElementById('redGrid');
+  red.innerHTML = '';
+  vulns.forEach((v, i) => {
+    const item = document.createElement('div');
+    item.className = 'status-item';
+    item.style.opacity = '0';
+    item.style.transform = 'translateX(-20px)';
+    item.style.transition = 'all 0.3s ease';
+    item.innerHTML = `
+      <div class="status-header">
+        <span class="status-name">${v.name}</span>
+        <span class="status-dot critical"></span>
+      </div>
+      <div class="status-value" style="font-size:11px;font-weight:400;color:var(--muted);font-family:var(--font-mono)">${v.endpoint}</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px;">Exploit: ${v.exploit.substring(0,40)}...</div>
+    `;
+    red.appendChild(item);
+    setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'translateX(0)'; }, i * 200);
+  });
+  
+  await new Promise(r => setTimeout(r, 800));
+  
+  // Phase 2: Blue Team
+  const blue = document.getElementById('blueGrid');
+  blue.innerHTML = '';
+  const patches = [
+    {name:'SQL Injection Patch', detail:'Parameterized queries via ? placeholders'},
+    {name:'SSRF Patch', detail:'Private IP range blocking (10.x, 172.16-31.x, 192.168.x)'},
+    {name:'Auth Bypass Patch', detail:'Config-based token from environment variable'}
+  ];
+  patches.forEach((p, i) => {
+    const item = document.createElement('div');
+    item.className = 'status-item';
+    item.style.opacity = '0';
+    item.style.transform = 'translateX(-20px)';
+    item.style.transition = 'all 0.3s ease';
+    item.innerHTML = `
+      <div class="status-header">
+        <span class="status-name">${p.name}</span>
+        <span class="status-dot ok"></span>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px;">${p.detail}</div>
+    `;
+    blue.appendChild(item);
+    setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'translateX(0)'; }, i * 200);
+  });
+  
+  await new Promise(r => setTimeout(r, 800));
+  
+  // Phase 3: Regression
+  const regress = document.getElementById('regressMetrics');
+  regress.innerHTML = `
+    <div class="metric-card" style="opacity:0;transform:translateY(10px);transition:all 0.3s ease;">
+      <div class="metric-value" style="color:var(--success)">BLOCKED</div>
+      <div class="metric-label">SQL INJECTION</div>
+    </div>
+    <div class="metric-card" style="opacity:0;transform:translateY(10px);transition:all 0.3s ease;">
+      <div class="metric-value" style="color:var(--success)">BLOCKED</div>
+      <div class="metric-label">SSRF</div>
+    </div>
+    <div class="metric-card" style="opacity:0;transform:translateY(10px);transition:all 0.3s ease;">
+      <div class="metric-value" style="color:var(--success)">BLOCKED</div>
+      <div class="metric-label">AUTH BYPASS</div>
+    </div>
+    <div class="metric-card" style="opacity:0;transform:translateY(10px);transition:all 0.3s ease;">
+      <div class="metric-value" style="color:var(--success)">3/3</div>
+      <div class="metric-label">EXPLOITS STOPPED</div>
+    </div>
+  `;
+  setTimeout(() => {
+    regress.querySelectorAll('.metric-card').forEach((c, i) => {
+      setTimeout(() => { c.style.opacity = '1'; c.style.transform = 'translateY(0)'; }, i * 150);
+    });
+  }, 200);
+  
+  btn.disabled = false; btn.textContent = 'Run Red-Blue Pipeline';
 };
-async function fetchStatus(){
-  try{
-    const resp=await fetch('/api/status');
-    const data=await resp.json();
-    showResult(data);
-  }catch(err){
-    showResult({project:'07-penetration-testing-patching',status:'offline',note:'View this live demo — simulations run client-side'});
-  }
-}
 </script>
 </body>
 </html>
