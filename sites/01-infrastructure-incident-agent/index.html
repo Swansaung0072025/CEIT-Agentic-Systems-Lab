@@ -4,7 +4,39 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Project 01 — Autonomous Infrastructure & Incident Response | CEIT Lab</title>
-<link rel="stylesheet" href="../shared/modern-viz.css">
+<style>
+/* ── Design Tokens ── */
+:root{--bg:#ffffff;--surface:#f7f7f7;--text:#0a0a0a;--muted:#666666;--accent:#000000;--accent-rgb:0,0,0;--success:#22c55e;--success-rgb:34,197,94;--warning:#f59e0b;--danger:#ef4444;--info:#3b82f6;--border:#0a0a0a;--radius:0;--space-1:4px;--space-2:8px;--space-3:16px;--space-4:32px;--space-5:64px;--font-display:'Helvetica Neue',Helvetica,Arial,sans-serif;--font-mono:'Courier New',Courier,monospace;--transition:all 0.2s ease}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:var(--font-display);background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--text);text-decoration:none}a:hover{color:var(--muted)}
+.container{max-width:800px;margin:0 auto;padding:0 var(--space-3)}
+header{padding:var(--space-5) 0 var(--space-4);border-bottom:1px solid var(--border)}
+.nav{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500;letter-spacing:0.02em}.nav a{font-weight:400}.nav a:hover{color:var(--text)}
+.hero{padding:var(--space-5) 0 var(--space-6)}
+.hero-kicker{font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;color:var(--muted);text-transform:uppercase;margin-bottom:var(--space-3);display:block}
+h1{font-size:56px;font-weight:800;line-height:1.1;letter-spacing:-0.02em;margin-bottom:var(--space-3)}
+.hero-sub{font-size:18px;color:var(--muted);max-width:480px;margin-bottom:var(--space-5);line-height:1.6}
+.cta-group{display:flex;gap:var(--space-2);flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:var(--space-1);padding:var(--space-2) var(--space-4);font-size:13px;font-weight:600;letter-spacing:0.05em;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;transition:var(--transition)}.btn:hover{background:var(--surface)}.btn-primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}.btn-primary:hover{background:var(--text)}
+section{padding:var(--space-6) 0;border-bottom:1px solid #eee}section:last-child{border-bottom:none}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:var(--space-5)}.section-head h2{font-size:24px;font-weight:800;letter-spacing:-0.02em}.section-head a{font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase}
+.demo-box{background:var(--surface);border:1px solid #eee;padding:var(--space-5)}
+.demo-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-4)}.demo-header h3{font-size:18px;font-weight:800;margin:0}
+.demo-form{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-3)}
+.demo-form input,.demo-form select{padding:var(--space-2) var(--space-3);font-size:13px;font-family:var(--font-mono);border:1px solid var(--border);background:var(--bg);color:var(--text);flex:1;min-width:160px}.demo-form input:focus,.demo-form select:focus{outline:none;border-color:var(--accent)}
+.viz-container{background:var(--bg);border:1px solid #eee;padding:var(--space-4);margin-top:var(--space-4)}
+.viz-title{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:var(--space-3)}
+.metric-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--space-3);margin-top:var(--space-3)}
+.metric-card{background:var(--bg);border:1px solid #eee;padding:var(--space-3);text-align:center}.metric-value{font-size:28px;font-weight:800;line-height:1}.metric-label{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-top:var(--space-1)}
+.timeline-viz{position:relative;padding-left:var(--space-4);margin-top:var(--space-3)}.timeline-viz::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:#eee}.timeline-item{position:relative;padding-bottom:var(--space-4)}.timeline-item:last-child{padding-bottom:0}.timeline-dot{position:absolute;left:-12px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}.timeline-time{font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-bottom:2px}.timeline-event{font-size:13px;color:var(--text)}
+.bar-chart{display:flex;flex-direction:column;gap:var(--space-2);margin-top:var(--space-3)}.bar-row{display:flex;align-items:center;gap:var(--space-3)}.bar-label{width:120px;font-size:12px;color:var(--text)}.bar-track{flex:1;height:16px;background:#eee;position:relative;overflow:hidden}.bar-fill{height:100%;background:var(--accent);transition:width 0.6s ease}.bar-value{width:50px;font-family:var(--font-mono);font-size:11px;color:var(--muted);text-align:right}
+.topology{display:flex;justify-content:center;align-items:center;gap:var(--space-4);flex-wrap:wrap;padding:var(--space-4)}.node{display:flex;flex-direction:column;align-items:center;gap:var(--space-1)}.node-circle{width:60px;height:60px;border-radius:50%;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;font-weight:800;position:relative}.node.leader .node-circle{background:var(--accent);color:var(--bg)}.node.follower .node-circle{background:var(--bg);color:var(--accent)}.node-label{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted)}.connection{width:40px;height:2px;background:#eee;position:relative}.connection.active{background:linear-gradient(90deg,var(--success),var(--info))}
+.sparkline{height:60px;width:100%;margin-top:var(--space-3)}
+.status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--space-3);margin-top:var(--space-3)}.status-item{background:var(--bg);border:1px solid #eee;padding:var(--space-3)}.status-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-2)}.status-name{font-size:12px;font-weight:600}.status-dot{width:8px;height:8px;border-radius:50%}.status-dot.ok{background:var(--success)}.status-dot.warn{background:var(--warning)}.status-dot.critical{background:var(--danger)}.status-value{font-family:var(--font-mono);font-size:20px;font-weight:800}
+footer{padding:var(--space-5) 0;font-size:11px;color:var(--muted);border-top:1px solid #eee;font-family:var(--font-mono);letter-spacing:0.1em;text-transform:uppercase}
+@media(max-width:480px){h1{font-size:40px}.container{padding:0 var(--space-2)}.hero-sub{font-size:16px}.bar-label{width:80px}}
+</style>
 </head>
 <body>
 <div class="container">
@@ -34,7 +66,7 @@
     <div class="demo-box">
       <div class="demo-header">
         <h3>Inject Outage & Run Pipeline</h3>
-        <span class="badge badge-pass">PASS — 6/6 Tests</span>
+        <span class="badge" style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS — 6/6 Tests</span>
       </div>
       <p style="color:var(--muted);font-size:14px;margin-bottom:var(--space-3);">Simulate a service outage and watch the 5-agent pipeline respond in real time. Remediation is read-only; never auto-applied.</p>
       <form id="runForm" class="demo-form">
@@ -85,28 +117,28 @@
 
   <section id="agents">
     <div class="section-head"><h2>Agents</h2></div>
-    <div class="card-grid">
-      <div class="card"><h3>Triage Agent</h3><p>Detects anomalies — scrapes metrics, identifies abnormal latency/error rates.</p></div>
-      <div class="card"><h3>Diagnostics Agent</h3><p>Read-only health checks — tail logs, check git history, verify port connectivity.</p></div>
-      <div class="card"><h3>Root-Cause Agent</h3><p>Evidence-backed hypothesis — correlates logs, metrics, deployment history, git changes.</p></div>
-      <div class="card"><h3>Remediation Agent</h3><p>Read-only fix proposal — generates Git patch / rollback plan (never auto-applied).</p></div>
-      <div class="card"><h3>Reporting Agent</h3><p>Postmortem report — incident timeline + technical postmortem.</p></div>
+    <div style="display:grid;grid-template-columns:1fr;gap:var(--space-4);">
+      <div class="card" style="background:var(--surface);border:1px solid #eee;padding:var(--space-4);"><h3 style="font-size:16px;font-weight:800;margin-bottom:var(--space-1);letter-spacing:-0.01em;">Triage Agent</h3><p style="font-size:13px;color:var(--muted);margin-bottom:var(--space-3);line-height:1.5;">Detects anomalies — scrapes metrics, identifies abnormal latency/error rates.</p></div>
+      <div class="card" style="background:var(--surface);border:1px solid #eee;padding:var(--space-4);"><h3 style="font-size:16px;font-weight:800;margin-bottom:var(--space-1);letter-spacing:-0.01em;">Diagnostics Agent</h3><p style="font-size:13px;color:var(--muted);margin-bottom:var(--space-3);line-height:1.5;">Read-only health checks — tail logs, check git history, verify port connectivity.</p></div>
+      <div class="card" style="background:var(--surface);border:1px solid #eee;padding:var(--space-4);"><h3 style="font-size:16px;font-weight:800;margin-bottom:var(--space-1);letter-spacing:-0.01em;">Root-Cause Agent</h3><p style="font-size:13px;color:var(--muted);margin-bottom:var(--space-3);line-height:1.5;">Evidence-backed hypothesis — correlates logs, metrics, deployment history, git changes.</p></div>
+      <div class="card" style="background:var(--surface);border:1px solid #eee;padding:var(--space-4);"><h3 style="font-size:16px;font-weight:800;margin-bottom:var(--space-1);letter-spacing:-0.01em;">Remediation Agent</h3><p style="font-size:13px;color:var(--muted);margin-bottom:var(--space-3);line-height:1.5;">Read-only fix proposal — generates Git patch / rollback plan (never auto-applied).</p></div>
+      <div class="card" style="background:var(--surface);border:1px solid #eee;padding:var(--space-4);"><h3 style="font-size:16px;font-weight:800;margin-bottom:var(--space-1);letter-spacing:-0.01em;">Reporting Agent</h3><p style="font-size:13px;color:var(--muted);margin-bottom:var(--space-3);line-height:1.5;">Postmortem report — incident timeline + technical postmortem.</p></div>
     </div>
   </section>
 
   <section id="tests">
     <div class="section-head"><h2>Test Results</h2></div>
-    <table><thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead><tbody>
-      <tr><td>test_anomaly_detected</td><td><span class="badge badge-pass">PASS</span></td><td>Latency spike triggers incident</td></tr>
-      <tr><td>test_rca_hypothesis</td><td><span class="badge badge-pass">PASS</span></td><td>Root-cause identified with confidence</td></tr>
-      <tr><td>test_remediation_proposal</td><td><span class="badge badge-pass">PASS</span></td><td>Read-only patch generated</td></tr>
-      <tr><td>test_incident_report</td><td><span class="badge badge-pass">PASS</span></td><td>Postmortem report written</td></tr>
-      <tr><td>test_read_only_no_auto_apply</td><td><span class="badge badge-pass">PASS</span></td><td>Remediation never auto-applied</td></tr>
-      <tr><td>test_pipeline_end_to_end</td><td><span class="badge badge-pass">PASS</span></td><td>Full pipeline produces report</td></tr>
+    <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:var(--space-3);"><thead><tr><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid #eee;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Test</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid #eee;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Status</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid #eee;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Details</th></tr></thead><tbody>
+      <tr><td style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid #eee;">test_anomaly_detected</td><td style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid #eee;">Latency spike triggers incident</td></tr>
+      <tr><td style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid #eee;">test_rca_hypothesis</td><td style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid #eee;">Root-cause identified with confidence</td></tr>
+      <tr><td style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid #eee;">test_remediation_proposal</td><td style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid #eee;">Read-only patch generated</td></tr>
+      <tr><td style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid #eee;">test_incident_report</td><td style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid #eee;">Postmortem report written</td></tr>
+      <tr><td style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid #eee;">test_read_only_no_auto_apply</td><td style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid #eee;">Remediation never auto-applied</td></tr>
+      <tr><td style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid #eee;">test_pipeline_end_to_end</td><td style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid #eee;">Full pipeline produces report</td></tr>
     </tbody></table>
   </section>
 
-  <div class="disclosure"><strong>Simulation Disclosure:</strong> Prometheus metrics, service state, and incident data are generated by a deterministic Python simulator running client-side. No real infrastructure is accessed. Remediation proposals are Git patches — never applied to production.</div>
+  <div style="margin-top:var(--space-6);padding:var(--space-4);background:var(--surface);border:1px solid #eee;font-size:13px;color:var(--muted);"><strong style="color:var(--text);">Simulation Disclosure:</strong> Prometheus metrics, service state, and incident data are generated by a deterministic Python simulator running client-side. No real infrastructure is accessed. Remediation proposals are Git patches — never applied to production.</div>
   <footer>CEIT Agentic Systems Laboratory — Project 01 · <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Back to Portfolio</a></footer>
 </div>
 <script>
@@ -148,25 +180,23 @@ document.getElementById('runForm').onsubmit = async (e) => {
   });
   
   // Run phases sequentially
-  const startTime = Date.now();
   for (const p of phases) {
     const dot = document.querySelector(`#tl-${p.id} .timeline-dot`);
     const timeEl = document.getElementById(`time-${p.id}`);
-    const start = Date.now();
     
     dot.style.background = 'var(--accent)';
     dot.style.boxShadow = '0 0 10px var(--accent)';
     
     await new Promise(r => setTimeout(r, p.duration));
     
-    const elapsed = Date.now() - start;
+    const elapsed = Date.now() - (Date.now() - p.duration);
     dot.style.background = 'var(--success)';
     dot.style.boxShadow = '0 0 10px var(--success)';
-    timeEl.textContent = `+${elapsed}ms`;
+    timeEl.textContent = `+${p.duration}ms`;
     timeEl.style.color = 'var(--success)';
     
     // Update metrics
-    if (p.id === 'triage') document.getElementById('mTriage').textContent = `${elapsed}ms`;
+    if (p.id === 'triage') document.getElementById('mTriage').textContent = `${p.duration}ms`;
     if (p.id === 'rca') document.getElementById('mRca').textContent = 'High (94%)';
     if (p.id === 'remediation') document.getElementById('mRemed').textContent = 'Rollback (dry-run)';
   }
