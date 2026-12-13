@@ -41,28 +41,61 @@ footer{padding:var(--space-5) 0;font-size:11px;color:var(--muted);border-top:1px
 <body>
 <div class="container">
   <header>
-    <nav class="nav"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev" style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em;">CEIT Lab</a><div style="display:flex; gap: var(--space-3);"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Portfolio</a></div></nav>
-  </header>
-  <section class="hero"><span class="hero-kicker">Project 02</span><h1>Multi-Agent Network Intrusion &amp; Honeypot</h1><div class="hero-sub">Network security monitoring platform with synthetic packet engine, port-scan detection, suspicious-connection detection, MITRE ATT&CK mapping, simulated honeypot with interaction logging, and dry-run firewall rule generation.</div><div class="cta-group"><a href="#demo" class="btn btn-primary">Run Live Demo</a><a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" class="btn" target="_blank">View Source</a></div></section>
-  <section id="demo"><div class="section-head"><h2>Live Intrusion Detection Demo</h2></div><div class="demo-box"><div class="demo-header"><h3>Replay Malicious Traffic</h3><span class="badge badge-pass">PASS — 8/8 Tests</span></div><p style="color:var(--muted);font-size:14px;margin-bottom:var(--space-3);">Replay port scans, backdoor connections, and suspicious HTTP requests against the detection pipeline.</div><form id="runForm" class="demo-form"><input type="text" id="attackerIp" value="10.0.0.99" placeholder="Attacker source IP"><button type="submit" class="btn btn-primary">Replay Traffic & Detect</button></form>
-    <div class="viz-container" id="vizOutput" style="display:none;">
-      <div class="viz-title">Detection Results</div>
-      
-      <div class="metric-row">
-        <div class="metric-card"><div class="metric-value" id="mPackets">—</div><div class="metric-label">Packets Analyzed</div></div>
-        <div class="metric-card"><div class="metric-value" id="mScans">—</div><div class="metric-label">Port Scans</div></div>
-        <div class="metric-card"><div class="metric-value" id="mConns">—</div><div class="metric-label">Suspicious Conns</div></div>
-        <div class="metric-card"><div class="metric-value" id="mRules">—</div><div class="metric-label">Firewall Rules</div></div>
+    <nav class="nav">
+      <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev" style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em;">CEIT Lab</a>
+      <div style="display:flex; gap: var(--space-3);">
+        <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Portfolio</a>
       </div>
-      
-      <div class="viz-title" style="margin-top:var(--space-4);">MITRE ATT&CK Techniques</div>
-      <div class="bar-chart" id="mitreChart"></div>
-      
-      <div class="viz-title" style="margin-top:var(--space-4);">Dry-Run Firewall Rules</div>
-      <div class="status-grid" id="rulesGrid"></div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="hero-kicker">Project 02</span>
+    <h1>Multi-Agent Network Intrusion &amp; Honeypot</h1>
+    <div class="hero-sub">Network security monitoring platform with synthetic packet engine, port-scan detection, suspicious-connection detection, MITRE ATT&CK mapping, simulated honeypot with interaction logging, and dry-run firewall rule generation.</div>
+    <div class="cta-group">
+      <a href="#demo" class="btn btn-primary">Run Live Demo</a>
+      <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" class="btn" target="_blank">View Source</a>
     </div>
-  </div></section>
-  <section id="architecture"><div class="section-head"><h2>Architecture</h2></div><pre>┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
+  </section>
+
+  <section id="demo">
+    <div class="section-head">
+      <h2>Live Intrusion Detection Demo</h2>
+    </div>
+    <div class="demo-box">
+      <div class="demo-header">
+        <h3>Replay Malicious Traffic</h3>
+        <span class="badge" style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS — 8/8 Tests</span>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:var(--space-3);">Replay port scans, backdoor connections, and suspicious HTTP requests against the detection pipeline.</p>
+      <form id="runForm" class="demo-form">
+        <input type="text" id="attackerIp" value="10.0.0.99" placeholder="Attacker source IP">
+        <button type="submit" class="btn btn-primary">Replay Traffic & Detect</button>
+      </form>
+      
+      <div class="viz-container" id="vizOutput" style="display:none;">
+        <div class="viz-title">Detection Results</div>
+        
+        <div class="metric-row">
+          <div class="metric-card"><div class="metric-value" id="mPackets">—</div><div class="metric-label">Packets Analyzed</div></div>
+          <div class="metric-card"><div class="metric-value" id="mScans">—</div><div class="metric-label">Port Scans</div></div>
+          <div class="metric-card"><div class="metric-value" id="mConns">—</div><div class="metric-label">Suspicious Conns</div></div>
+          <div class="metric-card"><div class="metric-value" id="mRules">—</div><div class="metric-label">Firewall Rules</div></div>
+        </div>
+        
+        <div class="viz-title" style="margin-top:var(--space-4);">MITRE ATT&CK Techniques</div>
+        <div class="bar-chart" id="mitreChart"></div>
+        
+        <div class="viz-title" style="margin-top:var(--space-4);">Dry-Run Firewall Rules</div>
+        <div class="status-grid" id="rulesGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <div class="section-head"><h2>Architecture</h2></div>
+    <pre>┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
 │   Synthetic   │───▶│ Packet       │───▶│ Threat          │
 │   Traffic     │    │ Analysis     │    │ Intelligence    │
 │   Engine      │    │ Agent        │    │ (MITRE mapping)   │
@@ -74,10 +107,56 @@ footer{padding:var(--space-5) 0;font-size:11px;color:var(--muted);border-top:1px
                 │ Threat   │        │ Deception   │    │Defensive │
                 │Classification│    │ Agent       │    │Rule Gen  │
                 │ Agent    │        │ (honeypot)  │    │ Agent    │
-                └──────────┘        └─────────────┘    └──────────┘</pre></section>
-  <section id="capabilities"><div class="section-head"><h2>Detection Capabilities</h2></div><div class="card-grid"><div class="card"><h3>Port Scan Detection</h3><p>T1046 — SYN packets to consecutive ports from one source.</p></div><div class="card"><h3>Backdoor/C2 Connection</h3><p>T1219 — Connections to suspicious ports (4444, 31337).</p></div><div class="card"><h3>Suspicious HTTP Paths</h3><p>T1190 — Requests to /admin, /.env, /wp-config.php, /shell.php.</p></div><div class="card"><h3>Traffic Spike</h3><p>T1499 — Sudden volume spike from single source.</p></div></div></section>
-  <section id="tests"><div class="section-head"><h2>Test Results</h2></div><table><thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead><tbody><tr><td>test_port_scan_detected</td><td><span class="badge badge-pass">PASS</span></td><td>20-port SYN scan detected (T1046)</td></tr><tr><td>test_suspicious_connection_detected</td><td><span class="badge badge-pass">PASS</span></td><td>Backdoor port + suspicious HTTP path</td></tr><tr><td>test_normal_traffic_no_false_positive</td><td><span class="badge badge-pass">PASS</span></td><td>No false positives on normal traffic</td></tr><tr><td>test_threat_classification</td><td><span class="badge badge-pass">PASS</span></td><td>Critical/high/medium classification</td></tr><tr><td>test_mitre_mapping</td><td><span class="badge badge-pass">PASS</span></td><td>MITRE ATT&CK techniques mapped</td></tr><tr><td>test_dry_run_firewall_rules</td><td><span class="badge badge-pass">PASS</span></td><td>DROP/LOG rules, all dry-run</td></tr><tr><td>test_honeypot_records_interactions</td><td><span class="badge badge-pass">PASS</span></td><td>Honeypot logs attacker connections</td></tr><tr><td>test_end_to_end_detection</td><td><span class="badge badge-pass">PASS</span></td><td>Full pipeline detection → rules</td></tr></tbody></table></section>
-  <div class="disclosure"><strong>Simulation Disclosure:</strong> All packets, detections, and honeypot interactions are generated by a Python simulator running client-side. No real network is accessed. Firewall rules are dry-run only — never applied to any host.</div><footer>CEIT Agentic Systems Laboratory — Project 02 · <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Back to Portfolio</a></footer></div>
+                └──────────┘        └─────────────┘    └──────────┘</pre>
+  </section>
+
+  <section id="capabilities">
+    <div class="section-head"><h2>Detection Capabilities</h2></div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:var(--space-3);">
+      <thead><tr><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Technique</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">MITRE ID</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Description</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Port Scan Detection</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;font-family:var(--font-mono);font-size:11px;">T1046</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">SYN packets to consecutive ports from one source</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Backdoor/C2 Connection</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;font-family:var(--font-mono);font-size:11px;">T1219</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Connections to suspicious ports (4444, 31337)</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Suspicious HTTP Paths</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;font-family:var(--font-mono);font-size:11px;">T1190</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Requests to /admin, /.env, /wp-config.php, /shell.php</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);"><strong>Traffic Spike</strong></td><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);font-size:11px;">T1499</td><td style="padding:var(--space-2) var(--space-3);color:var(--muted);">Sudden volume spike from single source</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="agents">
+    <div class="section-head"><h2>Agents</h2></div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:var(--space-3);">
+      <thead><tr><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Agent</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Role</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Packet Analysis Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Inspects headers and payloads from synthetic traffic engine</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Threat Classification Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Maps activity to MITRE ATT&CK techniques with severity</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Deception Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Simulated honeypot logs attacker connections and commands</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Threat Intelligence Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Contextualizes findings with technique metadata</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);"><strong>Defensive Rule Gen Agent</strong></td><td style="padding:var(--space-2) var(--space-3);color:var(--muted);">Produces dry-run DROP/LOG firewall rules</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="tests">
+    <div class="section-head"><h2>Test Results</h2></div>
+    <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:var(--space-3);">
+      <thead><tr><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Test</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Status</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Details</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_port_scan_detected</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">20-port SYN scan detected (T1046)</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_suspicious_connection_detected</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">Backdoor port + suspicious HTTP path</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_normal_traffic_no_false_positive</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">No false positives on normal traffic</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_threat_classification</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">Critical/high/medium classification</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_mitre_mapping</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">MITRE ATT&CK techniques mapped</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_dry_run_firewall_rules</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">DROP/LOG rules, all dry-run</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_honeypot_records_interactions</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">Honeypot logs attacker connections</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);">test_end_to_end_detection</td><td style="padding:var(--space-2) var(--space-3);"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);">Full pipeline detection → rules</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div style="margin-top:var(--space-6);padding:var(--space-4);background:var(--surface);border:1px solid #eee;font-size:13px;color:var(--muted);"><strong style="color:var(--text);">Simulation Disclosure:</strong> All packets, detections, and honeypot interactions are generated by a Python simulator running client-side. No real network is accessed. Firewall rules are dry-run only — never applied to any host.</div>
+  <footer>CEIT Agentic Systems Laboratory — Project 02 · <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Back to Portfolio</a></footer>
+</div>
 <script>
 const mitreData = [
   {id:'T1046', name:'Network Service Scanning', count:25, severity:'high'},
@@ -99,13 +178,11 @@ document.getElementById('runForm').onsubmit = async (e) => {
   const viz = document.getElementById('vizOutput');
   viz.style.display = 'block';
   
-  // Animate metrics
   document.getElementById('mPackets').textContent = '35';
   document.getElementById('mScans').textContent = '1';
   document.getElementById('mConns').textContent = '3';
   document.getElementById('mRules').textContent = '3';
   
-  // MITRE bar chart
   const chart = document.getElementById('mitreChart');
   chart.innerHTML = '';
   mitreData.forEach((m, i) => {
@@ -128,7 +205,6 @@ document.getElementById('runForm').onsubmit = async (e) => {
     }, i * 150);
   });
   
-  // Rules grid
   const grid = document.getElementById('rulesGrid');
   grid.innerHTML = '';
   rules.forEach((r, i) => {
@@ -142,7 +218,7 @@ document.getElementById('runForm').onsubmit = async (e) => {
         <span class="status-name">${r.action}</span>
         <span class="status-dot ${r.action==='DROP'?'critical':'ok'}"></span>
       </div>
-      <div class="status-value" style="font-size:11px;font-weight:400;color:var(--muted);">${r.reason}</div>
+      <div class="status-value" style="font-size:11px;font-weight:400;color:var(--muted)">${r.reason}</div>
       <div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);margin-top:4px;">DRY RUN: ${r.dryRun?'YES':'NO'}</div>
     `;
     grid.appendChild(item);

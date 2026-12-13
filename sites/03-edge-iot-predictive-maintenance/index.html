@@ -40,24 +40,59 @@ footer{padding:var(--space-5) 0;font-size:11px;color:var(--muted);border-top:1px
 </head>
 <body>
 <div class="container">
-  <header><nav class="nav"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev" style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em;">CEIT Lab</a><div style="display:flex; gap: var(--space-3);"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Portfolio</a></div></nav></header>
-  <section class="hero"><span class="hero-kicker">Project 03</span><h1>Self-Healing Edge IoT &amp; Predictive Maintenance</h1><div class="hero-sub">Simulated industrial IoT network with MQTT broker, sensor nodes generating vibration/temperature/voltage telemetry, anomaly and drift detection, RUL estimation, dynamic sampling-rate control, and recovery command acknowledgment.</div><div class="cta-group"><a href="#demo" class="btn btn-primary">Run Live Demo</a><a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" class="btn" target="_blank">View Source</a></div></section>
-  <section id="demo"><div class="section-head"><h2>Live IoT Scenario Demo</h2></div><div class="demo-box"><div class="demo-header"><h3>Simulate Sensor Malfunction & Recovery</h3><span class="badge badge-pass">PASS — 7/7 Tests</span></div><p style="color:var(--muted);font-size:14px;margin-bottom:var(--space-3);">Trigger a sensor malfunction, detect anomaly, issue recovery command, and document resulting system state.</div><form id="runForm" class="demo-form"><input type="text" id="sensorNode" value="node-1" placeholder="Sensor node ID (e.g., node-1)"><button type="submit" class="btn btn-primary">Simulate Malfunction & Recover</button></form>
-    <div class="viz-container" id="vizOutput" style="display:none;">
-      <div class="viz-title">Sensor Network Status</div>
-      <div class="topology" id="topology"></div>
-      
-      <div class="viz-title" style="margin-top:var(--space-4);">Telemetry Readings</div>
-      <div class="status-grid" id="telemetryGrid"></div>
-      
-      <div class="viz-title" style="margin-top:var(--space-4);">Anomaly Detection & RUL</div>
-      <div class="bar-chart" id="rulChart"></div>
-      
-      <div class="viz-title" style="margin-top:var(--space-4);">Recovery Action</div>
-      <div class="timeline-viz" id="recoveryTimeline"></div>
+  <header>
+    <nav class="nav">
+      <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev" style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em;">CEIT Lab</a>
+      <div style="display:flex; gap: var(--space-3);">
+        <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Portfolio</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="hero-kicker">Project 03</span>
+    <h1>Self-Healing Edge IoT &amp; Predictive Maintenance</h1>
+    <div class="hero-sub">Simulated industrial IoT network with MQTT broker, sensor nodes generating vibration/temperature/voltage telemetry, anomaly and drift detection, RUL estimation, dynamic sampling-rate control, and recovery command acknowledgment.</div>
+    <div class="cta-group">
+      <a href="#demo" class="btn btn-primary">Run Live Demo</a>
+      <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" class="btn" target="_blank">View Source</a>
     </div>
-  </div></section>
-  <section id="architecture"><div class="section-head"><h2>Architecture</h2></div><pre>┌─────────────┐     ┌──────────────┐     ┌─────────────────┐
+  </section>
+
+  <section id="demo">
+    <div class="section-head">
+      <h2>Live IoT Scenario Demo</h2>
+    </div>
+    <div class="demo-box">
+      <div class="demo-header">
+        <h3>Simulate Sensor Malfunction & Recovery</h3>
+        <span class="badge" style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS — 7/7 Tests</span>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:var(--space-3);">Trigger a sensor malfunction, detect anomaly, issue recovery command, and document resulting system state.</p>
+      <form id="runForm" class="demo-form">
+        <input type="text" id="sensorNode" value="node-1" placeholder="Sensor node ID (e.g., node-1)">
+        <button type="submit" class="btn btn-primary">Simulate Malfunction & Recover</button>
+      </form>
+      
+      <div class="viz-container" id="vizOutput" style="display:none;">
+        <div class="viz-title">Sensor Network Status</div>
+        <div class="topology" id="topology"></div>
+        
+        <div class="viz-title" style="margin-top:var(--space-4);">Telemetry Readings</div>
+        <div class="status-grid" id="telemetryGrid"></div>
+        
+        <div class="viz-title" style="margin-top:var(--space-4);">Anomaly Detection & RUL</div>
+        <div class="bar-chart" id="rulChart"></div>
+        
+        <div class="viz-title" style="margin-top:var(--space-4);">Recovery Action</div>
+        <div class="timeline-viz" id="recoveryTimeline"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <div class="section-head"><h2>Architecture</h2></div>
+    <pre>┌─────────────┐     ┌──────────────┐     ┌─────────────────┐
 │   Sensor      │────▶│  MQTT Broker │────▶│ Telemetry       │
 │   Nodes       │     │  (simulated) │     │ Monitor Agent   │
 │   (ESP32-like)│     │              │     │                 │
@@ -77,10 +112,55 @@ footer{padding:var(--space-5) 0;font-size:11px;color:var(--muted);border-top:1px
                 │ Recovery │        │Results   │
                 │   Agent  │        │ Document │
                 │          │        │ed        │
-                └──────────┘        └──────────┘</pre></section>
-  <section id="agents"><div class="section-head"><h2>Agents</h2></div><div class="card-grid"><div class="card"><h3>Telemetry Monitoring</h3><p>Ingests sensor data from simulated MQTT broker.</p></div><div class="card"><h3>Anomaly Detection</h3><p>Z-score, spike, and stale data detection.</p></div><div class="card"><h3>Predictive Maintenance</h3><p>Remaining useful life estimation for drifting sensors.</p></div><div class="card"><h3>Network Coordination</h3><p>Dynamic sampling rates, throttle, and isolation.</p></div><div class="card"><h3>Recovery Agent</h3><p>Issues control commands, receives acks, audits results.</p></div></div></section>
-  <section id="tests"><div class="section-head"><h2>Test Results</h2></div><table><thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead><tbody><tr><td>test_gpio_bank</td><td><span class="badge badge-pass">PASS</span></td><td>GPIO pin read/write, IDR/ODR registers</td></tr><tr><td>test_uart</td><td><span class="badge badge-pass">PASS</span></td><td>UART TX/RX, baud rate, status flags</td></tr><tr><td>test_spi</td><td><span class="badge badge-pass">PASS</span></td><td>SPI transfer, inject RX, mode config</td></tr><tr><td>test_i2c</td><td><span class="badge badge-pass">PASS</span></td><td>I2C master write, start condition, ACK</td></tr><tr><td>test_nvic</td><td><span class="badge badge-pass">PASS</span></td><td>NVIC interrupt enable/pending/clear</td></tr><tr><td>test_board_integration</td><td><span class="badge badge-pass">PASS</span></td><td>Memory-mapped register read/write</td></tr><tr><td>test_agents</td><td><span class="badge badge-pass">PASS</span></td><td>All 5 agents function correctly</td></tr></tbody></table></section>
-  <div class="disclosure"><strong>Simulation Disclosure:</strong> MQTT broker, sensor nodes, and all telemetry are generated by a Python simulator running client-side. No physical boards or real MQTT broker is used.</div><footer>CEIT Agentic Systems Laboratory — Project 03 · <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Back to Portfolio</a></footer></div>
+                └──────────┘        └──────────┘</pre>
+  </section>
+
+  <section id="capabilities">
+    <div class="section-head"><h2>Detection Capabilities</h2></div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:var(--space-3);">
+      <thead><tr><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Capability</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Method</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Details</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Anomaly Detection</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Z-score / spike / stale</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Vibration, temperature, voltage anomalies</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Drift Detection</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Linear degradation</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Voltage decay over time → RUL estimation</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Network Coordination</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Sample rate / throttle</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Reroute traffic around unreliable nodes</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);"><strong>Recovery Agent</strong></td><td style="padding:var(--space-2) var(--space-3);color:var(--muted);">Control commands + audit</td><td style="padding:var(--space-2) var(--space-3);color:var(--muted);">Issues commands, receives acks, records results</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="agents">
+    <div class="section-head"><h2>Agents</h2></div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:var(--space-3);">
+      <thead><tr><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Agent</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Role</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Telemetry Monitoring Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Ingests sensor data from simulated MQTT broker</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Anomaly Detection Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Z-score, spike, and stale data detection</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Predictive Maintenance Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Remaining useful life estimation for drifting sensors</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Network Coordination Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Dynamic sampling rates, throttle, and isolation</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);"><strong>Recovery Agent</strong></td><td style="padding:var(--space-2) var(--space-3);color:var(--muted);">Issues control commands, receives acks, audits results</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="tests">
+    <div class="section-head"><h2>Test Results</h2></div>
+    <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:var(--space-3);">
+      <thead><tr><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Test</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Status</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Details</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_gpio_bank</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">GPIO pin read/write, IDR/ODR registers</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_uart</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">UART TX/RX, baud rate, status flags</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_spi</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">SPI transfer, inject RX, mode config</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_i2c</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">I2C master write, start condition, ACK</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_nvic</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">NVIC interrupt enable/pending/clear</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_board_integration</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">Memory-mapped register read/write</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);">test_agents</td><td style="padding:var(--space-2) var(--space-3);"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);">All 5 agents function correctly</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div style="margin-top:var(--space-6);padding:var(--space-4);background:var(--surface);border:1px solid #eee;font-size:13px;color:var(--muted);"><strong style="color:var(--text);">Simulation Disclosure:</strong> MQTT broker, sensor nodes, and all telemetry are generated by a Python simulator running client-side. No physical boards or real MQTT broker is used.</div>
+  <footer>CEIT Agentic Systems Laboratory — Project 03 · <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Back to Portfolio</a></footer>
+</div>
 <script>
 const nodes = [
   {id:'node-1', type:'vibration', value:4.2, unit:'g', status:'anomaly', rul:342, threshold:2.5},
@@ -96,7 +176,6 @@ document.getElementById('runForm').onsubmit = async (e) => {
   const viz = document.getElementById('vizOutput');
   viz.style.display = 'block';
   
-  // Topology
   const topo = document.getElementById('topology');
   topo.innerHTML = '';
   nodes.forEach((n, i) => {
@@ -121,7 +200,6 @@ document.getElementById('runForm').onsubmit = async (e) => {
     }, i * 200);
   });
   
-  // Telemetry grid
   const grid = document.getElementById('telemetryGrid');
   grid.innerHTML = '';
   nodes.forEach((n, i) => {
@@ -146,7 +224,6 @@ document.getElementById('runForm').onsubmit = async (e) => {
     }, i * 150);
   });
   
-  // RUL Chart
   const chart = document.getElementById('rulChart');
   chart.innerHTML = '';
   nodes.forEach((n, i) => {
@@ -169,7 +246,6 @@ document.getElementById('runForm').onsubmit = async (e) => {
     }, i * 200);
   });
   
-  // Recovery timeline
   const timeline = document.getElementById('recoveryTimeline');
   timeline.innerHTML = '';
   const events = [

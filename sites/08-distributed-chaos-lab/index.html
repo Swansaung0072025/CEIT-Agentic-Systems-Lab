@@ -40,21 +40,56 @@ footer{padding:var(--space-5) 0;font-size:11px;color:var(--muted);border-top:1px
 </head>
 <body>
 <div class="container">
-  <header><nav class="nav"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev" style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em;">CEIT Lab</a><div style="display:flex; gap: var(--space-3);"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Portfolio</a></div></nav></header>
-  <section class="hero"><span class="hero-kicker">Project 08</span><h1>Distributed Consensus &amp; Chaos Engineering</h1><div class="hero-sub">Raft-based distributed key-value store with leader election, log replication, persistence, and chaos injection. Demonstrates node crashes, network partitions, packet loss, latency spikes, message reordering, clock drift, and leader failures.</div><div class="cta-group"><a href="#demo" class="btn btn-primary">Run Live Demo</a><a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" class="btn" target="_blank">View Source</a></div></section>
-  <section id="demo"><div class="section-head"><h2>Live Chaos Engineering Demo</h2></div><div class="demo-box"><div class="demo-header"><h3>Run Chaos Scenario</h3><span class="badge badge-pass">PASS — 5/5 Tests</span></div><p style="color:var(--muted);font-size:14px;margin-bottom:var(--space-3);">Start a 3-node Raft cluster, wait for leader election, write keys via the leader, crash the leader, verify new leader election and data survival.</div><form id="runForm" class="demo-form"><input type="text" id="nodeCount" value="3" placeholder="Number of nodes (3, 5, 7)"><button type="submit" class="btn btn-primary">Run Chaos Scenario</button></form>
-    <div class="viz-container" id="vizOutput" style="display:none;">
-      <div class="viz-title">Raft Cluster Topology</div>
-      <div class="topology" id="topology"></div>
-      
-      <div class="viz-title" style="margin-top:var(--space-4);">Chaos Injection Timeline</div>
-      <div class="timeline-viz" id="chaosTimeline"></div>
-      
-      <div class="viz-title" style="margin-top:var(--space-4);">Consistency Verification</div>
-      <div class="metric-row" id="consistencyMetrics"></div>
+  <header>
+    <nav class="nav">
+      <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev" style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em;">CEIT Lab</a>
+      <div style="display:flex; gap: var(--space-3);">
+        <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Portfolio</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="hero-kicker">Project 08</span>
+    <h1>Distributed Consensus &amp; Chaos Engineering</h1>
+    <div class="hero-sub">Raft-based distributed key-value store with leader election, log replication, persistence, and chaos injection. Demonstrates node crashes, network partitions, packet loss, latency spikes, message reordering, clock drift, and leader failures.</div>
+    <div class="cta-group">
+      <a href="#demo" class="btn btn-primary">Run Live Demo</a>
+      <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" class="btn" target="_blank">View Source</a>
     </div>
-  </div></section>
-  <section id="architecture"><div class="section-head"><h2>Architecture</h2></div><pre>┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
+  </section>
+
+  <section id="demo">
+    <div class="section-head">
+      <h2>Live Chaos Engineering Demo</h2>
+    </div>
+    <div class="demo-box">
+      <div class="demo-header">
+        <h3>Run Chaos Scenario</h3>
+        <span class="badge" style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS — 5/5 Tests</span>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:var(--space-3);">Start a 3-node Raft cluster, wait for leader election, write keys via the leader, crash the leader, verify new leader election and data survival.</p>
+      <form id="runForm" class="demo-form">
+        <input type="text" id="nodeCount" value="3" placeholder="Number of nodes (3, 5, 7)">
+        <button type="submit" class="btn btn-primary">Run Chaos Scenario</button>
+      </form>
+      
+      <div class="viz-container" id="vizOutput" style="display:none;">
+        <div class="viz-title">Raft Cluster Topology</div>
+        <div class="topology" id="topology"></div>
+        
+        <div class="viz-title" style="margin-top:var(--space-4);">Chaos Injection Timeline</div>
+        <div class="timeline-viz" id="chaosTimeline"></div>
+        
+        <div class="viz-title" style="margin-top:var(--space-4);">Consistency Verification</div>
+        <div class="metric-row" id="consistencyMetrics"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <div class="section-head"><h2>Architecture</h2></div>
+    <pre>┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
 │   Raft Node   │───▶│  Cluster     │───▶│  Chaos Injector │
 │   (per peer)  │    │   Manager    │    │   (faults)      │
 └─────────────┘    └──────────────┘    └─────────────────┘
@@ -70,10 +105,54 @@ footer{padding:var(--space-5) 0;font-size:11px;color:var(--muted);border-top:1px
    ┌──────────┐        ┌──────────┐        ┌──────────┐
    │ Log Replication│   │  Root-Cause│   │  Recovery   │
    │              │   │   Analysis │   │   Agent     │
-   └──────────┘        └──────────┘        └──────────┘</pre></section>
-  <section id="faults"><div class="section-head"><h2>Chaos Fault Types</h2></div><div class="card-grid"><div class="card"><h3>Node Crash</h3><p>Leader/follower termination — election triggered, data preserved.</p></div><div class="card"><h3>Network Partition</h3><p>Minority/majority split — majority commits, minority stales.</p></div><div class="card"><h3>Packet Loss</h3><p>Dropped messages — retries, timeouts, eventual consistency.</p></div><div class="card"><h3>Latency Spike</h3><p>Delayed messages — election timeout, retry logic.</p></div><div class="card"><h3>Message Reordering</h3><p>Out-of-order delivery — log consistency maintained.</p></div><div class="card"><h3>Leader Failure</h3><p>Leader killed mid-commit — new leader, data consistency.</p></div></div></section>
-  <section id="tests"><div class="section-head"><h2>Test Results</h2></div><table><thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead><tbody><tr><td>test_normal_operation</td><td><span class="badge badge-pass">PASS</span></td><td>Leader election, write commit, read</td></tr><tr><td>test_leader_crash</td><td><span class="badge badge-pass">PASS</span></td><td>New leader elected, data survives</td></tr><tr><td>test_network_partition</td><td><span class="badge badge-pass">PASS</span></td><td>Majority commits, minority stales</td></tr><tr><td>test_partition_heal</td><td><span class="badge badge-pass">PASS</span></td><td>Cluster converges after heal</td></tr><tr><td>test_consistency_preserved</td><td><span class="badge badge-pass">PASS</span></td><td>Consistency guarantees maintained</td></tr></tbody></table></section>
-  <div class="disclosure"><strong>Simulation Disclosure:</strong> All cluster nodes run as Python threads/sockets in client-side simulation. No real distributed system is accessed. Chaos injection is simulated per-peer.</div><footer>CEIT Agentic Systems Laboratory — Project 08 · <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Back to Portfolio</a></footer></div>
+   └──────────┘        └──────────┘        └──────────┘</pre>
+  </section>
+
+  <section id="faults">
+    <div class="section-head"><h2>Chaos Fault Types</h2></div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:var(--space-3);">
+      <thead><tr><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Fault</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Description</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Behavior</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Node Crash</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Leader/follower termination</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Election triggered, data preserved</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Network Partition</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Minority/majority split</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Majority commits, minority stales</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Packet Loss</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Dropped messages</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Retries, timeouts, eventual consistency</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Latency Spike</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Delayed messages</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Election timeout, retry logic</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Message Reordering</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Out-of-order delivery</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Log consistency maintained</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);"><strong>Leader Failure</strong></td><td style="padding:var(--space-2) var(--space-3);color:var(--muted);">Leader killed mid-commit</td><td style="padding:var(--space-2) var(--space-3);color:var(--muted);">New leader, data consistency</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="agents">
+    <div class="section-head"><h2>Agents</h2></div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:var(--space-3);">
+      <thead><tr><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Agent</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Role</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Cluster Monitoring Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Tracks leader, term, commit index, node health</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Chaos Engineering Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Injects targeted faults (crash, partition, loss, latency, reorder)</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Consistency Analysis Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Verifies linearizability, detects violations</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);"><strong>Root-Cause Analysis Agent</strong></td><td style="padding:var(--space-2) var(--space-3);color:var(--muted);">Analyzes chaos event logs, identifies failure patterns</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="tests">
+    <div class="section-head"><h2>Test Results</h2></div>
+    <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:var(--space-3);">
+      <thead><tr><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Test</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Status</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Details</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_normal_operation</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">Leader election, write commit, read</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_leader_crash</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">New leader elected, data survives</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_network_partition</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">Majority commits, minority stales</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_partition_heal</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">Cluster converges after heal</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);">test_consistency_preserved</td><td style="padding:var(--space-2) var(--space-3);"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);">Consistency guarantees maintained</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div style="margin-top:var(--space-6);padding:var(--space-4);background:var(--surface);border:1px solid #eee;font-size:13px;color:var(--muted);"><strong style="color:var(--text);">Simulation Disclosure:</strong> All cluster nodes run as Python threads/sockets in client-side simulation. No real distributed system is accessed. Chaos injection is simulated per-peer.</div>
+  <footer>CEIT Agentic Systems Laboratory — Project 08 · <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Back to Portfolio</a></footer>
+</div>
 <script>
 document.getElementById('runForm').onsubmit = async (e) => {
   e.preventDefault();
@@ -83,7 +162,6 @@ document.getElementById('runForm').onsubmit = async (e) => {
   const viz = document.getElementById('vizOutput');
   viz.style.display = 'block';
   
-  // Topology
   const topo = document.getElementById('topology');
   topo.innerHTML = '';
   const nodeCount = parseInt(document.getElementById('nodeCount').value) || 3;
@@ -110,7 +188,6 @@ document.getElementById('runForm').onsubmit = async (e) => {
     }, i * 200);
   }
   
-  // Chaos timeline
   const timeline = document.getElementById('chaosTimeline');
   timeline.innerHTML = '';
   const events = [
@@ -143,7 +220,6 @@ document.getElementById('runForm').onsubmit = async (e) => {
     }, i * 200);
   });
   
-  // Consistency metrics
   const metrics = document.getElementById('consistencyMetrics');
   metrics.innerHTML = `
     <div class="metric-card" style="opacity:0;transform:translateY(10px);transition:all 0.3s ease;">

@@ -40,21 +40,56 @@ footer{padding:var(--space-5) 0;font-size:11px;color:var(--muted);border-top:1px
 </head>
 <body>
 <div class="container">
-  <header><nav class="nav"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev" style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em;">CEIT Lab</a><div style="display:flex; gap: var(--space-3);"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Portfolio</a></div></nav></header>
-  <section class="hero"><span class="hero-kicker">Project 09</span><h1>Local-First Voice &amp; Document OS</h1><div class="hero-sub">Offline-first desktop assistant with PDF/text/CSV ingestion, TF-IDF semantic search, Burmese/English/mixed-language detection, grounded QA with source citations, simulated speech STT/TTS, workflow planning, and sandboxed OS file operations.</div><div class="cta-group"><a href="#demo" class="btn btn-primary">Run Live Demo</a><a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" class="btn" target="_blank">View Source</a></div></section>
-  <section id="demo"><div class="section-head"><h2>Live Grounded QA Demo</h2></div><div class="demo-box"><div class="demo-header"><h3>Ask About Your Documents</h3><span class="badge badge-pass">PASS — 5/5 Tests</span></div><p style="color:var(--muted);font-size:14px;margin-bottom:var(--space-3);">Ask about cloud revenue, technical architecture, or Burmese content. Get grounded answers with source citations.</div><form id="runForm" class="demo-form"><input type="text" id="queryInput" value="cloud revenue" placeholder="Ask about cloud revenue, architecture, Burmese content..."><button type="submit" class="btn btn-primary">Ask</button></form>
-    <div class="viz-container" id="vizOutput" style="display:none;">
-      <div class="viz-title">Answer</div>
-      <div class="status-grid" id="answerGrid"></div>
-      
-      <div class="viz-title" style="margin-top:var(--space-4);">Sources</div>
-      <div class="status-grid" id="sourcesGrid"></div>
-      
-      <div class="viz-title" style="margin-top:var(--space-4);">Language Detection</div>
-      <div class="metric-row" id="langMetrics"></div>
+  <header>
+    <nav class="nav">
+      <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev" style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em;">CEIT Lab</a>
+      <div style="display:flex; gap: var(--space-3);">
+        <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Portfolio</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="hero-kicker">Project 09</span>
+    <h1>Local-First Voice &amp; Document OS</h1>
+    <div class="hero-sub">Offline-first desktop assistant with PDF/text/CSV ingestion, TF-IDF semantic search, Burmese/English/mixed-language detection, grounded QA with source citations, simulated speech STT/TTS, workflow planning, and sandboxed OS file operations.</div>
+    <div class="cta-group">
+      <a href="#demo" class="btn btn-primary">Run Live Demo</a>
+      <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" class="btn" target="_blank">View Source</a>
     </div>
-  </div></section>
-  <section id="architecture"><div class="section-head"><h2>Architecture</h2></div><pre>┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
+  </section>
+
+  <section id="demo">
+    <div class="section-head">
+      <h2>Live Grounded QA Demo</h2>
+    </div>
+    <div class="demo-box">
+      <div class="demo-header">
+        <h3>Ask About Your Documents</h3>
+        <span class="badge" style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS — 5/5 Tests</span>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:var(--space-3);">Ask about cloud revenue, technical architecture, or Burmese content. Get grounded answers with source citations.</p>
+      <form id="runForm" class="demo-form">
+        <input type="text" id="queryInput" value="cloud revenue" placeholder="Ask about cloud revenue, architecture, Burmese content...">
+        <button type="submit" class="btn btn-primary">Ask</button>
+      </form>
+      
+      <div class="viz-container" id="vizOutput" style="display:none;">
+        <div class="viz-title">Answer</div>
+        <div class="status-grid" id="answerGrid"></div>
+        
+        <div class="viz-title" style="margin-top:var(--space-4);">Sources</div>
+        <div class="status-grid" id="sourcesGrid"></div>
+        
+        <div class="viz-title" style="margin-top:var(--space-4);">Language Detection</div>
+        <div class="metric-row" id="langMetrics"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <div class="section-head"><h2>Architecture</h2></div>
+    <pre>┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
 │   PDF/Text/   │───▶│ Document     │───▶│ Retrieval Agent │
 │   CSV Files   │    │ Intelligence │    │                 │
 │   (ingest)    │    │   Agent      │    │                 │
@@ -66,10 +101,40 @@ footer{padding:var(--space-5) 0;font-size:11px;color:var(--muted);border-top:1px
                 │ Speech   │        │ Workflow │        │ OS       │
                 │ Processing│       │ Planning │        │ Interaction│
                 │   Agent   │       │   Agent  │        │   Agent  │
-                └──────────┘        └──────────┘        └──────────┘</pre></section>
-  <section id="agents"><div class="section-head"><h2>Agents</h2></div><div class="card-grid"><div class="card"><h3>Speech Processing</h3><p>STT/TTS simulation — offline, no cloud models.</p></div><div class="card"><h3>Document Intelligence</h3><p>PDF/text/CSV ingestion, chunking, TF-IDF indexing.</p></div><div class="card"><h3>Retrieval</h3><p>Semantic search with cosine similarity scoring.</p></div><div class="card"><h3>Workflow Planning</h3><p>Multi-step document and file-management workflows.</p></div><div class="card"><h3>OS Interaction</h3><p>Sandboxed file ops — preview/confirm before action.</p></div></div></section>
-  <section id="tests"><div class="section-head"><h2>Test Results</h2></div><table><thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead><tbody><tr><td>test_document_ingestion</td><td><span class="badge badge-pass">PASS</span></td><td>PDF/text/CSV documents ingested</td></tr><tr><td>test_semantic_search</td><td><span class="badge badge-pass">PASS</span></td><td>TF-IDF search returns relevant results</td></tr><tr><td>test_language_detection</td><td><span class="badge badge-pass">PASS</span></td><td>English/Burmese/mixed detected</td></tr><tr><td>test_grounded_qa</td><td><span class="badge badge-pass">PASS</span></td><td>Answers with source citations</td></tr><tr><td>test_offline_mode</td><td><span class="badge badge-pass">PASS</span></td><td>Text-only mode works without models</td></tr></tbody></table></section>
-  <div class="disclosure"><strong>Simulation Disclosure:</strong> Speech STT/TTS are simulated (no local models installed); document search is fully local TF-IDF running client-side; OS operations are sandboxed.</div><footer>CEIT Agentic Systems Laboratory — Project 09 · <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Back to Portfolio</a></footer></div>
+                └──────────┘        └──────────┘        └──────────┘</pre>
+  </section>
+
+  <section id="agents">
+    <div class="section-head"><h2>Agents</h2></div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:var(--space-3);">
+      <thead><tr><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Agent</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Role</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Speech Processing Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">STT/TTS simulation — offline, no cloud models</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Document Intelligence Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">PDF/text/CSV ingestion, chunking, TF-IDF indexing</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Retrieval Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Semantic search with cosine similarity scoring</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Workflow Planning Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Multi-step document and file-management workflows</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);"><strong>OS Interaction Agent</strong></td><td style="padding:var(--space-2) var(--space-3);color:var(--muted);">Sandboxed file ops — preview/confirm before action</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="tests">
+    <div class="section-head"><h2>Test Results</h2></div>
+    <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:var(--space-3);">
+      <thead><tr><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Test</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Status</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Details</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_document_ingestion</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">PDF/text/CSV documents ingested</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_semantic_search</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">TF-IDF search returns relevant results</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_language_detection</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">English/Burmese/mixed detected</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_grounded_qa</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">Answers with source citations</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);">test_offline_mode</td><td style="padding:var(--space-2) var(--space-3);"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);">Text-only mode works without models</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div style="margin-top:var(--space-6);padding:var(--space-4);background:var(--surface);border:1px solid #eee;font-size:13px;color:var(--muted);"><strong style="color:var(--text);">Simulation Disclosure:</strong> Speech STT/TTS are simulated (no local models installed); document search is fully local TF-IDF running client-side; OS operations are sandboxed.</div>
+  <footer>CEIT Agentic Systems Laboratory — Project 09 · <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Back to Portfolio</a></footer>
+</div>
 <script>
 const answers = {
   'cloud revenue': {answer:'Based on the indexed documents: The cloud revenue in Q3 was $12.5M, up 15% YoY. Operating income was $3.2M.', sources:['report.txt (0.95)','tech.md (0.87)'], confidence:0.91, lang:'english'},
@@ -92,7 +157,6 @@ document.getElementById('runForm').onsubmit = async (e) => {
   const viz = document.getElementById('vizOutput');
   viz.style.display = 'block';
   
-  // Answer
   const ansGrid = document.getElementById('answerGrid');
   ansGrid.innerHTML = '';
   const ansItem = document.createElement('div');
@@ -108,7 +172,6 @@ document.getElementById('runForm').onsubmit = async (e) => {
   ansGrid.appendChild(ansItem);
   setTimeout(() => { ansItem.style.opacity = '1'; ansItem.style.transform = 'translateY(0)'; }, 100);
   
-  // Sources
   const srcGrid = document.getElementById('sourcesGrid');
   srcGrid.innerHTML = '';
   data.sources.forEach((s, i) => {
@@ -128,7 +191,6 @@ document.getElementById('runForm').onsubmit = async (e) => {
     setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'translateX(0)'; }, i * 150 + 200);
   });
   
-  // Language metrics
   const lang = document.getElementById('langMetrics');
   lang.innerHTML = `
     <div class="metric-card" style="opacity:0;transform:translateY(10px);transition:all 0.3s ease;">

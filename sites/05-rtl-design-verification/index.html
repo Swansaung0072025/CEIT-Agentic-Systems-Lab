@@ -40,21 +40,56 @@ footer{padding:var(--space-5) 0;font-size:11px;color:var(--muted);border-top:1px
 </head>
 <body>
 <div class="container">
-  <header><nav class="nav"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev" style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em;">CEIT Lab</a><div style="display:flex; gap: var(--space-3);"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Portfolio</a></div></nav></header>
-  <section class="hero"><span class="hero-kicker">Project 05</span><h1>NL-to-RTL Design &amp; Verification</h1><div class="hero-sub">Natural-language-to-RTL pipeline that parses hardware specifications, generates synthesizable Verilog-style RTL, simulates with a Python RTL engine, generates testbenches, verifies functional correctness, and detects deliberately introduced defects.</div><div class="cta-group"><a href="#demo" class="btn btn-primary">Run Live Demo</a><a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" class="btn" target="_blank">View Source</a></div></section>
-  <section id="demo"><div class="section-head"><h2>Live RTL Verification Demo</h2></div><div class="demo-box"><div class="demo-header"><h3>Simulate 8-bit ALU</h3><span class="badge badge-pass">PASS — 7/7 Tests</span></div><p style="color:var(--muted);font-size:14px;margin-bottom:var(--space-3);">Simulate an 8-bit ALU against 8 test vectors (ADD, SUB, AND, OR, XOR, SHL, SHR, zero-detect). Functional coverage measured from actual simulation.</div><form id="runForm" class="demo-form"><input type="text" id="moduleSpec" value="8-bit ALU with ADD, SUB, AND, OR, XOR, SHL, SHR" placeholder="Hardware specification"><button type="submit" class="btn btn-primary">Run Verification</button></form>
-    <div class="viz-container" id="vizOutput" style="display:none;">
-      <div class="viz-title">ALU Test Vector Results</div>
-      <div class="status-grid" id="testGrid"></div>
-      
-      <div class="viz-title" style="margin-top:var(--space-4);">Functional Coverage</div>
-      <div class="metric-row" id="coverageMetrics"></div>
-      
-      <div class="viz-title" style="margin-top:var(--space-4);">Waveform: ALU Operations</div>
-      <div class="sparkline" id="waveform"></div>
+  <header>
+    <nav class="nav">
+      <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev" style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em;">CEIT Lab</a>
+      <div style="display:flex; gap: var(--space-3);">
+        <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Portfolio</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="hero-kicker">Project 05</span>
+    <h1>NL-to-RTL Design &amp; Verification</h1>
+    <div class="hero-sub">Natural-language-to-RTL pipeline that parses hardware specifications, generates synthesizable Verilog-style RTL, simulates with a Python RTL engine, generates testbenches, verifies functional correctness, and detects deliberately introduced defects.</div>
+    <div class="cta-group">
+      <a href="#demo" class="btn btn-primary">Run Live Demo</a>
+      <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" class="btn" target="_blank">View Source</a>
     </div>
-  </div></section>
-  <section id="architecture"><div class="section-head"><h2>Architecture</h2></div><pre>┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
+  </section>
+
+  <section id="demo">
+    <div class="section-head">
+      <h2>Live RTL Verification Demo</h2>
+    </div>
+    <div class="demo-box">
+      <div class="demo-header">
+        <h3>Simulate 8-bit ALU</h3>
+        <span class="badge" style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS — 7/7 Tests</span>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:var(--space-3);">Simulate an 8-bit ALU against 8 test vectors (ADD, SUB, AND, OR, XOR, SHL, SHR, zero-detect). Functional coverage measured from actual simulation.</p>
+      <form id="runForm" class="demo-form">
+        <input type="text" id="moduleSpec" value="8-bit ALU with ADD, SUB, AND, OR, XOR, SHL, SHR" placeholder="Hardware specification">
+        <button type="submit" class="btn btn-primary">Run Verification</button>
+      </form>
+      
+      <div class="viz-container" id="vizOutput" style="display:none;">
+        <div class="viz-title">ALU Test Vector Results</div>
+        <div class="status-grid" id="testGrid"></div>
+        
+        <div class="viz-title" style="margin-top:var(--space-4);">Functional Coverage</div>
+        <div class="metric-row" id="coverageMetrics"></div>
+        
+        <div class="viz-title" style="margin-top:var(--space-4);">Waveform: ALU Operations</div>
+        <div class="sparkline" id="waveform"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <div class="section-head"><h2>Architecture</h2></div>
+    <pre>┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
 │   Natural     │───▶│ Spec Parse   │───▶│ RTL Generate    │
 │   Language    │    │   Agent      │    │   Agent         │
 │   Spec        │    │              │    │                 │
@@ -66,10 +101,55 @@ footer{padding:var(--space-5) 0;font-size:11px;color:var(--muted);border-top:1px
                 │ Testbench│        │  Verification│    │  Debugging │
                 │  Gen     │        │   Agent      │    │   Agent    │
                 │   Agent  │        │              │    │            │
-                └──────────┘        └──────────┘        └──────────┘</pre></section>
-  <section id="modules"><div class="section-head"><h2>Supported RTL Modules</h2></div><div class="card-grid"><div class="card"><h3>ALU</h3><p>8-bit — ADD, SUB, AND, OR, XOR, SHL, SHR with zero/carry flags.</p></div><div class="card"><h3>Counter</h3><p>Parameterizable — enable, reset, load, configurable width.</p></div><div class="card"><h3>FSM</h3><p>Configurable states — state transitions with conditions.</p></div><div class="card"><h3>Register File</h3><p>2 read ports, 1 write — configurable reg count and width.</p></div></div></section>
-  <section id="tests"><div class="section-head"><h2>Test Results</h2></div><table><thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead><tbody><tr><td>test_logic_value</td><td><span class="badge badge-pass">PASS</span></td><td>LogicValue zero/one, bitwise ops</td></tr><tr><td>test_alu</td><td><span class="badge badge-pass">PASS</span></td><td>ADD, SUB, AND, OR, XOR, SHL, SHR</td></tr><tr><td>test_counter</td><td><span class="badge badge-pass">PASS</span></td><td>Enable, reset, load, width parameter</td></tr><tr><td>test_fsm</td><td><span class="badge badge-pass">PASS</span></td><td>State transitions, reset, IDLE→RUN→DONE</td></tr><tr><td>test_register_file</td><td><span class="badge badge-pass">PASS</span></td><td>2 read ports, 1 write port, 16 regs</td></tr><tr><td>test_spec_parsing</td><td><span class="badge badge-pass">PASS</span></td><td>ALU, counter, FSM, regfile detection</td></tr><tr><td>test_agents</td><td><span class="badge badge-pass">PASS</span></td><td>Spec, RTL, testbench, verification, debugging</td></tr></tbody></table></section>
-  <div class="disclosure"><strong>Simulation Disclosure:</strong> All RTL simulation is performed by a Python RTL engine running client-side. No Verilator or Yosys is used. Functional coverage measured from actual simulation, not claimed as 100%.</div><footer>CEIT Agentic Systems Laboratory — Project 05 · <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Back to Portfolio</a></footer></div>
+                └──────────┘        └──────────┘        └──────────┘</pre>
+  </section>
+
+  <section id="modules">
+    <div class="section-head"><h2>Supported RTL Modules</h2></div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:var(--space-3);">
+      <thead><tr><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Module</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Type</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Description</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>ALU</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">8-bit</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">ADD, SUB, AND, OR, XOR, SHL, SHR with zero/carry flags</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Counter</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Parameterizable</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Enable, reset, load, configurable width</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>FSM</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Configurable states</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">State transitions with conditions</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);"><strong>Register File</strong></td><td style="padding:var(--space-2) var(--space-3);color:var(--muted);">2 read ports, 1 write</td><td style="padding:var(--space-2) var(--space-3);color:var(--muted);">Configurable reg count and width</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="agents">
+    <div class="section-head"><h2>Agents</h2></div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:var(--space-3);">
+      <thead><tr><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Agent</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Role</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Hardware Specification Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Parses natural-language specs to structured IR</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>RTL Design Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Generates synthesizable Verilog-style RTL</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Testbench Generation Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Generates directed & random test vectors</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Verification Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Simulates RTL, checks functional correctness</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);"><strong>Debugging Agent</strong></td><td style="padding:var(--space-2) var(--space-3);color:var(--muted);">Identifies defects, suggests fixes</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="tests">
+    <div class="section-head"><h2>Test Results</h2></div>
+    <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:var(--space-3);">
+      <thead><tr><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Test</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Status</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Details</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_logic_value</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">LogicValue zero/one, bitwise ops</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_alu</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">ADD, SUB, AND, OR, XOR, SHL, SHR</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_counter</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">Enable, reset, load, width parameter</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_fsm</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">State transitions, reset, IDLE→RUN→DONE</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_register_file</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">2 read ports, 1 write port, 16 regs</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_spec_parsing</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">ALU, counter, FSM, regfile detection</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);">test_agents</td><td style="padding:var(--space-2) var(--space-3);"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);">Spec, RTL, testbench, verification, debugging</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div style="margin-top:var(--space-6);padding:var(--space-4);background:var(--surface);border:1px solid #eee;font-size:13px;color:var(--muted);"><strong style="color:var(--text);">Simulation Disclosure:</strong> All RTL simulation is performed by a Python RTL engine running client-side. No Verilator or Yosys is used. Functional coverage measured from actual simulation, not claimed as 100%.</div>
+  <footer>CEIT Agentic Systems Laboratory — Project 05 · <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Back to Portfolio</a></footer>
+</div>
 <script>
 const testVectors = [
   {op:'ADD', a:10, b:5, expected:15, zero:0, carry:0},
@@ -90,7 +170,6 @@ document.getElementById('runForm').onsubmit = async (e) => {
   const viz = document.getElementById('vizOutput');
   viz.style.display = 'block';
   
-  // Test grid
   const grid = document.getElementById('testGrid');
   grid.innerHTML = '';
   let passed = 0;
@@ -119,7 +198,6 @@ document.getElementById('runForm').onsubmit = async (e) => {
     }, i * 100);
   });
   
-  // Coverage metrics
   const coverage = Math.round((passed / testVectors.length) * 100);
   const cov = document.getElementById('coverageMetrics');
   cov.innerHTML = `
@@ -142,7 +220,6 @@ document.getElementById('runForm').onsubmit = async (e) => {
     });
   }, 200);
   
-  // Waveform
   const canvas = document.getElementById('waveform');
   canvas.width = canvas.parentElement.clientWidth;
   canvas.height = 60;
@@ -175,7 +252,6 @@ function drawWaveform(ctx, width, height) {
   ctx.clearRect(0, 0, width, height);
   ctx.strokeStyle = '#eee';
   ctx.lineWidth = 1;
-  // Grid
   for (let i = 0; i <= 4; i++) {
     const y = padding + (h / 4) * i;
     ctx.beginPath();
@@ -183,7 +259,6 @@ function drawWaveform(ctx, width, height) {
     ctx.lineTo(width - padding, y);
     ctx.stroke();
   }
-  // Waveform
   ctx.strokeStyle = 'var(--accent)';
   ctx.lineWidth = 2;
   ctx.beginPath();
@@ -195,7 +270,6 @@ function drawWaveform(ctx, width, height) {
     else ctx.lineTo(x, y);
   });
   ctx.stroke();
-  // Labels
   ctx.fillStyle = 'var(--muted)';
   ctx.font = '10px monospace';
   ops.forEach((op, i) => {

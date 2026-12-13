@@ -40,22 +40,68 @@ footer{padding:var(--space-5) 0;font-size:11px;color:var(--muted);border-top:1px
 </head>
 <body>
 <div class="container">
-  <header><nav class="nav"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev" style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em;">CEIT Lab</a><div style="display:flex; gap: var(--space-3);"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Portfolio</a></div></nav></header>
-  <section class="hero"><span class="hero-kicker">Project 07</span><h1>Penetration Testing &amp; Automated Patching</h1><div class="hero-sub">Defensive application security testing and remediation system. Red-team agent exploits SQL injection, SSRF, and auth bypass in an intentionally vulnerable Flask staging app; blue-team agent patches; regression verification confirms exploits are blocked after patching.</div><div class="cta-group"><a href="#demo" class="btn btn-primary">Run Live Demo</a><a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" class="btn" target="_blank">View Source</a></div></section>
-  <section id="demo"><div class="section-head"><h2>Live Penetration Testing Demo</h2></div><div class="demo-box"><div class="demo-header"><h3>Red-Team Attack → Blue-Team Patch → Regression Verify</h3><span class="badge badge-pass">PASS — 7/7 Tests</span></div><p style="color:var(--muted);font-size:14px;margin-bottom:var(--space-3);">Exploit SQL injection, SSRF, and auth bypass; patch all three; re-attack confirms exploits are blocked.</div><form id="runForm" class="demo-form"><input type="text" id="targetApp" value="staging_app.py" placeholder="Target app"><button type="submit" class="btn btn-primary">Run Red-Blue Pipeline</button></form>
-    <div class="viz-container" id="vizOutput" style="display:none;">
-      <div class="viz-title">Phase 1: Red-Team Exploits</div>
-      <div class="status-grid" id="redGrid"></div>
-      
-      <div class="viz-title" style="margin-top:var(--space-4);">Phase 2: Blue-Team Patches</div>
-      <div class="status-grid" id="blueGrid"></div>
-      
-      <div class="viz-title" style="margin-top:var(--space-4);">Phase 3: Regression Verification</div>
-      <div class="metric-row" id="regressMetrics"></div>
+  <header>
+    <nav class="nav">
+      <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev" style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em;">CEIT Lab</a>
+      <div style="display:flex; gap: var(--space-3);">
+        <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Portfolio</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="hero-kicker">Project 07</span>
+    <h1>Penetration Testing &amp; Automated Patching</h1>
+    <div class="hero-sub">Defensive application security testing and remediation system. Red-team agent exploits SQL injection, SSRF, and auth bypass in an intentionally vulnerable Flask staging app; blue-team agent patches; regression verification confirms exploits are blocked after patching.</div>
+    <div class="cta-group">
+      <a href="#demo" class="btn btn-primary">Run Live Demo</a>
+      <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" class="btn" target="_blank">View Source</a>
     </div>
-  </div></section>
-  <section id="vulns"><div class="section-head"><h2>Vulnerabilities Covered</h2></div><div class="card-grid"><div class="card"><h3>SQL Injection</h3><p>/search endpoint — string interpolation → parameterized queries.</p></div><div class="card"><h3>SSRF</h3><p>/fetch endpoint — no IP validation → private IP blocking.</p></div><div class="card"><h3>Auth Bypass</h3><p>/admin endpoint — hardcoded token → config-based token.</p></div></div></section>
-  <section id="architecture"><div class="section-head"><h2>Architecture</h2></div><pre>┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
+  </section>
+
+  <section id="demo">
+    <div class="section-head">
+      <h2>Live Penetration Testing Demo</h2>
+    </div>
+    <div class="demo-box">
+      <div class="demo-header">
+        <h3>Red-Team Attack → Blue-Team Patch → Regression Verify</h3>
+        <span class="badge" style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS — 7/7 Tests</span>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:var(--space-3);">Exploit SQL injection, SSRF, and auth bypass; patch all three; re-attack confirms exploits are blocked.</p>
+      <form id="runForm" class="demo-form">
+        <input type="text" id="targetApp" value="staging_app.py" placeholder="Target app">
+        <button type="submit" class="btn btn-primary">Run Red-Blue Pipeline</button>
+      </form>
+      
+      <div class="viz-container" id="vizOutput" style="display:none;">
+        <div class="viz-title">Phase 1: Red-Team Exploits</div>
+        <div class="status-grid" id="redGrid"></div>
+        
+        <div class="viz-title" style="margin-top:var(--space-4);">Phase 2: Blue-Team Patches</div>
+        <div class="status-grid" id="blueGrid"></div>
+        
+        <div class="viz-title" style="margin-top:var(--space-4);">Phase 3: Regression Verification</div>
+        <div class="metric-row" id="regressMetrics"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vulns">
+    <div class="section-head"><h2>Vulnerabilities Covered</h2></div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:var(--space-3);">
+      <thead><tr><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Vulnerability</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Endpoint</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Exploit</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Patch</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>SQL Injection</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;font-family:var(--font-mono);font-size:11px;">/search</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">UNION SELECT 1,username,password FROM users--</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Parameterized queries via ? placeholders</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>SSRF</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;font-family:var(--font-mono);font-size:11px;">/fetch</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">http://169.254.169.254/latest/meta-data/</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Private IP range blocking (10.x, 172.16-31.x, 192.168.x)</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);"><strong>Auth Bypass</strong></td><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);font-size:11px;">/admin</td><td style="padding:var(--space-2) var(--space-3);color:var(--muted);">token=hardcoded-secret</td><td style="padding:var(--space-2) var(--space-3);color:var(--muted);">Config-based token from environment variable</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="architecture">
+    <div class="section-head"><h2>Architecture</h2></div>
+    <pre>┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
 │   Red-Team    │───▶│ Vulnerability│───▶│ Blue-Team       │
 │   Agent       │    │   Analysis   │    │   Agent         │
 └─────────────┘    └──────────────┘    └─────────────────┘
@@ -66,9 +112,42 @@ footer{padding:var(--space-5) 0;font-size:11px;color:var(--muted);border-top:1px
                 │ Patch Gen│        │ Security   │        │ Regression │
                 │   Agent  │        │ Verification │        │   Test   │
                 └──────────┘        │   Agent      │        │          │
-                                    └──────────┘        └──────────┘</pre></section>
-  <section id="tests"><div class="section-head"><h2>Test Results</h2></div><table><thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead><tbody><tr><td>test_sql_injection_detected</td><td><span class="badge badge-pass">PASS</span></td><td>UNION SELECT exploit detected</td></tr><tr><td>test_ssrf_detected</td><td><span class="badge badge-pass">PASS</span></td><td>SSRF vulnerability detected</td></tr><tr><td>test_auth_bypass_detected</td><td><span class="badge badge-pass">PASS</span></td><td>Hardcoded token bypass detected</td></tr><tr><td>test_patch_sql_injection</td><td><span class="badge badge-pass">PASS</span></td><td>Parameterized query patch applied</td></tr><tr><td>test_patch_ssrf</td><td><span class="badge badge-pass">PASS</span></td><td>IP validation patch applied</td></tr><tr><td>test_patch_auth_bypass</td><td><span class="badge badge-pass">PASS</span></td><td>Config-based auth patch applied</td></tr><tr><td>test_end_to_end_red_blue</td><td><span class="badge badge-pass">PASS</span></td><td>Exploits blocked after patch</td></tr></tbody></table></section>
-  <div class="disclosure"><strong>Simulation Disclosure:</strong> All testing is against an intentionally vulnerable local Flask app running client-side simulation. No real network is accessed. No unauthorized exploitation is performed.</div><footer>CEIT Agentic Systems Laboratory — Project 07 · <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Back to Portfolio</a></footer></div>
+                                    └──────────┘        └──────────┘</pre>
+  </section>
+
+  <section id="agents">
+    <div class="section-head"><h2>Agents</h2></div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:var(--space-3);">
+      <thead><tr><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Agent</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Role</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Red-Team Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Exploits SQLi, SSRF, auth bypass in staging app</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Vulnerability Analysis Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Analyzes exploit impact, classifies severity</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Blue-Team Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Generates patches (parameterized queries, IP validation, config auth)</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Patch Generation Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Produces code fixes with minimal diff</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);"><strong>Security Verification Agent</strong></td><td style="padding:var(--space-2) var(--space-3);color:var(--muted);">Re-runs exploits, confirms blocking</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="tests">
+    <div class="section-head"><h2>Test Results</h2></div>
+    <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:var(--space-3);">
+      <thead><tr><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Test</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Status</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Details</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_sql_injection_detected</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">UNION SELECT exploit detected</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_ssrf_detected</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">SSRF vulnerability detected</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_auth_bypass_detected</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">Hardcoded token bypass detected</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_patch_sql_injection</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">Parameterized query patch applied</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_patch_ssrf</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">IP validation patch applied</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_patch_auth_bypass</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">Config-based auth patch applied</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);">test_end_to_end_red_blue</td><td style="padding:var(--space-2) var(--space-3);"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);">Exploits blocked after patch</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div style="margin-top:var(--space-6);padding:var(--space-4);background:var(--surface);border:1px solid #eee;font-size:13px;color:var(--muted);"><strong style="color:var(--text);">Simulation Disclosure:</strong> All testing is against an intentionally vulnerable local Flask app running client-side simulation. No real network is accessed. No unauthorized exploitation is performed.</div>
+  <footer>CEIT Agentic Systems Laboratory — Project 07 · <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Back to Portfolio</a></footer>
+</div>
 <script>
 const vulns = [
   {name:'SQL Injection', endpoint:'/search', severity:'critical', exploit:'UNION SELECT 1,username,password FROM users--', patched:false},
@@ -84,7 +163,6 @@ document.getElementById('runForm').onsubmit = async (e) => {
   const viz = document.getElementById('vizOutput');
   viz.style.display = 'block';
   
-  // Phase 1: Red Team
   const red = document.getElementById('redGrid');
   red.innerHTML = '';
   vulns.forEach((v, i) => {
@@ -107,7 +185,6 @@ document.getElementById('runForm').onsubmit = async (e) => {
   
   await new Promise(r => setTimeout(r, 800));
   
-  // Phase 2: Blue Team
   const blue = document.getElementById('blueGrid');
   blue.innerHTML = '';
   const patches = [
@@ -134,7 +211,6 @@ document.getElementById('runForm').onsubmit = async (e) => {
   
   await new Promise(r => setTimeout(r, 800));
   
-  // Phase 3: Regression
   const regress = document.getElementById('regressMetrics');
   regress.innerHTML = `
     <div class="metric-card" style="opacity:0;transform:translateY(10px);transition:all 0.3s ease;">

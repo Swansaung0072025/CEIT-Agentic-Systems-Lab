@@ -40,21 +40,56 @@ footer{padding:var(--space-5) 0;font-size:11px;color:var(--muted);border-top:1px
 </head>
 <body>
 <div class="container">
-  <header><nav class="nav"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev" style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em;">CEIT Lab</a><div style="display:flex; gap: var(--space-3);"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Portfolio</a></div></nav></header>
-  <section class="hero"><span class="hero-kicker">Project 10</span><h1>Compiler Flag &amp; Performance Tuner</h1><div class="hero-sub">Hardware-aware C performance tuner that benchmarks multiple GCC/clang flag configurations (-O0 through -O3, loop unrolling, vectorization), measures median runtime with checksum verification, and reports measured improvements.</div><div class="cta-group"><a href="#demo" class="btn btn-primary">Run Live Demo</a><a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" class="btn" target="_blank">View Source</a></div></section>
-  <section id="demo"><div class="section-head"><h2>Live Compiler Benchmark Demo</h2></div><div class="demo-box"><div class="demo-header"><h3>Benchmark Across Flag Configurations</h3><span class="badge badge-pass">PASS — 7/7 Tests</span></div><p style="color:var(--muted);font-size:14px;margin-bottom:var(--space-3);">Compile a C workload across -O0, -O1, -O2, -O3, -O2+unroll, -O3+vectorize and identify the best-performing configuration.</div><form id="runForm" class="demo-form"><input type="text" id="workload" value="benchmark_workload.c" placeholder="C workload file"><button type="submit" class="btn btn-primary">Run Benchmark Suite</button></form>
-    <div class="viz-container" id="vizOutput" style="display:none;">
-      <div class="viz-title">Benchmark Results</div>
-      <div class="bar-chart" id="benchChart"></div>
-      
-      <div class="viz-title" style="margin-top:var(--space-4);">Performance Summary</div>
-      <div class="metric-row" id="perfMetrics"></div>
-      
-      <div class="viz-title" style="margin-top:var(--space-4);">Speedup vs -O0</div>
-      <div class="bar-chart" id="speedupChart"></div>
+  <header>
+    <nav class="nav">
+      <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev" style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em;">CEIT Lab</a>
+      <div style="display:flex; gap: var(--space-3);">
+        <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Portfolio</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="hero-kicker">Project 10</span>
+    <h1>Compiler Flag &amp; Performance Tuner</h1>
+    <div class="hero-sub">Hardware-aware C performance tuner that benchmarks multiple GCC/clang flag configurations (-O0 through -O3, loop unrolling, vectorization), measures median runtime with checksum verification, and reports measured improvements.</div>
+    <div class="cta-group">
+      <a href="#demo" class="btn btn-primary">Run Live Demo</a>
+      <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" class="btn" target="_blank">View Source</a>
     </div>
-  </div></section>
-  <section id="architecture"><div class="section-head"><h2>Architecture</h2></div><pre>┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
+  </section>
+
+  <section id="demo">
+    <div class="section-head">
+      <h2>Live Compiler Benchmark Demo</h2>
+    </div>
+    <div class="demo-box">
+      <div class="demo-header">
+        <h3>Benchmark Across Flag Configurations</h3>
+        <span class="badge" style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS — 7/7 Tests</span>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:var(--space-3);">Compile a C workload across -O0, -O1, -O2, -O3, -O2+unroll, -O3+vectorize and identify the best-performing configuration.</p>
+      <form id="runForm" class="demo-form">
+        <input type="text" id="workload" value="benchmark_workload.c" placeholder="C workload file">
+        <button type="submit" class="btn btn-primary">Run Benchmark Suite</button>
+      </form>
+      
+      <div class="viz-container" id="vizOutput" style="display:none;">
+        <div class="viz-title">Benchmark Results</div>
+        <div class="bar-chart" id="benchChart"></div>
+        
+        <div class="viz-title" style="margin-top:var(--space-4);">Performance Summary</div>
+        <div class="metric-row" id="perfMetrics"></div>
+        
+        <div class="viz-title" style="margin-top:var(--space-4);">Speedup vs -O0</div>
+        <div class="bar-chart" id="speedupChart"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <div class="section-head"><h2>Architecture</h2></div>
+    <pre>┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
 │   Workload    │───▶│ Workload     │───▶│ Optimization    │
 │   Source (.c) │    │   Analysis   │    │   Hypothesis    │
 └─────────────┘    │   Agent      │    │   Agent         │
@@ -63,13 +98,60 @@ footer{padding:var(--space-5) 0;font-size:11px;color:var(--muted);border-top:1px
                       ┌────────────────────┼────────────────────┐
                       ▼                    ▼                    ▼
                 ┌──────────┐        ┌──────────┐        ┌──────────┐
-                │ Compiler │        │  Benchmark │        │ Benchmark │
-                │ Config   │        │   Verification│    │   Report   │
+                │ Compiler │        │  Benchmark │        │  Report   │
+                │ Config   │        │   Verification│    │   Agent   │
                 │   Agent  │        │   Agent      │        │           │
-                └──────────┘        └──────────┘        └──────────┘</pre></section>
-  <section id="configs"><div class="section-head"><h2>Flag Configurations Tested</h2></div><div class="card-grid"><div class="card"><h3>-O0</h3><p>No optimization — baseline.</p></div><div class="card"><h3>-O1</h3><p>Basic optimization.</p></div><div class="card"><h3>-O2</h3><p>Standard optimization.</p></div><div class="card"><h3>-O3</h3><p>Aggressive optimization.</p></div><div class="card"><h3>-O2+unroll</h3><p>-O2 with loop unrolling (-funroll-loops).</p></div><div class="card"><h3>-O3+vectorize</h3><p>-O3 with auto-vectorization (-ftree-vectorize).</p></div></div></section>
-  <section id="tests"><div class="section-head"><h2>Test Results</h2></div><table><thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead><tbody><tr><td>test_tuner</td><td><span class="badge badge-pass">PASS</span></td><td>Tuner initializes with compiler</td></tr><tr><td>test_compile_configs</td><td><span class="badge badge-pass">PASS</span></td><td>Multiple flag configs compiled</td></tr><tr><td>test_benchmark</td><td><span class="badge badge-pass">PASS</span></td><td>Median runtime measured</td></tr><tr><td>test_checksum_verification</td><td><span class="badge badge-pass">PASS</span></td><td>Results equivalent across flags</td></tr><tr><td>test_best_config</td><td><span class="badge badge-pass">PASS</span></td><td>Best-performing config identified</td></tr><tr><td>test_report</td><td><span class="badge badge-pass">PASS</span></td><td>Optimization report generated</td></tr><tr><td>test_no_kernel_modification</td><td><span class="badge badge-pass">PASS</span></td><td>No kernel/sysctl tuning</td></tr></tbody></table></section>
-  <div class="disclosure"><strong>Simulation Disclosure:</strong> Benchmarks run on the local machine. No kernel parameters or system-level configuration are modified. Results are real measurements from your machine's compiler.</div><footer>CEIT Agentic Systems Laboratory — Project 10 · <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Back to Portfolio</a></footer></div>
+                └──────────┘        └──────────┘        └──────────┘</pre>
+  </section>
+
+  <section id="configs">
+    <div class="section-head"><h2>Flag Configurations Tested</h2></div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:var(--space-3);">
+      <thead><tr><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Config</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Flags</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Description</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>-O0</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;font-family:var(--font-mono);font-size:11px;">-O0</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">No optimization — baseline</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>-O1</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;font-family:var(--font-mono);font-size:11px;">-O1</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Basic optimization</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>-O2</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;font-family:var(--font-mono);font-size:11px;">-O2</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Standard optimization</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>-O3</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;font-family:var(--font-mono);font-size:11px;">-O3</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Aggressive optimization</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>-O2+unroll</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;font-family:var(--font-mono);font-size:11px;">-O2 -funroll-loops</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">O2 with loop unrolling</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);"><strong>-O3+vectorize</strong></td><td style="padding:var(--space-2) var(--space-3);font-family:var(--font-mono);font-size:11px;">-O3 -ftree-vectorize</td><td style="padding:var(--space-2) var(--space-3);color:var(--muted);">O3 with auto-vectorization</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="agents">
+    <div class="section-head"><h2>Agents</h2></div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:var(--space-3);">
+      <thead><tr><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Agent</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Role</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Workload Analysis Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Analyzes C source, identifies hot paths, loop structures</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Optimization Hypothesis Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Proposes flag combinations based on code patterns</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Compiler Config Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Generates flag combinations, invokes compiler</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><strong>Benchmark Verification Agent</strong></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;color:var(--muted);">Runs benchmarks, measures median, verifies checksums</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);"><strong>Report Agent</strong></td><td style="padding:var(--space-2) var(--space-3);color:var(--muted);">Generates optimization report with speedup analysis</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="tests">
+    <div class="section-head"><h2>Test Results</h2></div>
+    <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:var(--space-3);">
+      <thead><tr><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Test</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Status</th><th style="padding:var(--space-2) var(--space-3);text-align:left;border-bottom:1px solid var(--border);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Details</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_tuner</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">Tuner initializes with compiler</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_compile_configs</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">Multiple flag configs compiled</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_benchmark</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">Median runtime measured</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_checksum_verification</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">Results equivalent across flags</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_best_config</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">Best-performing config identified</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">test_report</td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);border-bottom:1px solid #eee;">Optimization report generated</td></tr>
+        <tr><td style="padding:var(--space-2) var(--space-3);">test_no_kernel_modification</td><td style="padding:var(--space-2) var(--space-3);"><span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS</span></td><td style="padding:var(--space-2) var(--space-3);">No kernel/sysctl tuning</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div style="margin-top:var(--space-6);padding:var(--space-4);background:var(--surface);border:1px solid #eee;font-size:13px;color:var(--muted);"><strong style="color:var(--text);">Simulation Disclosure:</strong> Benchmarks run on the local machine. No kernel parameters or system-level configuration are modified. Results are real measurements from your machine's compiler.</div>
+  <footer>CEIT Agentic Systems Laboratory — Project 10 · <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Back to Portfolio</a></footer>
+</div>
 <script>
 const configs = [
   {name:'-O0', mean:145.2, color:'#666'},
@@ -88,7 +170,6 @@ document.getElementById('runForm').onsubmit = async (e) => {
   const viz = document.getElementById('vizOutput');
   viz.style.display = 'block';
   
-  // Main benchmark chart
   const chart = document.getElementById('benchChart');
   chart.innerHTML = '';
   configs.forEach((c, i) => {
@@ -111,7 +192,6 @@ document.getElementById('runForm').onsubmit = async (e) => {
     }, i * 100);
   });
   
-  // Performance metrics
   const best = configs[configs.length - 1];
   const improvement = Math.round(((145.2 - best.mean) / 145.2) * 100);
   const perf = document.getElementById('perfMetrics');
@@ -139,7 +219,6 @@ document.getElementById('runForm').onsubmit = async (e) => {
     });
   }, 200);
   
-  // Speedup chart
   const speedup = document.getElementById('speedupChart');
   speedup.innerHTML = '';
   configs.slice(1).forEach((c, i) => {
