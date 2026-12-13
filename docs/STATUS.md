@@ -22,6 +22,6 @@ Environment notes: Windows 11, Python 3.15, Node 24, git; no Docker, no PostgreS
 
 Deployment:
 - GitHub: https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab
-- Cloudflare Pages: https://c2df316a.ceit-agentic-systems-lab.pages.dev (portfolio dashboard)
+- Cloudflare Pages: https://d42b8506.ceit-agentic-systems-lab.pages.dev (portfolio dashboard)
 
 Shared foundation: config, tracing (JSONL), agent runtime (structured tools, retries, execution log), model providers (Ollama + fallback), telemetry, event bus, evaluation helpers — all under `shared/`.
