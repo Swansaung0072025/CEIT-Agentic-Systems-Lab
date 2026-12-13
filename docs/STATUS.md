@@ -22,6 +22,17 @@ Environment notes: Windows 11, Python 3.15, Node 24, git; no Docker, no PostgreS
 
 Deployment:
 - GitHub: https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab
-- Cloudflare Pages: https://2c537ec9.ceit-agentic-systems-lab.pages.dev (portfolio dashboard)
+- Cloudflare Pages (portfolio dashboard): https://51cc03a2.ceit-dashboard.pages.dev
+- Cloudflare Pages (all 10 project sites):
+  - 01 Infrastructure & Incident: https://75434bd3.ceit-p01-infrastructure.pages.dev
+  - 02 Network Intrusion & Honeypot: https://6e9c99fc.ceit-p02-intrusion.pages.dev
+  - 03 Edge IoT & Predictive Maintenance: https://da788564.ceit-p03-iot.pages.dev
+  - 04 HIL Firmware Debugger: https://bb992948.ceit-p04-firmware.pages.dev
+  - 05 NL-to-RTL Design & Verification: https://ee56e703.ceit-p05-rtl.pages.dev
+  - 06 Database Query & Index Optimizer: https://984da98f.ceit-p06-database.pages.dev
+  - 07 Penetration Testing & Patching: https://15d8c737.ceit-p07-pentest.pages.dev
+  - 08 Distributed Consensus & Chaos Lab: https://17e220dc.ceit-p08-chaos.pages.dev
+  - 09 Local-First Voice & Document OS: https://abd64365.ceit-p09-voice.pages.dev
+  - 10 Compiler Flag & Performance Tuner: https://c8ae2764.ceit-p10-compiler.pages.dev
 
 Shared foundation: config, tracing (JSONL), agent runtime (structured tools, retries, execution log), model providers (Ollama + fallback), telemetry, event bus, evaluation helpers — all under `shared/`.
