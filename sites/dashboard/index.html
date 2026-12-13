@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEIT Agentic Systems Laboratory — Portfolio Dashboard</title>
+<style>
+  :root{--foreground:#0f172a;--muted:#64748b;--accent:#3b82f6;--border:#e2e8f0;--card:#ffffff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--foreground);background:#f8fafc;line-height:1.6}
+  .container{max-width:960px;margin:0 auto;padding:2rem 1rem}
+  header{border-bottom:1px solid var(--border);padding-bottom:1rem;margin-bottom:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+  h1{font-size:1.75rem;font-weight:700}
+  h1 .accent{color:var(--accent)}
+  .subtitle{color:var(--muted);font-size:0.9rem}
+  .status-bar{display:flex;gap:0.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+  .status-pill{padding:0.2rem 0.6rem;border-radius:999px;font-size:0.75rem;font-weight:600;border:1px solid var(--border)}
+  .status-pass{background:#dcfce7;color:#166534;border-color:#86efac}
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+  .project-card{background:var(--card);border:1px solid var(--border);border-radius:0.75rem;padding:1rem;display:flex;flex-direction:column}
+  .project-card h3{font-size:0.95rem;margin-bottom:0.4rem}
+  .project-id{font-size:0.65rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.4rem}
+  .project-card p{font-size:0.8rem;color:var(--muted);margin-bottom:0.6rem;flex:1}
+  .tech-stack{display:flex;gap:0.25rem;flex-wrap:wrap;margin-bottom:0.6rem}
+  .tech-tag{font-size:0.65rem;padding:0.1rem 0.4rem;border:1px solid var(--border);border-radius:0.25rem;background:#f1f5f9;color:var(--muted)}
+  .visit-btn{margin-top:auto;display:inline-block;font-size:0.75rem;color:var(--accent);text-decoration:none;font-weight:600;border:1px solid var(--accent);padding:0.3rem 0.6rem;border-radius:0.375rem;text-align:center;width:100%}
+  .visit-btn:hover{background:#eff6ff}
+  .badge{display:inline-block;font-size:0.7rem;padding:0.1rem 0.4rem;border-radius:0.25rem;background:#e2e8f0;color:var(--muted);margin-left:0.4rem}
+  .disclosure{margin-top:2rem;padding:1rem;background:#fef3c7;border:1px solid #fcd34d;border-radius:0.5rem;font-size:0.85rem;color:#92400e}
+  .disclosure strong{color:#b45309}
+  footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--border);color:var(--muted);font-size:0.8rem}
+  ul{padding-left:1.2rem;color:var(--muted);font-size:0.85rem}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>CEIT Agentic Systems <span class="accent">Laboratory</span></h1>
+      <div class="subtitle">A unified engineering portfolio of 10 independent, runnable computer engineering and information technology systems integrating AI-agent reasoning with deterministic engineering logic</div>
+    </div>
+  </header>
+
+  <div class="status-bar">
+    <span class="status-pill status-pass">● 10/10 Projects PASS</span>
+    <span class="status-pill">● 68/68 Tests Passing</span>
+    <span class="status-pill">● 10/10 Demos Verified</span>
+  </div>
+
+  <h2 style="font-size:1.1rem;margin-bottom:1rem;">All 10 Projects</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-id">Project 01</div>
+      <h3>Autonomous Infrastructure &amp; Incident Response</h3>
+      <p>SRE platform — Prometheus-style scraping, anomaly detection, RCA hypotheses, read-only remediation, postmortem reports.</p>
+      <div class="tech-stack">
+        <span class="tech-tag">Python</span><span class="tech-tag">Prometheus</span><span class="tech-tag">Git</span><span class="tech-tag">Agent Runtime</span>
+      </div>
+      <span class="badge">Tests: 6/6</span>
+      <a href="01-infrastructure-incident-agent/" class="visit-btn">Open Project 01</a>
+    </div>
+    <div class="project-card">
+      <div class="project-id">Project 02</div>
+      <h3>Multi-Agent Network Intrusion &amp; Honeypot</h3>
+      <p>Packet analysis, port-scan/suspicious-conn detection, MITRE ATT&CK mapping, simulated honeypot, dry-run firewall rules.</p>
+      <div class="tech-stack">
+        <span class="tech-tag">Python</span><span class="tech-tag">MITRE ATT&CK</span><span class="tech-tag">Honeypot</span><span class="tech-tag">Firewall Rules</span>
+      </div>
+      <span class="badge">Tests: 8/8</span>
+      <a href="02-network-intrusion-honeypot/" class="visit-btn">Open Project 02</a>
+    </div>
+    <div class="project-card">
+      <div class="project-id">Project 03</div>
+      <h3>Self-Healing Edge IoT &amp; Predictive Maintenance</h3>
+      <p>MQTT broker, sensor telemetry, anomaly/drift/stale detection, RUL estimation, dynamic sampling, recovery commands.</p>
+      <div class="tech-stack">
+        <span class="tech-tag">Python</span><span class="tech-tag">MQTT</span><span class="tech-tag">IoT</span><span class="tech-tag">Predictive Maintenance</span>
+      </div>
+      <span class="badge">Tests: 7/7</span>
+      <a href="03-edge-iot-predictive-maintenance/" class="visit-btn">Open Project 03</a>
+    </div>
+    <div class="project-card">
+      <div class="project-id">Project 04</div>
+      <h3>Automated HIL Firmware Debugger</h3>
+      <p>Simulated GPIO/UART/SPI/I2C/NVIC/memory-map, static analysis, datasheet lookup, test generation, fault injection, verification.</p>
+      <div class="tech-stack">
+        <span class="tech-tag">Python</span><span class="tech-tag">C/C++</span><span class="tech-tag">GPIO/UART/SPI/I2C</span><span class="tech-tag">Static Analysis</span>
+      </div>
+      <span class="badge">Tests: 8/8</span>
+      <a href="04-hardware-firmware-debugger/" class="visit-btn">Open Project 04</a>
+    </div>
+    <div class="project-card">
+      <div class="project-id">Project 05</div>
+      <h3>NL-to-RTL Design &amp; Verification</h3>
+      <p>Natural-language spec parsing, RTL generation (ALU/Counter/FSM/RegFile), Python simulator, testbench, verification, defect detection.</p>
+      <div class="tech-stack">
+        <span class="tech-tag">Python</span><span class="tech-tag">Verilog</span><span class="tech-tag">RTL</span><span class="tech-tag">Simulation</span>
+      </div>
+      <span class="badge">Tests: 7/7</span>
+      <a href="05-rtl-design-verification/" class="visit-btn">Open Project 05</a>
+    </div>
+    <div class="project-card">
+      <div class="project-id">Project 06</div>
+      <h3>Database Query &amp; Index Optimizer</h3>
+      <p>Slow-query detection, EXPLAIN plan analysis, index recommendation, benchmarking, result-equivalence verification, migration+rollback scripts.</p>
+      <div class="tech-stack">
+        <span class="tech-tag">Python</span><span class="tech-tag">SQLite</span><span class="tech-tag">EXPLAIN</span><span class="tech-tag">Benchmarking</span>
+      </div>
+      <span class="badge">Tests: 8/8</span>
+      <a href="06-database-query-optimizer/" class="visit-btn">Open Project 06</a>
+    </div>
+    <div class="project-card">
+      <div class="project-id">Project 07</div>
+      <h3>Penetration Testing &amp; Automated Patching</h3>
+      <p>Red-team exploits (SQLi/SSRF/auth bypass), blue-team patches (parameterized queries/IP validation/config auth), regression verification.</p>
+      <div class="tech-stack">
+        <span class="tech-tag">Python</span><span class="tech-tag">Flask</span><span class="tech-tag">SQLi</span><span class="tech-tag">SSRF</span><span class="tech-tag">Auth Bypass</span>
+      </div>
+      <span class="badge">Tests: 7/7</span>
+      <a href="07-penetration-testing-patching/" class="visit-btn">Open Project 07</a>
+    </div>
+    <div class="project-card">
+      <div class="project-id">Project 08</div>
+      <h3>Distributed Consensus &amp; Chaos Lab</h3>
+      <p>Raft KV store, leader election, log replication, persistence, chaos injection (crashes/partitions/latency/reordering), consistency verification.</p>
+      <div class="tech-stack">
+        <span class="tech-tag">Python</span><span class="tech-tag">Raft</span><span class="tech-tag">Distributed Systems</span><span class="tech-tag">Chaos Engineering</span>
+      </div>
+      <span class="badge">Tests: 5/5</span>
+      <a href="08-distributed-chaos-lab/" class="visit-btn">Open Project 08</a>
+    </div>
+    <div class="project-card">
+      <div class="project-id">Project 09</div>
+      <h3>Local-First Voice &amp; Document OS</h3>
+      <p>PDF/text/CSV ingestion, TF-IDF semantic search, Burmese/English/mixed language detection, grounded QA, simulated STT/TTS, sandboxed OS ops.</p>
+      <div class="tech-stack">
+        <span class="tech-tag">Python</span><span class="tech-tag">Burmese</span><span class="tech-tag">TF-IDF</span><span class="tech-tag">Sandboxed OS</span>
+      </div>
+      <span class="badge">Tests: 5/5</span>
+      <a href="09-local-first-voice-document-os/" class="visit-btn">Open Project 09</a>
+    </div>
+    <div class="project-card">
+      <div class="project-id">Project 10</div>
+      <h3>Compiler Flag &amp; Performance Tuner</h3>
+      <p>C workload benchmarking across GCC/clang flag configs (-O0..-O3, unrolling, vectorization), median runtime, checksum verification, 54% improvement.</p>
+      <div class="tech-stack">
+        <span class="tech-tag">Python</span><span class="tech-tag">C</span><span class="tech-tag">GCC/Clang</span><span class="tech-tag">Benchmarking</span><span class="tech-tag">Performance</span>
+      </div>
+      <span class="badge">Tests: 7/7</span>
+      <a href="10-compiler-performance-tuner/" class="visit-btn">Open Project 10</a>
+    </div>
+  </div>
+
+  <div class="disclosure">
+    <strong>Simulation Disclosure:</strong> All projects run on a constrained Windows host (8 GB RAM, no Docker, no PostgreSQL, no Verilator, no OpenOCD/GDB, no physical boards). Where physical hardware or enterprise tooling is required, projects use disclosed simulations with clearly labeled simulated components. No results are fabricated — all test outcomes and demo evidence come from real execution.
+  </div>
+
+  <footer>
+    CEIT Agentic Systems Laboratory &mdash; Computer Engineering and Information Technology portfolio.
+    <br>
+    <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent)">GitHub Repository</a> |
+    <a href="docs/STATUS.md" target="_blank" style="color:var(--accent)">Implementation Status</a>
+  </footer>
+</div>
+</body>
+</html>

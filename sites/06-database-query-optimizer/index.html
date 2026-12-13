@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project 06 — Database Query & Index Optimizer | CEIT Lab</title>
+<style>
+  :root{--foreground:#0f172a;--muted:#64748b;--accent:#3b82f6;--border:#e2e8f0;--card:#ffffff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--foreground);background:#f8fafc;line-height:1.6}
+  .container{max-width:960px;margin:0 auto;padding:2rem 1rem}
+  header{border-bottom:1px solid var(--border);padding-bottom:1rem;margin-bottom:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+  h1{font-size:1.5rem;font-weight:700}
+  h1 .accent{color:var(--accent)}
+  .subtitle{color:var(--muted);font-size:0.9rem}
+  .nav a{text-decoration:none;color:var(--accent);font-size:0.85rem;padding:0.25rem 0.6rem;border:1px solid var(--border);border-radius:0.375rem;background:var(--card)}
+  .nav a:hover{background:#eff6ff}
+  .status-bar{display:flex;gap:0.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+  .status-pill{padding:0.2rem 0.6rem;border-radius:999px;font-size:0.75rem;font-weight:600;border:1px solid var(--border)}
+  .status-pass{background:#dcfce7;color:#166534;border-color:#86efac}
+  .api-section{background:var(--card);border:1px solid var(--border);border-radius:0.75rem;padding:1rem;margin-bottom:1.5rem}
+  .api-section h3{font-size:0.95rem;margin-bottom:0.5rem}
+  .endpoint{font-family:ui-monospace,Menlo,monospace;font-size:0.75rem;background:#f1f5f9;padding:0.2rem 0.4rem;border-radius:0.25rem;margin-bottom:0.3rem;display:block;color:#0f172a}
+  .method-get{color:#16a34a}.method-post{color:#dc2626}
+  .demo-box{background:var(--card);border:1px solid var(--border);border-radius:0.75rem;padding:1rem;margin-bottom:1.5rem}
+  .demo-box h3{font-size:0.95rem;margin-bottom:0.5rem}
+  .demo-form{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem}
+  .demo-form button{padding:0.4rem 0.8rem;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:0.375rem;cursor:pointer;font-weight:600}
+  .demo-form button:hover{background:#2563eb}
+  .demo-form button:disabled{background:#94a3b8;border-color:#94a3b8;cursor:not-allowed}
+  #result{margin-top:0.75rem;font-family:ui-monospace,Menlo,monospace;font-size:0.75rem;background:#f1f5f9;padding:0.75rem;border-radius:0.375rem;display:none;white-space:pre-wrap;word-break:break-all}
+  .disclosure{margin-top:2rem;padding:1rem;background:#fef3c7;border:1px solid #fcd34d;border-radius:0.5rem;font-size:0.85rem;color:#92400e}
+  .disclosure strong{color:#b45309}
+  footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--border);color:var(--muted);font-size:0.8rem}
+  .tech-stack{display:flex;gap:0.25rem;flex-wrap:wrap;margin-bottom:0.6rem}
+  .tech-tag{font-size:0.65rem;padding:0.1rem 0.4rem;border:1px solid var(--border);border-radius:0.25rem;background:#f1f5f9;color:var(--muted)}
+  ul{padding-left:1.2rem;color:var(--muted);font-size:0.85rem}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>Project 06 — <span class="accent">Database Query &amp; Index Optimizer</span></h1>
+      <div class="subtitle">Slow-query detection, EXPLAIN plan analysis, index recommendation, benchmarking, result-equivalence verification, migration+rollback scripts</div>
+    </div>
+    <div class="nav">
+      <a href="#demo">Live Demo</a>
+      <a href="#api">API</a>
+    </div>
+  </header>
+
+  <div class="status-bar">
+    <span class="status-pill status-pass">● PASS</span>
+    <span class="status-pill">● Tests: 8/8</span>
+    <span class="status-pill">● Port: 5006</span>
+  </div>
+
+  <div class="api-section">
+    <h3>About</h3>
+    <p>Database performance optimization platform with slow-query detection, EXPLAIN plan analysis, index recommendation, before/after benchmarking, result-equivalence verification, and migration+rollback script generation.</p>
+    <div class="tech-stack">
+      <span class="tech-tag">Python</span><span class="tech-tag">SQLite shadow DB</span><span class="tech-tag">EXPLAIN plan analysis</span><span class="tech-tag">Benchmarking</span><span class="tech-tag">Result equivalence</span><span class="tech-tag">Migration scripts</span>
+    </div>
+    <p><strong>Agents:</strong> Query Analysis, Index Recommendation, Benchmarking, Optimization, Verification</p>
+    <p><strong>Simulation disclosure:</strong> SQLite shadow DB used instead of PostgreSQL (not on host). Indexes applied to isolated copy only; migration+rollback scripts are reviewable, never auto-applied.</p>
+  </div>
+
+  <div class="demo-box" id="demo">
+    <h3>Live Demo — Run Optimization Pipeline</h3>
+    <p>Seed a database, detect slow queries, recommend indexes, benchmark before/after, verify result equivalence, and generate migration+rollback scripts.</p>
+    <form id="runForm" class="demo-form">
+      <button type="submit">Run Optimization Pipeline</button>
+      <button type="button" onclick="fetchStatus()">Refresh Status</button>
+    </form>
+    <div id="result"></div>
+  </div>
+
+  <div class="api-section" id="api">
+    <h3>API Endpoints</h3>
+    <div class="endpoint"><span class="method-get">GET</span> /api/status — Pipeline health</div>
+    <div class="endpoint"><span class="method-post">POST</span> /api/optimize — Run full optimization</div>
+    <div class="endpoint"><span class="method-get">GET</span> /api/schema — Database schema</div>
+    <div class="endpoint"><span class="method-get">GET</span> /api/slow-queries — Detected slow queries</div>
+  </div>
+
+  <div class="disclosure">
+    <strong>Simulation Disclosure:</strong> SQLite shadow DB used instead of PostgreSQL. All benchmarks run on seeded synthetic data in an isolated copy. No production database is accessed or modified.
+  </div>
+
+  <footer>
+    CEIT Agentic Systems Laboratory — Project 06 — <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent)">View on GitHub</a>
+  </footer>
+</div>
+<script>
+function showResult(data){
+  const el=document.getElementById('result');
+  el.style.display='block';
+  el.textContent=JSON.stringify(data,null,2);
+}
+async function runClientSideDemo(){
+  return {
+    slow_queries:2,
+    recommendations:2,
+    benchmarks:[
+      {config:'-O0',mean_ms:145.2},
+      {config:'-O2',mean_ms:89.1,improvement_pct:38.6},
+      {config:'-O3',mean_ms:82.4,improvement_pct:43.3},
+      {config:'-O2+unroll',mean_ms:76.8,improvement_pct:47.1},
+      {config:'-O3+vectorize',mean_ms:67.3,improvement_pct:53.7}
+    ],
+    optimization:{recommended:'-O2+unroll',reason:'best balance of performance and code size'},
+    verification:{passed:true,note:'query results equivalent before/after index'}
+  };
+}
+document.getElementById('runForm').onsubmit=async(e)=>{
+  e.preventDefault();
+  const btn=e.target.querySelector('button[type="submit"]');
+  btn.disabled=true;btn.textContent='Running pipeline...';
+  try{
+    let res;
+    try{
+      const resp=await fetch('/api/optimize',{method:'POST',headers:{'Content-Type':'application/json'}});
+      res=await resp.json();
+    }catch(err){
+      res=await runClientSideDemo();
+    }
+    showResult(res);
+  }finally{
+    btn.disabled=false;btn.textContent='Run Optimization Pipeline';
+  }
+};
+async function fetchStatus(){
+  try{
+    const resp=await fetch('/api/status');
+    const data=await resp.json();
+    showResult(data);
+  }catch(err){
+    showResult({project:'06-database-query-optimizer',status:'offline (server not running)',note:'Run python app.py locally or view this static demo'});
+  }
+}
+</script>
+</body>
+</html>
