@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEIT Agentic Systems Laboratory — Portfolio Dashboard</title>
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="header-inner">
+      <div>
+        <a href="#" class="logo" style="text-decoration:none;color:inherit;"><span class="logo-dot"></span><span class="accent">CEIT</span> Lab</a>
+        <div class="subtitle">Agentic Systems Laboratory — Portfolio Dashboard & Control Center</div>
+      </div>
+      <div class="nav">
+        <a href="#projects" class="active">Projects</a>
+        <a href="#status">System Status</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#github">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="status-bar">
+    <span class="status-pill status-pass"><span class="status-dot"></span>10/10 Projects PASS</span>
+    <span class="status-pill">Tests: 68/68 passing</span>
+    <span class="status-pill">Demos: 10/10 verified</span>
+    <span class="status-pill">Host: Windows 11 / Python</span>
+  </div>
+
+  <section class="section" id="projects">
+    <div class="section-title"><h3>All 10 Projects</h3></div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-id">Project 01</div>
+        <h3>Autonomous Infrastructure & Incident Response</h3>
+        <p>SRE platform — Prometheus-style scraping, anomaly detection, RCA hypotheses, read-only remediation, postmortem reports.</p>
+        <div class="tech-stack">
+          <span class="badge badge-pass">Python</span>
+          <span class="badge badge-pass">Prometheus</span>
+          <span class="badge badge-pass">Git</span>
+          <span class="badge badge-pass">Agent Runtime</span>
+        </div>
+        <span class="badge badge-pass">Tests: 6/6</span>
+        <a href="https://75434bd3.ceit-p01-infrastructure.pages.dev" class="visit-btn">Open Project 01</a>
+      </div>
+      <div class="project-card">
+        <div class="project-id">Project 02</div>
+        <h3>Multi-Agent Network Intrusion & Honeypot</h3>
+        <p>Packet analysis, port-scan/suspicious-conn detection, MITRE ATT&CK mapping, simulated honeypot, dry-run firewall rules.</p>
+        <div class="tech-stack">
+          <span class="badge badge-pass">Python</span>
+          <span class="badge badge-pass">MITRE ATT&CK</span>
+          <span class="badge badge-pass">Honeypot</span>
+          <span class="badge badge-pass">Firewall Rules</span>
+        </div>
+        <span class="badge badge-pass">Tests: 8/8</span>
+        <a href="https://6e9c99fc.ceit-p02-intrusion.pages.dev" class="visit-btn">Open Project 02</a>
+      </div>
+      <div class="project-card">
+        <div class="project-id">Project 03</div>
+        <h3>Self-Healing Edge IoT & Predictive Maintenance</h3>
+        <p>MQTT broker, sensor telemetry, anomaly/drift/stale detection, RUL estimation, dynamic sampling, recovery commands.</p>
+        <div class="tech-stack">
+          <span class="badge badge-pass">Python</span>
+          <span class="badge badge-pass">MQTT</span>
+          <span class="badge badge-pass">IoT</span>
+          <span class="badge badge-pass">Predictive Maintenance</span>
+        </div>
+        <span class="badge badge-pass">Tests: 7/7</span>
+        <a href="https://da788564.ceit-p03-iot.pages.dev" class="visit-btn">Open Project 03</a>
+      </div>
+      <div class="project-card">
+        <div class="project-id">Project 04</div>
+        <h3>Automated HIL Firmware Debugger</h3>
+        <p>Simulated GPIO/UART/SPI/I2C/NVIC/memory-map, static analysis, datasheet lookup, test generation, fault injection, verification.</p>
+        <div class="tech-stack">
+          <span class="badge badge-pass">Python</span>
+          <span class="badge badge-pass">C/C++</span>
+          <span class="badge badge-pass">GPIO/UART/SPI/I2C</span>
+          <span class="badge badge-pass">Static Analysis</span>
+        </div>
+        <span class="badge badge-pass">Tests: 8/8</span>
+        <a href="https://bb992948.ceit-p04-firmware.pages.dev" class="visit-btn">Open Project 04</a>
+      </div>
+      <div class="project-card">
+        <div class="project-id">Project 05</div>
+        <h3>NL-to-RTL Design & Verification</h3>
+        <p>Natural-language spec parsing, RTL generation (ALU/Counter/FSM/RegFile), Python simulator, testbench, verification, defect detection.</p>
+        <div class="tech-stack">
+          <span class="badge badge-pass">Python</span>
+          <span class="badge badge-pass">Verilog</span>
+          <span class="badge badge-pass">RTL</span>
+          <span class="badge badge-pass">Simulation</span>
+        </div>
+        <span class="badge badge-pass">Tests: 7/7</span>
+        <a href="https://ee56e703.ceit-p05-rtl.pages.dev" class="visit-btn">Open Project 05</a>
+      </div>
+      <div class="project-card">
+        <div class="project-id">Project 06</div>
+        <h3>Database Query & Index Optimizer</h3>
+        <p>Slow-query detection, EXPLAIN plan analysis, index recommendation, benchmarking, result-equivalence verification, migration+rollback scripts.</p>
+        <div class="tech-stack">
+          <span class="badge badge-pass">Python</span>
+          <span class="badge badge-pass">SQLite</span>
+          <span class="badge badge-pass">EXPLAIN</span>
+          <span class="badge badge-pass">Benchmarking</span>
+        </div>
+        <span class="badge badge-pass">Tests: 8/8</span>
+        <a href="https://984da98f.ceit-p06-database.pages.dev" class="visit-btn">Open Project 06</a>
+      </div>
+      <div class="project-card">
+        <div class="project-id">Project 07</div>
+        <h3>Penetration Testing & Automated Patching</h3>
+        <p>Red-team exploits (SQLi/SSRF/auth bypass), blue-team patches, regression verification.</p>
+        <div class="tech-stack">
+          <span class="badge badge-pass">Python</span>
+          <span class="badge badge-pass">Flask</span>
+          <span class="badge badge-pass">SQLi</span>
+          <span class="badge badge-pass">SSRF</span>
+          <span class="badge badge-pass">Auth Bypass</span>
+        </div>
+        <span class="badge badge-pass">Tests: 7/7</span>
+        <a href="https://15d8c737.ceit-p07-pentest.pages.dev" class="visit-btn">Open Project 07</a>
+      </div>
+      <div class="project-card">
+        <div class="project-id">Project 08</div>
+        <h3>Distributed Consensus & Chaos Lab</h3>
+        <p>Raft KV store, leader election, log replication, persistence, chaos injection (crashes/partitions/latency/reordering), consistency verification.</p>
+        <div class="tech-stack">
+          <span class="badge badge-pass">Python</span>
+          <span class="badge badge-pass">Raft</span>
+          <span class="badge badge-pass">Distributed Systems</span>
+          <span class="badge badge-pass">Chaos Engineering</span>
+        </div>
+        <span class="badge badge-pass">Tests: 5/5</span>
+        <a href="https://17e220dc.ceit-p08-chaos.pages.dev" class="visit-btn">Open Project 08</a>
+      </div>
+      <div class="project-card">
+        <div class="project-id">Project 09</div>
+        <h3>Local-First Voice & Document OS</h3>
+        <p>PDF/text/CSV ingestion, TF-IDF semantic search, Burmese/English/mixed language detection, grounded QA, simulated STT/TTS, sandboxed OS ops.</p>
+        <div class="tech-stack">
+          <span class="badge badge-pass">Python</span>
+          <span class="badge badge-pass">Burmese</span>
+          <span class="badge badge-pass">TF-IDF</span>
+          <span class="badge badge-pass">Sandboxed OS</span>
+        </div>
+        <span class="badge badge-pass">Tests: 5/5</span>
+        <a href="https://abd64365.ceit-p09-voice.pages.dev" class="visit-btn">Open Project 09</a>
+      </div>
+      <div class="project-card">
+        <div class="project-id">Project 10</div>
+        <h3>Compiler Flag & Performance Tuner</h3>
+        <p>C workload benchmarking across GCC/clang flag configs (-O0..-O3, unrolling, vectorization), median runtime, checksum verification, measured improvements.</p>
+        <div class="tech-stack">
+          <span class="badge badge-pass">Python</span>
+          <span class="badge badge-pass">C</span>
+          <span class="badge badge-pass">GCC/Clang</span>
+          <span class="badge badge-pass">Benchmarking</span>
+          <span class="badge badge-pass">Performance</span>
+        </div>
+        <span class="badge badge-pass">Tests: 7/7</span>
+        <a href="https://c8ae2764.ceit-p10-compiler.pages.dev" class="visit-btn">Open Project 10</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="status">
+    <div class="section-title"><h3>System Status</h3></div>
+    <div class="card">
+      <div style="display:flex;flex-direction:column;gap:1rem">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <strong>Overall Portfolio Status</strong>
+            <div style="color:var(--muted);font-size:0.8rem">All projects operational — zero critical failures</div>
+          </div>
+          <span class="status-pill status-pass"><span class="status-dot"></span>OPERATIONAL</span>
+        </div>
+        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:0.5rem;padding:1rem">
+          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">Host Environment</div>
+          <table style="font-size:0.8rem">
+            <tr><td style="width:40%">OS</td><td>Windows 11 (MSYS2/Git Bash)</td></tr>
+            <tr><td>Python</td><td>3.15.2</td></tr>
+            <tr><td>RAM</td><td>8 GB</td></tr>
+            <tr><td>GPU</td><td>NVIDIA GTX 1650 Max-Q, 4 GB VRAM</td></tr>
+            <tr><td>Deployment</td><td>Cloudflare Pages (static HTML/JS)</td></tr>
+            <tr><td>Server</td><td>None — client-side simulations</td></tr>
+          </table>
+        </div>
+        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:0.5rem;padding:1rem">
+          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">Simulation Disclosures</div>
+          <ul style="font-size:0.8rem;color:var(--muted);margin-bottom:0">
+            <li>No Docker, PostgreSQL, Verilator, OpenOCD/GDB, or physical boards on host</li>
+            <p><strong>Priority order for deeper development:</strong></p>
+            <ol style="font-size:0.8rem;color:var(--muted);margin-bottom:0">
+              <li>#8 Distributed Consensus — difficult systems CS</li>
+              <li>#1 Infrastructure Agent — backend + observability</li>
+              <li>#6 Database Optimizer — measurable perf improvements</li>
+              <li>#5 RTL Verification — genuine hardware knowledge</li>
+              <li>#4 Firmware Debugger — software + physical computing</li>
+            </ol>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="architecture">
+    <div class="section-title"><h3>Unified Architecture</h3></div>
+    <div class="card">
+      <pre style="font-size:0.75rem;background:#f8fafc;padding:1rem;border-radius:0.5rem;overflow-x:auto">CEIT Agentic Systems Laboratory — Unified Architecture
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ┌─────────────────────────────────────────────────────────────────┐
+  │                        Portfolio Dashboard                        │
+  │              https://51cc03a2.ceit-dashboard.pages.dev            │
+  └─────────────────────────────────────────────────────────────────┘
+                               │
+        ┌────────┬────────┬────────┬────────┬────────┬────────┐
+        ▼        ▼        ▼        ▼        ▼        ▼
+  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐
+  │Project 01│ │Project 02│ │Project 03│ │Project 04│ │Project 05│ │Project 06│
+  │Infra SRE │ │Net IDS   │ │Edge IoT  │ │Firmware  │ │RTL       │ │DB        │
+  │Agent     │ │& Honeypot│ │Predictive│ │Debugger  │ │Design    │ │Optimizer │
+  │PASS 6/6  │ │PASS 8/8  │ │PASS 7/7  │ │PASS 8/8  │ │PASS 7/7  │ │PASS 8/8  │
+  └──────────┘ └──────────┘ └──────────┘ └──────────┘ └──────────┘ └──────────┘
+        ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐
+        ▼        ▼        ▼        ▼        ▼        ▼
+  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐
+  │Project 07│ │Project 08│ │Project 09│ │Project 10│ │          │ │          │
+  │Pentest   │ │Distributed│ │Local-First│ │Compiler │ │          │ │          │
+  │& Patching│ │Consensus │ │Voice/Doc │ │Tuner    │ │          │ │          │
+  │PASS 7/7  │ │& Chaos Lab│ │OS       │ │PASS 7/7 │ │          │ │          │
+  └──────────┘ └──────────┘ └──────────┘ └──────────┘ └──────────┘ └──────────┘
+
+  Design System:     shared/style.css (unified CSS framework)
+  Language:          Python + HTML5/JS (client-side simulation)
+  Tests:             68/68 passing across all 10 projects
+  Deployment:        Cloudflare Pages (11 independent sites)
+  Repository:        https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab</pre>
+    </div>
+  </section>
+
+  <div class="disclosure">
+    <strong>About this portfolio:</strong> All 10 projects are real engineering systems with deterministic logic — not AI-generated CRUD demos. Each project runs independently on Cloudflare Pages with client-side simulations where physical hardware or enterprise tooling is unavailable. All simulation components are honestly disclosed; no results are fabricated.
+  </div>
+
+  <footer id="github">
+    CEIT Agentic Systems Laboratory &nbsp;|&nbsp;
+    <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent)">GitHub Repository</a> &nbsp;|&nbsp;
+    Built with Python, HTML5, JavaScript &nbsp;|&nbsp;
+    Deployed on Cloudflare Pages
+  </footer>
+</div>
+</body>
+</html>

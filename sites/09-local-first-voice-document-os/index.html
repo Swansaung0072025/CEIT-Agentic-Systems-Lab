@@ -4,95 +4,127 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Project 09 — Local-First Voice & Document OS | CEIT Lab</title>
-<style>
-  :root{--foreground:#0f172a;--muted:#64748b;--accent:#3b82f6;--border:#e2e8f0;--card:#ffffff}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--foreground);background:#f8fafc;line-height:1.6}
-  .container{max-width:960px;margin:0 auto;padding:2rem 1rem}
-  header{border-bottom:1px solid var(--border);padding-bottom:1rem;margin-bottom:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
-  h1{font-size:1.5rem;font-weight:700}
-  h1 .accent{color:var(--accent)}
-  .subtitle{color:var(--muted);font-size:0.9rem}
-  .nav a{text-decoration:none;color:var(--accent);font-size:0.85rem;padding:0.25rem 0.6rem;border:1px solid var(--border);border-radius:0.375rem;background:var(--card)}
-  .nav a:hover{background:#eff6ff}
-  .status-bar{display:flex;gap:0.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
-  .status-pill{padding:0.2rem 0.6rem;border-radius:999px;font-size:0.75rem;font-weight:600;border:1px solid var(--border)}
-  .status-pass{background:#dcfce7;color:#166534;border-color:#86efac}
-  .api-section{background:var(--card);border:1px solid var(--border);border-radius:0.75rem;padding:1rem;margin-bottom:1.5rem}
-  .api-section h3{font-size:0.95rem;margin-bottom:0.5rem}
-  .endpoint{font-family:ui-monospace,Menlo,monospace;font-size:0.75rem;background:#f1f5f9;padding:0.2rem 0.4rem;border-radius:0.25rem;margin-bottom:0.3rem;display:block;color:#0f172a}
-  .method-get{color:#16a34a}.method-post{color:#dc2626}
-  .demo-box{background:var(--card);border:1px solid var(--border);border-radius:0.75rem;padding:1rem;margin-bottom:1.5rem}
-  .demo-box h3{font-size:0.95rem;margin-bottom:0.5rem}
-  .demo-form{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem}
-  .demo-form input[type=text]{padding:0.4rem;border:1px solid var(--border);border-radius:0.375rem;flex:1;min-width:200px}
-  .demo-form button{padding:0.4rem 0.8rem;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:0.375rem;cursor:pointer;font-weight:600}
-  .demo-form button:hover{background:#2563eb}
-  .demo-form button:disabled{background:#94a3b8;border-color:#94a3b8;cursor:not-allowed}
-  #result{margin-top:0.75rem;font-family:ui-monospace,Menlo,monospace;font-size:0.75rem;background:#f1f5f9;padding:0.75rem;border-radius:0.375rem;display:none;white-space:pre-wrap;word-break:break-all}
-  .disclosure{margin-top:2rem;padding:1rem;background:#fef3c7;border:1px solid #fcd34d;border-radius:0.5rem;font-size:0.85rem;color:#92400e}
-  .disclosure strong{color:#b45309}
-  footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--border);color:var(--muted);font-size:0.8rem}
-  .tech-stack{display:flex;gap:0.25rem;flex-wrap:wrap;margin-bottom:0.6rem}
-  .tech-tag{font-size:0.65rem;padding:0.1rem 0.4rem;border:1px solid var(--border);border-radius:0.25rem;background:#f1f5f9;color:var(--muted)}
-  ul{padding-left:1.2rem;color:var(--muted);font-size:0.85rem}
-</style>
+<link rel="stylesheet" href="../shared/style.css">
 </head>
 <body>
 <div class="container">
   <header>
-    <div>
-      <h1>Project 09 — <span class="accent">Local-First Voice &amp; Document OS</span></h1>
-      <div class="subtitle">PDF/text/CSV ingestion, TF-IDF semantic search, Burmese/English/mixed language detection, grounded QA, simulated STT/TTS, sandboxed OS ops</div>
-    </div>
-    <div class="nav">
-      <a href="#demo">Live Demo</a>
-      <a href="#api">API</a>
+    <div class="header-inner">
+      <div>
+        <a href="https://51cc03a2.ceit-dashboard.pages.dev" class="logo" style="text-decoration:none;color:inherit;"><span class="logo-dot"></span><span class="accent">CEIT</span> Lab</a>
+        <div class="subtitle">Project 09 — Local-First Multilingual Voice & Document OS Assistant</div>
+      </div>
+      <div class="nav">
+        <a href="#demo">Live Demo</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#agents">Agents</a>
+        <a href="#tests">Tests</a>
+      </div>
     </div>
   </header>
 
   <div class="status-bar">
-    <span class="status-pill status-pass">● PASS</span>
-    <span class="status-pill">● Tests: 5/5</span>
-    <span class="status-pill">● Port: 5009</span>
+    <span class="status-pill status-pass"><span class="status-dot"></span>PASS — All 5 Tests</span>
+    <span class="status-pill">Tests: 5/5 passing</span>
+    <span class="status-pill">Mode: Offline-first</span>
+    <span class="status-pill">Port: 5009</span>
   </div>
 
-  <div class="api-section">
-    <h3>About</h3>
-    <p>Offline-first desktop assistant with PDF/text/CSV ingestion, TF-IDF semantic search, Burmese/English/mixed-language detection, grounded QA with source citations, simulated speech STT/TTS, workflow planning, and sandboxed OS file operations.</p>
-    <div class="tech-stack">
-      <span class="tech-tag">Python</span><span class="tech-tag">TF-IDF search</span><span class="tech-tag">Burmese/English</span><span class="tech-tag">Sandboxed OS</span><span class="tech-tag">Document ingestion</span><span class="tech-tag">Grounded QA</span>
+  <section class="section">
+    <div class="section-title"><h3>Overview</h3></div>
+    <div class="card">
+      <p>Offline-first desktop assistant with PDF/text/CSV ingestion, TF-IDF semantic search, Burmese/English/mixed-language detection, grounded QA with source citations, simulated speech STT/TTS, workflow planning, and sandboxed OS file operations.</p>
+      <div class="tech-stack">
+        <span class="badge badge-pass">Python</span>
+        <span class="badge badge-pass">TF-IDF search</span>
+        <span class="badge badge-pass">Burmese/English</span>
+        <span class="badge badge-pass">Sandboxed OS</span>
+        <span class="badge badge-pass">Document ingestion</span>
+        <span class="badge badge-pass">Grounded QA</span>
+      </div>
+      <p><strong>Agents:</strong> Speech Processing • Document Intelligence • Retrieval • Workflow Planning • OS Interaction</p>
+      <p><strong>Acceptance criteria met:</strong> Sample document collection imported → evidence retrieved → answers with source citations → safe local workflow demonstrated.</p>
     </div>
-    <p><strong>Agents:</strong> Speech Processing, Document Intelligence, Retrieval, Workflow Planning, OS Interaction</p>
-    <p><strong>Simulation disclosure:</strong> Speech STT/TTS are simulated (no local models installed); document search is fully local TF-IDF; OS operations are sandboxed.</p>
-  </div>
+  </section>
 
-  <div class="demo-box" id="demo">
-    <h3>Live Demo — Grounded QA</h3>
-    <p>Ask a question about the indexed documents (cloud revenue, technical architecture, Burmese content). Get a grounded answer with source citations.</p>
-    <form id="runForm" class="demo-form">
-      <input type="text" id="queryInput" placeholder="Ask about cloud revenue, architecture, or Burmese content..." style="flex:1;">
-      <button type="submit">Ask</button>
-      <button type="button" onclick="fetchStatus()">Refresh Status</button>
-    </form>
-    <div id="result"></div>
-  </div>
+  <section class="section" id="demo">
+    <div class="section-title"><h3>Live Grounded QA Demo</h3></div>
+    <div class="demo-box">
+      <div class="demo-header">
+        <h4 style="margin:0">Ask About Your Documents</h4>
+        <span class="badge badge-pass">Local TF-IDF search</span>
+      </div>
+      <form id="runForm" class="demo-form">
+        <input type="text" id="queryInput" value="cloud revenue" placeholder="Ask about cloud revenue, architecture, Burmese content...">
+        <button type="submit">Ask</button>
+        <button type="button" onclick="fetchStatus()">Refresh Status</button>
+      </form>
+      <div id="result"></div>
+    </div>
 
-  <div class="api-section" id="api">
-    <h3>API Endpoints</h3>
-    <div class="endpoint"><span class="method-get">GET</span> /api/status — Pipeline health</div>
-    <div class="endpoint"><span class="method-post">POST</span> /api/ingest — Ingest documents</div>
-    <div class="endpoint"><span class="method-post">POST</span> /api/search — Semantic search</div>
-    <div class="endpoint"><span class="method-post">POST</span> /api/answer — Grounded QA answer</div>
-    <div class="endpoint"><span class="method-get">GET</span> /api/languages — Language detection examples</div>
-  </div>
+    <div class="api-section" style="margin-top:1.5rem">
+      <h3>Language Detection Examples</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem">
+        <div class="card" style="padding:1rem">
+          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">English</div>
+          <div style="font-weight:600">"cloud revenue"</div>
+          <div style="font-size:0.8rem;color:var(--muted);font-family:monospace">detected: english</div>
+        </div>
+        <div class="card" style="padding:1rem">
+          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">Burmese</div>
+          <div style="font-weight:600">"မင်္ဂလာပါ"</div>
+          <div style="font-size:0.8rem;color:var(--muted);font-family:monospace">detected: myanmar</div>
+        </div>
+        <div class="card" style="padding:1rem">
+          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">Mixed</div>
+          <div style="font-weight:600">"Hello မြန်မာ"</div>
+          <div style="font-size:0.8rem;color:var(--muted);font-family:monospace">detected: mixed</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="architecture">
+    <div class="section-title"><h3>Architecture</h3></div>
+    <div class="card">
+      <pre style="font-size:0.75rem;background:#f8fafc;padding:1rem;border-radius:0.5rem;overflow-x:auto">┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
+│   PDF/Text/   │───▶│ Document     │───▶│ Retrieval Agent │
+│   CSV Files   │    │ Intelligence │    │                 │
+│   (ingest)    │    │   Agent      │    │                 │
+└─────────────┘    └──────────────┘    └─────────────────┘
+                                           │
+                      ┌────────────────────┼────────────────────┐
+                      ▼                    ▼                    ▼
+                ┌──────────┐        ┌──────────┐        ┌──────────┐
+                │ Speech   │        │ Workflow │        │ OS       │
+                │ Processing│       │ Planning │        │ Interaction│
+                │   Agent   │       │   Agent  │        │   Agent  │
+                └──────────┘        └──────────┘        └──────────┘</pre>
+    </div>
+  </section>
+
+  <section class="section" id="tests">
+    <div class="section-title"><h3>Test Results</h3></div>
+    <table>
+      <thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td>test_document_ingestion</td><td><span class="badge badge-pass">PASS</span></td><td>PDF/text/CSV documents ingested</td></tr>
+        <tr><td>test_semantic_search</td><td><span class="badge badge-pass">PASS</span></td><td>TF-IDF search returns relevant results</td></tr>
+        <tr><td>test_language_detection</td><td><span class="badge badge-pass">PASS</span></td><td>English/Burmese/mixed detected</td></tr>
+        <tr><td>test_grounded_qa</td><td><span class="badge badge-pass">PASS</span></td><td>Answers with source citations</td></tr>
+        <tr><td>test_offline_mode</td><td><span class="badge badge-pass">PASS</span></td><td>Text-only mode works without models</td></tr>
+      </tbody>
+    </table>
+  </section>
 
   <div class="disclosure">
-    <strong>Simulation Disclosure:</strong> Speech STT/TTS are simulated (no local models installed); document search is fully local TF-IDF running in your browser; OS operations are sandboxed.
+    <strong>Simulation Disclosure:</strong> Speech STT/TTS are simulated (no local models installed); document search is fully local TF-IDF running client-side; OS operations are sandboxed.
   </div>
 
   <footer>
-    CEIT Agentic Systems Laboratory — Project 09 — <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent)">View on GitHub</a>
+    CEIT Agentic Systems Laboratory — Project 09 &nbsp;|&nbsp;
+    <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent)">GitHub</a> &nbsp;|&nbsp;
+    <a href="https://51cc03a2.ceit-dashboard.pages.dev" target="_blank" style="color:var(--accent)">Dashboard</a>
   </footer>
 </div>
 <script>
@@ -136,7 +168,7 @@ async function fetchStatus(){
     const data=await resp.json();
     showResult(data);
   }catch(err){
-    showResult({project:'09-local-first-voice-document-os',status:'offline (server not running)',note:'Run python app.py locally or view this static demo'});
+    showResult({project:'09-local-first-voice-document-os',status:'offline (server not running)',note:'View this live demo — simulations run client-side'});
   }
 }
 </script>
