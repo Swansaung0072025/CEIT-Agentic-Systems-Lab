@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NYAN SWAN SAUNG — CEIT Engineer</title>
+<style>
+  /* ── Design Tokens ── */
+  :root {
+    --bg: #ffffff;
+    --surface: #f7f7f7;
+    --text: #0a0a0a;
+    --muted: #666666;
+    --accent: #000000;
+    --border: #0a0a0a;
+    --radius: 0;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 16px;
+    --space-4: 32px;
+    --space-5: 64px;
+    --font-display: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-mono: 'Courier New', Courier, monospace;
+    --transition: all 0.2s ease;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-display);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--text); text-decoration: none; }
+  a:hover { color: var(--muted); }
+
+  /* ── Layout ── */
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 var(--space-3);
+  }
+
+  /* ── Header / Nav ── */
+  header {
+    padding: var(--space-5) 0 var(--space-4);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .nav a { font-weight: 400; }
+  .nav a:hover { color: var(--text); }
+
+  /* ── Hero ── */
+  .hero {
+    padding: var(--space-5) 0 var(--space-6);
+  }
+  .hero-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: var(--space-3);
+    display: block;
+  }
+  h1 {
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-3);
+  }
+  h1 .accent { font-weight: 400; }
+  .hero-sub {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 420px;
+    margin-bottom: var(--space-5);
+    line-height: 1.6;
+  }
+  .cta-group {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-block;
+    padding: var(--space-2) var(--space-4);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .btn:hover { background: var(--surface); }
+  .btn-primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .btn-primary:hover { background: var(--text); }
+
+  /* ── Sections ── */
+  section { padding: var(--space-6) 0; border-bottom: 1px solid #eee; }
+  section:last-child { border-bottom: none; }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: var(--space-5);
+  }
+  .section-head h2 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .section-head a {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── Work Grid ── */
+  .work-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  @media (min-width: 768px) {
+    .work-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .work-card {
+    background: var(--surface);
+    border: 1px solid #eee;
+    padding: var(--space-4);
+    transition: var(--transition);
+  }
+  .work-card:hover { border-color: var(--border); }
+  .work-card h3 {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: var(--space-1);
+    letter-spacing: -0.01em;
+  }
+  .work-card p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: var(--space-3);
+    line-height: 1.5;
+  }
+  .work-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  /* ── Experience ── */
+  .exp-list { display: flex; flex-direction: column; gap: var(--space-5); }
+  .exp-item h3 {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: var(--space-1);
+  }
+  .exp-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: var(--space-2);
+  }
+  .exp-item p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: var(--space-2);
+  }
+
+  /* ── Skills ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+  @media (min-width: 768px) {
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .skill-group h4 {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-2);
+    color: var(--muted);
+  }
+  .skill-group ul { list-style: none; }
+  .skill-group li {
+    font-size: 13px;
+    margin-bottom: var(--space-1);
+    color: var(--text);
+  }
+
+  /* ── Contact ── */
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid #eee;
+    padding: var(--space-5);
+    max-width: 420px;
+  }
+  .contact-card h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: var(--space-3);
+  }
+  .contact-item {
+    display: flex;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+    font-size: 14px;
+  }
+  .contact-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    width: 70px;
+  }
+  .contact-value { color: var(--text); }
+
+  /* ── Footer ── */
+  footer {
+    padding: var(--space-5) 0;
+    font-size: 11px;
+    color: var(--muted);
+    border-top: 1px solid #eee;
+    font-family: var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── Mobile ── */
+  @media (max-width: 480px) {
+    h1 { font-size: 40px; }
+    .container { padding: 0 var(--space-2); }
+    .hero-sub { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <nav class="nav">
+      <a href="#" style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em;">NYAN SWAN SAUNG</a>
+      <div style="display:flex; gap: var(--space-3);">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="hero-kicker">CEIT Engineer</span>
+    <h1>Building <span class="accent">systems</span> that work.</h1>
+    <div class="hero-sub">Computer Engineering & Information Technology portfolio. Distributed systems, embedded firmware, compiler optimization, and autonomous agent infrastructure.</div>
+    <div class="cta-group">
+      <a href="#contact" class="btn btn-primary">Get in Touch</a>
+      <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" class="btn" target="_blank">View Work</a>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="section-head">
+      <h2>Selected Work</h2>
+      <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank">All Projects →</a>
+    </div>
+    <div class="work-grid">
+      <div class="work-card">
+        <h3>CEIT Agentic Systems Lab</h3>
+        <p>10-project engineering portfolio covering distributed consensus, firmware debugging, RTL verification, database optimization, and autonomous agents.</p>
+        <div class="work-meta">Python · Cloudflare · GitHub · 68 tests</div>
+      </div>
+      <div class="work-card">
+        <h3>Raft Consensus & Chaos Lab</h3>
+        <p>Distributed key-value store with leader election, log replication, and chaos injection (crashes, partitions, latency, reordering).</p>
+        <div class="work-meta">Python · TCP Sockets · Raft</div>
+      </div>
+      <div class="work-card">
+        <h3>HIL Firmware Debugger</h3>
+        <p>Simulated GPIO/UART/SPI/I2C/NVIC hardware with static analysis, fault injection, and verification for embedded C/C++.</p>
+        <div class="work-meta">C/C++ · Python · Static Analysis</div>
+      </div>
+      <div class="work-card">
+        <h3>Compiler Flag Tuner</h3>
+        <p>C workload benchmarking across -O0 to -O3 with loop unrolling and vectorization, median runtime, and checksum verification.</p>
+        <div class="work-meta">C · GCC · Benchmarking</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-head">
+      <h2>Experience</h2>
+    </div>
+    <div class="exp-list">
+      <div class="exp-item">
+        <h3>CEIT Agentic Systems Laboratory</h3>
+        <div class="exp-meta">Independent · 2026</div>
+        <p>Architected and implemented a 10-project unified engineering portfolio spanning distributed systems, embedded firmware, compiler optimization, database optimization, and autonomous agent infrastructure. All 68 tests passing, deployed on Cloudflare Pages.</p>
+      </div>
+      <div class="exp-item">
+        <h3>NEXUS Paper Trading Platform</h3>
+        <div class="exp-meta">Full-stack · 2026</div>
+        <p>Supabase cutover with RLS, PostgreSQL pooling, Next.js frontend deployed on Cloudflare Pages. 70/70 tests passing.</p>
+      </div>
+      <div class="exp-item">
+        <h3>ERDOS Autonomous Research</h3>
+        <div class="exp-meta">SAT/MaxSAT · 2026</div>
+        <p>Autonomous research campaign on open theoretical CS problems with wave-8l geometry reproduction.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head">
+      <h2>Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Languages</h4>
+        <ul>
+          <li>Python</li>
+          <li>C / C++</li>
+          <li>JavaScript / TypeScript</li>
+          <li>SQL</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h4>Systems</h4>
+        <ul>
+          <li>Distributed systems (Raft)</li>
+          <li>Embedded firmware</li>
+          <li>Compiler optimization</li>
+          <li>Database optimization</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h4>Infrastructure</h4>
+        <ul>
+          <li>Cloudflare Pages</li>
+          <li>Supabase / PostgreSQL</li>
+          <li>Git</li>
+          <li>Linux</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h4>Verification</h4>
+        <ul>
+          <li>RTL simulation</li>
+          <li>Static analysis</li>
+          <li>Chaos engineering</li>
+          <li>Benchmarking</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-head">
+      <h2>Contact</h2>
+    </div>
+    <div class="contact-card">
+      <h3>Let's work together.</h3>
+      <div class="contact-item">
+        <span class="contact-label">Email</span>
+        <span class="contact-value">nswansaung@example.com</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">GitHub</span>
+        <span class="contact-value">github.com/Swansaung0072025</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">LinkedIn</span>
+        <span class="contact-value">linkedin.com/in/nswansaung</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    NYAN SWAN SAUNG · CEIT Engineer · Built with Swiss minimalist design
+  </footer>
+</div>
+</body>
+</html>
