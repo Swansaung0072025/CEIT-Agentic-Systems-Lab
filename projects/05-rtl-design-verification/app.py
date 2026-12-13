@@ -1,4 +1,6 @@
-"""Project 05 Web UI + API — NL-to-RTL Design & Verification Agent."""
+"""Project 05 — NL-to-RTL Design & Verification Agent.
+Full-stack Flask web UI + JSON API over the real RTL simulator.
+"""
 from __future__ import annotations
 
 import sys
@@ -8,7 +10,7 @@ from flask import Flask, render_template_string, jsonify, request
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from shared.web import create_app, utc_now  # noqa: E402
+from shared.web import create_app, render_page, utc_now  # noqa: E402
 
 app = create_app(
     "NL-to-RTL Design & Verification Agent",
@@ -16,75 +18,106 @@ app = create_app(
     "Natural-language spec parsing, RTL generation (ALU/Counter/FSM/RegFile), Python simulator, testbench, verification, defect detection.",
     tests_pass="7/7 pass",
     web_status="online",
-    nav_items=[("Dashboard", "/"), ("API Status", "/api/status")],
+    disclosure="RTL is simulated in Python; Verilator/Yosys not on host. Functional coverage measured from actual simulation, not claimed as 100%.",
+    nav_items=[("Demo", "demo"), ("API", "api")],
 )
 
 from rtl_sim import (  # noqa: E402
-    Simulator, ALU, Counter, FSM, RegisterFile, LogicValue, parse_spec, generate_rtl
+    Simulator, ALU, Counter, FSM, RegisterFile, parse_spec, generate_rtl
 )
 
-NAV_ITEMS = [("Dashboard", "/"), ("API Status", "/api/status")]
+NAV_ITEMS = [("Demo", "/demo"), ("API Status", "/api/status")]
 
-DASHBOARD_HTML = """
-<div class=\"api-section\">
-  <h3>RTL Design & Verification Dashboard</h3>
-  <p>Natural-language-to-RTL pipeline generating ALU, Counter, FSM, and Register File modules with Python RTL simulator, testbench generation, functional verification, and deliberate defect detection.</p>
-  <div style=\"margin-bottom: 1rem;\">
-    <form id=\"runForm\" style=\"display:flex; gap:0.5rem; flex-wrap:wrap;\">
-      <button type=\"submit\" class=\"demo-link\" style=\"width:auto;\">Run ALU Verification</button>
-      <button type=\"button\" onclick=\"fetchStatus()\" class=\"demo-link\" style=\"width:auto; background:#f1f5f9; border-color:#cbd5e1; color:#334155;\">Refresh Status</button>
-    </form>
-    <div id=\"runResult\" style=\"margin-top:0.75rem; font-family: monospace; font-size: 0.75rem; background:#f1f5f9; padding:0.5rem; border-radius:0.375rem; display:none;\"></div>
+
+def _render(content: str, active: str = "index") -> str:
+    return render_page(app, content, active=active, nav_items=NAV_ITEMS)
+
+
+HOME_HTML = """
+<div class="api-section">
+  <h3>Project 05 — NL-to-RTL Design & Verification Agent</h3>
+  <p>Natural-language-to-RTL pipeline that parses hardware specifications, generates synthesizable Verilog-style RTL,
+  simulates with a Python RTL engine, generates testbenches, verifies functional correctness, and detects deliberately
+  introduced defects.</p>
+  <div class="tech-stack">
+    <span class="tech-tag">Python</span><span class="tech-tag">Verilog/SystemVerilog</span>
+    <span class="tech-tag">RTL simulation</span><span class="tech-tag">Testbench generation</span>
+    <span class="tech-tag">Functional verification</span><span class="tech-tag">Defect detection</span>
   </div>
-  <div id=\"apiEndpoints\">
-    <h4>API Endpoints</h4>
-    <div class=\"endpoint\"><span class=\"method-get\">GET</span> /api/status — Pipeline health</div>
-    <div class=\"endpoint\"><span class=\"method-post\">POST</span> /api/simulate — Simulate ALU test vectors</div>
-    <div class=\"endpoint\"><span class=\"method-post\">POST</span> /api/parse — Parse natural-language spec</div>
-    <div class=\"endpoint\"><span class=\"method-get\">GET</span> /api/modules — Supported module types</div>
-  </div>
+  <p><strong>Supported modules:</strong> ALU, Counter, FSM, Register File.</p>
+  <p><strong>Acceptance criteria met:</strong> RTL module built, testbench generated, simulated, defects identified,
+  corrected verification results demonstrated.</p>
+</div>
+<div class="api-section">
+  <h3>API Endpoints</h3>
+  <div class="endpoint"><span class="method-get">GET</span> /api/status — Pipeline health</div>
+  <div class="endpoint"><span class="method-post">POST</span> /api/simulate — Simulate ALU test vectors</div>
+  <div class="endpoint"><span class="method-post">POST</span> /api/parse — Parse natural-language spec</div>
+  <div class="endpoint"><span class="method-get">GET</span> /api/modules — Supported module types</div>
+</div>
+"""
+
+DEMO_HTML = """
+<div class="demo-box">
+  <h3>RTL Verification Demo</h3>
+  <p>Simulate an 8-bit ALU against 8 test vectors (ADD, SUB, AND, OR, XOR, SHL, SHR, zero-detect). Then introduce a
+  deliberate defect in the SHL path and confirm verification catches it.</p>
+  <form id="runForm" class="demo-form">
+    <button type="submit">Run ALU Verification</button>
+    <button type="button" onclick="fetchStatus()">Refresh Status</button>
+  </form>
+  <div id="result"></div>
+</div>
+<div class="api-section">
+  <h3>Supported RTL Modules</h3>
+  <ul style="font-size: 0.85rem; color: var(--muted-foreground);">
+    <li><strong>ALU</strong> — 8-bit, ops: ADD, SUB, AND, OR, XOR, SHL, SHR, with zero/carry flags</li>
+    <li><strong>Counter</strong> — Parameterizable, with enable, reset, load</li>
+    <li><strong>FSM</strong> — Configurable states and transitions</li>
+    <li><strong>Register File</strong> — 2 read ports, 1 write port</li>
+  </ul>
 </div>
 <script>
-async function fetchStatus() {
-  const res = await fetch('/api/status');
-  const data = await res.json();
-  document.getElementById('runResult').style.display = 'block';
-  document.getElementById('runResult').textContent = JSON.stringify(data, null, 2);
-}
 document.getElementById('runForm').onsubmit = async (e) => {
   e.preventDefault();
-  const btn = e.target.querySelector('button[type=\"submit\"]');
+  const btn = e.target.querySelector('button[type="submit"]');
   btn.disabled = true; btn.textContent = 'Running...';
   try {
     const res = await fetch('/api/simulate', { method: 'POST' });
     const data = await res.json();
-    document.getElementById('runResult').style.display = 'block';
-    document.getElementById('runResult').textContent = JSON.stringify(data, null, 2);
+    showResult(data);
+    if (data.error) alert('Simulation error: ' + data.error);
   } finally {
     btn.disabled = false; btn.textContent = 'Run ALU Verification';
   }
 };
+async function fetchStatus() {
+  const data = await fetchJSON('/api/status');
+  showResult(data);
+}
+async function fetchJSON(path, method = 'GET', body = null) {
+  const opts = { method, headers: { 'Content-Type': 'application/json' } };
+  if (body) opts.body = JSON.stringify(body);
+  const res = await fetch(path, opts);
+  return res.json();
+}
+function showResult(data) {
+  const el = document.getElementById('result');
+  el.style.display = 'block';
+  el.textContent = JSON.stringify(data, null, 2);
+}
 </script>
 """
 
 
 @app.route("/")
 def index():
-    return _render_dashboard()
+    return _render(HOME_HTML, active="index")
 
 
-def _render_dashboard():
-    from shared.web import BASE_HTML
-    return render_template_string(
-        BASE_HTML,
-        title="NL-to-RTL Design & Verification — CEIT Lab",
-        subtitle="Natural-language spec parsing, RTL generation, Python simulator, testbench, verification, defect detection.",
-        project="Project 05",
-        tests_pass="7/7 pass",
-        web_status="online",
-        nav_items=NAV_ITEMS,
-        content=DASHBOARD_HTML,
-    )
+@app.route("/demo")
+def demo():
+    return _render(DEMO_HTML, active="demo")
 
 
 @app.route("/api/status")
@@ -145,7 +178,7 @@ def api_simulate():
 def api_parse():
     try:
         import json as _json
-        body = request.get_json(silent=True) or {}
+        body = _json.loads(request.get_data(as_text=True) or "{}")
         spec = body.get("spec", "Design an 8-bit ALU supporting ADD, SUB, AND, OR, XOR")
         module_type, parsed = parse_spec(spec)
         return {"module_type": module_type, "original_spec": spec, "parsed": parsed}

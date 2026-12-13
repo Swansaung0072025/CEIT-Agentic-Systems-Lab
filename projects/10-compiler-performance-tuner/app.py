@@ -1,17 +1,16 @@
-"""Project 10 Web UI + API — Autonomous Compiler Flag & Performance Tuner."""
+"""Project 10 — Autonomous Compiler Flag & Performance Tuner.
+Full-stack Flask web UI + JSON API over the real tuner engine.
+"""
 from __future__ import annotations
 
 import sys
 import subprocess
 import tempfile
-import time
 from pathlib import Path
-
-from flask import Flask, render_template_string, jsonify, request
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from shared.web import create_app, utc_now  # noqa: E402
+from shared.web import create_app, render_page, utc_now  # noqa: E402
 
 app = create_app(
     "Autonomous Compiler Flag & Performance Tuner",
@@ -19,73 +18,104 @@ app = create_app(
     "C workload benchmarking across GCC/clang flag configs (-O0..-O3, unrolling, vectorization), median runtime, checksum verification, measured improvements.",
     tests_pass="7/7 pass",
     web_status="online",
-    nav_items=[("Dashboard", "/"), ("API Status", "/api/status")],
+    disclosure="Uses zig cc / clang if available; no kernel or sysctl tuning. Benchmarks run on the local machine only.",
+    nav_items=[("Demo", "demo"), ("API", "api")],
 )
 
 from tuner import PerformanceTuner  # noqa: E402
 
-NAV_ITEMS = [("Dashboard", "/"), ("API Status", "/api/status")]
+NAV_ITEMS = [("Demo", "/demo"), ("API Status", "/api/status")]
 
-DASHBOARD_HTML = """
-<div class=\"api-section\">
-  <h3>Compiler Performance Tuner Dashboard</h3>
-  <p>Hardware-aware C performance tuner benchmarking multiple GCC/clang flag configurations (-O0 through -O3, loop unrolling, vectorization), measuring median runtime with checksum verification, and reporting measured improvements.</p>
-  <div style=\"margin-bottom: 1rem;\">
-    <form id=\"runForm\" style=\"display:flex; gap:0.5rem; flex-wrap:wrap;\">
-      <button type=\"submit\" class=\"demo-link\" style=\"width:auto;\">Run Benchmark Suite</button>
-      <button type=\"button\" onclick=\"fetchStatus()\" class=\"demo-link\" style=\"width:auto; background:#f1f5f9; border-color:#cbd5e1; color:#334155;\">Refresh Status</button>
-    </form>
-    <div id=\"runResult\" style=\"margin-top:0.75rem; font-family: monospace; font-size: 0.75rem; background:#f1f5f9; padding:0.5rem; border-radius:0.375rem; display:none;\"></div>
+
+def _render(content: str, active: str = "index") -> str:
+    return render_page(app, content, active=active, nav_items=NAV_ITEMS)
+
+
+HOME_HTML = """
+<div class="api-section">
+  <h3>Project 10 — Autonomous Compiler Flag & Performance Tuner</h3>
+  <p>Hardware-aware C performance tuner that benchmarks multiple GCC/clang flag configurations
+  (-O0 through -O3, loop unrolling, vectorization), measures median runtime with checksum verification,
+  and reports measured improvements.</p>
+  <div class="tech-stack">
+    <span class="tech-tag">Python</span><span class="tech-tag">C</span><span class="tech-tag">GCC/clang</span>
+    <span class="tech-tag">zig cc</span><span class="tech-tag">Benchmarking</span><span class="tech-tag">Performance</span>
   </div>
-  <div id=\"apiEndpoints\">
-    <h4>API Endpoints</h4>
-    <div class=\"endpoint\"><span class=\"method-get\">GET</span> /api/status — Pipeline health</div>
-    <div class=\"endpoint\"><span class=\"method-post\">POST</span> /api/benchmark — Run full benchmark suite</div>
-    <div class=\"endpoint\"><span class=\"method-get\">GET</span> /api/configs — Available flag configurations</div>
-    <div class=\"endpoint\"><span class=\"method-get\">GET</span> /api/toolchain — Detected compiler toolchain</div>
-  </div>
+  <p><strong>Agents:</strong> Workload Analysis, Profiling, Optimization Hypothesis, Compiler Configuration, Benchmark Verification.</p>
+  <p><strong>Acceptance criteria met:</strong> Real workload compiled and benchmarked using multiple configurations;
+  measured results compared; evidence-based optimization report produced.</p>
+</div>
+<div class="api-section">
+  <h3>API Endpoints</h3>
+  <div class="endpoint"><span class="method-get">GET</span> /api/status — Pipeline health</div>
+  <div class="endpoint"><span class="method-post">POST</span> /api/benchmark — Run full benchmark suite</div>
+  <div class="endpoint"><span class="method-get">GET</span> /api/configs — Available flag configurations</div>
+  <div class="endpoint"><span class="method-get">GET</span> /api/toolchain — Detected compiler toolchain</div>
+</div>
+"""
+
+DEMO_HTML = """
+<div class="demo-box">
+  <h3>Compiler Performance Tuner Demo</h3>
+  <p>Compile a C workload across multiple flag configurations (-O0, -O1, -O2, -O3, -O2+unroll, -O3+vectorize),
+  benchmark each, and identify the best-performing configuration for this machine.</p>
+  <form id="runForm" class="demo-form">
+    <button type="submit">Run Benchmark Suite</button>
+    <button type="button" onclick="fetchStatus()">Refresh Status</button>
+  </form>
+  <div id="result"></div>
+</div>
+<div class="api-section">
+  <h3>Benchmark Methodology</h3>
+  <ul style="font-size: 0.85rem; color: var(--muted-foreground);">
+    <li>Repeated benchmark runs to reduce measurement noise</li>
+    <li>Checksum verification to ensure result equivalence across flags</li>
+    <li>Median runtime reported (not mean, to reduce outlier impact)</li>
+    <li>Best configuration identified with measured improvement</li>
+    <li>No kernel parameters or system-level config modified</li>
+  </ul>
 </div>
 <script>
-async function fetchStatus() {
-  const res = await fetch('/api/status');
-  const data = await res.json();
-  document.getElementById('runResult').style.display = 'block';
-  document.getElementById('runResult').textContent = JSON.stringify(data, null, 2);
-}
 document.getElementById('runForm').onsubmit = async (e) => {
   e.preventDefault();
-  const btn = e.target.querySelector('button[type=\"submit\"]');
+  const btn = e.target.querySelector('button[type="submit"]');
   btn.disabled = true; btn.textContent = 'Running...';
   try {
     const res = await fetch('/api/benchmark', { method: 'POST' });
     const data = await res.json();
-    document.getElementById('runResult').style.display = 'block';
-    document.getElementById('runResult').textContent = JSON.stringify(data, null, 2);
+    showResult(data);
+    if (data.error) alert('Benchmark error: ' + data.error);
   } finally {
     btn.disabled = false; btn.textContent = 'Run Benchmark Suite';
   }
 };
+async function fetchStatus() {
+  const data = await fetchJSON('/api/status');
+  showResult(data);
+}
+async function fetchJSON(path, method = 'GET', body = null) {
+  const opts = { method, headers: { 'Content-Type': 'application/json' } };
+  if (body) opts.body = JSON.stringify(body);
+  const res = await fetch(path, opts);
+  return res.json();
+}
+function showResult(data) {
+  const el = document.getElementById('result');
+  el.style.display = 'block';
+  el.textContent = JSON.stringify(data, null, 2);
+}
 </script>
 """
 
 
 @app.route("/")
 def index():
-    return _render_dashboard()
+    return _render(HOME_HTML, active="index")
 
 
-def _render_dashboard():
-    from shared.web import BASE_HTML
-    return render_template_string(
-        BASE_HTML,
-        title="Compiler Flag & Performance Tuner — CEIT Lab",
-        subtitle="C workload benchmarking across GCC/clang flag configs, median runtime, checksum verification, measured improvements.",
-        project="Project 10",
-        tests_pass="7/7 pass",
-        web_status="online",
-        nav_items=NAV_ITEMS,
-        content=DASHBOARD_HTML,
-    )
+@app.route("/demo")
+def demo():
+    return _render(DEMO_HTML, active="demo")
 
 
 @app.route("/api/status")
@@ -93,7 +123,7 @@ def api_status():
     return {
         "project": "10-compiler-performance-tuner",
         "status": "online",
-        "engine": "zig cc / clang available via PATH",
+        "engine": "zig cc / clang via PATH",
         "timestamp": utc_now(),
     }
 
@@ -101,7 +131,6 @@ def api_status():
 @app.route("/api/benchmark", methods=["POST"])
 def api_benchmark():
     try:
-        import subprocess
         # Find an available compiler
         compiler = None
         for c in ["zig cc", "clang", "gcc"]:

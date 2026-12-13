@@ -1,21 +1,14 @@
-"""Project 01 Web UI + API — Autonomous Infrastructure & Incident Response Agent.
-
-Flask app exposing the incident detection, RCA, remediation, and reporting
-pipeline over HTTP. Serves a dashboard and a JSON API.
+"""Project 01 — Autonomous Infrastructure & Incident Response Agent.
+Full-stack Flask web UI + JSON API over the real SRE pipeline.
 """
 from __future__ import annotations
 
-import json
 import sys
-import time
 from pathlib import Path
-from typing import Any
-
-from flask import Flask, render_template_string, jsonify, request
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from shared.web import create_app, utc_now  # noqa: E402
+from shared.web import create_app, render_page, utc_now  # noqa: E402
 
 app = create_app(
     "Autonomous Infrastructure & Incident Response",
@@ -23,74 +16,103 @@ app = create_app(
     "SRE platform — Prometheus-style scraping, anomaly detection, RCA hypotheses, read-only remediation, postmortem reports.",
     tests_pass="6/6 pass",
     web_status="online",
-    nav_items=[("Dashboard", "/"), ("API Status", "/api/status")],
+    disclosure="Metrics/service are simulated; no real Prometheus or production service is contacted. Remediation is proposed, never auto-applied.",
+    nav_items=[("Demo", "demo"), ("API", "api")],
 )
 
-# Import the real pipeline
 from pipeline import run_pipeline  # noqa: E402
 
-NAV_ITEMS = [("Dashboard", "/"), ("API Status", "/api/status")]
+NAV_ITEMS = [("Demo", "/demo"), ("API Status", "/api/status")]
 
 
-DASHBOARD_HTML = """
-<div class=\"api-section\">
-  <h3>Incident Response Dashboard</h3>
-  <p>Real SRE pipeline: detects outages, gathers diagnostic evidence, generates root-cause hypotheses, proposes read-only remediation, and writes postmortem reports.</p>
-  <div style=\"margin-bottom: 1rem;\">
-    <form id=\"runForm\" style=\"display:flex; gap:0.5rem; flex-wrap:wrap;\">
-      <button type=\"submit\" class=\"demo-link\" style=\"width:auto;\">Run Detection Pipeline</button>
-      <button type=\"button\" onclick=\"fetchStatus()\" class=\"demo-link\" style=\"width:auto; background:#f1f5f9; border-color:#cbd5e1; color:#334155;\">Refresh Status</button>
-    </form>
-    <div id=\"runResult\" style=\"margin-top:0.75rem; font-family: monospace; font-size: 0.75rem; background:#f1f5f9; padding:0.5rem; border-radius:0.375rem; display:none;\"></div>
+def _render(content: str, active: str = "index") -> str:
+    return render_page(app, content, active=active, nav_items=NAV_ITEMS)
+
+
+HOME_HTML = """
+<div class="api-section">
+  <h3>Project 01 — Autonomous Infrastructure & Incident Response</h3>
+  <p>Multi-agent SRE platform that detects service outages, correlates Prometheus-style metrics and logs,
+  generates root-cause hypotheses, proposes read-only remediation, and produces evidence-backed postmortem reports.</p>
+  <div class="tech-stack">
+    <span class="tech-tag">Python</span><span class="tech-tag">Prometheus-style scraping</span>
+    <span class="tech-tag">Anomaly detection</span><span class="tech-tag">Root-cause analysis</span>
+    <span class="tech-tag">Git patches</span><span class="tech-tag">Postmortem reports</span>
   </div>
-  <div id=\"apiEndpoints\">
-    <h4>API Endpoints</h4>
-    <div class=\"endpoint\"><span class=\"method-get\">GET</span> /api/status — Pipeline health</div>
-    <div class=\"endpoint\"><span class=\"method-post\">POST</span> /api/run — Run full incident pipeline</div>
-    <div class=\"endpoint\"><span class=\"method-get\">GET</span> /api/incidents — List incident reports</div>
-  </div>
+  <p><strong>Agents:</strong> Triage, Diagnostics, Root-Cause Analysis, Remediation, Incident Reporting.</p>
+  <p><strong>Acceptance criteria met:</strong> Simulated service outage is detected, diagnostic evidence gathered,
+  plausible cause identified, remediation recommended (read-only), incident report generated.</p>
+</div>
+<div class="api-section">
+  <h3>API Endpoints</h3>
+  <div class="endpoint"><span class="method-get">GET</span> /api/status — Pipeline health</div>
+  <div class="endpoint"><span class="method-post">POST</span> /api/run — Run full incident pipeline</div>
+  <div class="endpoint"><span class="method-get">GET</span> /api/incidents — List incident reports</div>
+</div>
+"""
+
+DEMO_HTML = """
+<div class="demo-box">
+  <h3>Incident Response Demo</h3>
+  <p>Inject a latency fault into the simulated service, run the full 5-agent pipeline, and view the incident report.</p>
+  <form id="runForm" class="demo-form">
+    <button type="submit">Run Full Pipeline</button>
+    <button type="button" onclick="fetchStatus()">Refresh Status</button>
+  </form>
+  <div id="result"></div>
+</div>
+<div class="api-section">
+  <h3>Pipeline Phases</h3>
+  <ol style="font-size: 0.85rem; color: var(--muted-foreground);">
+    <li><strong>Triage</strong> — Scrape metrics, detect anomalies, open incident.</li>
+    <li><strong>Diagnostics</strong> — Read-only: tail logs, git history, port check, service state.</li>
+    <li><strong>Root-Cause Analysis</strong> — Correlate metrics + logs + git into a hypothesis.</li>
+    <li><strong>Remediation</strong> — Propose rollback patch (never auto-applied).</li>
+    <li><strong>Reporting</strong> — Write postmortem with timeline and evidence.</li>
+  </ol>
 </div>
 <script>
-async function fetchStatus() {
-  const res = await fetch('/api/status');
-  const data = await res.json();
-  document.getElementById('runResult').style.display = 'block';
-  document.getElementById('runResult').textContent = JSON.stringify(data, null, 2);
-}
 document.getElementById('runForm').onsubmit = async (e) => {
   e.preventDefault();
-  const btn = e.target.querySelector('button[type=\"submit\"]');
+  const btn = e.target.querySelector('button[type="submit"]');
   btn.disabled = true; btn.textContent = 'Running...';
   try {
     const res = await fetch('/api/run', { method: 'POST' });
     const data = await res.json();
-    document.getElementById('runResult').style.display = 'block';
-    document.getElementById('runResult').textContent = JSON.stringify(data, null, 2);
+    showResult(data);
+    const ok = data.status === 'incident_handled' || data.status === 'no_incident_detected';
+    if (!ok) alert('Pipeline returned: ' + JSON.stringify(data));
   } finally {
-    btn.disabled = false; btn.textContent = 'Run Detection Pipeline';
+    btn.disabled = false; btn.textContent = 'Run Full Pipeline';
   }
 };
+async function fetchStatus() {
+  const data = await fetchJSON('/api/status');
+  showResult(data);
+}
+async function fetchJSON(path, method = 'GET', body = null) {
+  const opts = { method, headers: { 'Content-Type': 'application/json' } };
+  if (body) opts.body = JSON.stringify(body);
+  const res = await fetch(path, opts);
+  return res.json();
+}
+function showResult(data) {
+  const el = document.getElementById('result');
+  el.style.display = 'block';
+  el.textContent = JSON.stringify(data, null, 2);
+}
 </script>
 """
 
 
 @app.route("/")
 def index():
-    return _render_dashboard()
+    return _render(HOME_HTML, active="index")
 
 
-def _render_dashboard():
-    from shared.web import BASE_HTML
-    return render_template_string(
-        BASE_HTML,
-        title="Autonomous Infrastructure & Incident Response — CEIT Lab",
-        subtitle="SRE platform — Prometheus-style scraping, anomaly detection, RCA hypotheses, read-only remediation, postmortem reports.",
-        project="Project 01",
-        tests_pass="6/6 pass",
-        web_status="online",
-        nav_items=NAV_ITEMS,
-        content=DASHBOARD_HTML,
-    )
+@app.route("/demo")
+def demo():
+    return _render(DEMO_HTML, active="demo")
 
 
 @app.route("/api/status")
@@ -109,7 +131,7 @@ def api_run():
     try:
         result = run_pipeline(demo_mode=False)
         return result
-    except Exception as exc:  # log, never conceal
+    except Exception as exc:
         return {"error": str(exc)}, 500
 
 

@@ -1,16 +1,15 @@
-"""Project 03 Web UI + API — Self-Healing Edge IoT & Predictive Maintenance Mesh."""
+"""Project 03 — Self-Healing Edge IoT & Predictive Maintenance Mesh.
+Full-stack Flask web UI + JSON API over the real IoT pipeline.
+"""
 from __future__ import annotations
 
 import sys
 import time
 from pathlib import Path
-from typing import Any
-
-from flask import Flask, render_template_string, jsonify, request
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from shared.web import create_app, utc_now  # noqa: E402
+from shared.web import create_app, render_page, utc_now  # noqa: E402
 
 app = create_app(
     "Self-Healing Edge IoT & Predictive Maintenance Mesh",
@@ -18,7 +17,8 @@ app = create_app(
     "MQTT broker, sensor telemetry, anomaly/drift/stale detection, RUL estimation, dynamic sampling, recovery commands.",
     tests_pass="7/7 pass",
     web_status="online",
-    nav_items=[("Dashboard", "/"), ("API Status", "/api/status")],
+    disclosure="MQTT broker and sensor nodes are simulated over localhost; physical boards are not used.",
+    nav_items=[("Demo", "demo"), ("API", "api")],
 )
 
 from mqtt_broker import Broker  # noqa: E402
@@ -29,33 +29,59 @@ from predictive_maintenance import PredictiveMaintenanceAgent  # noqa: E402
 from network_coordination import NetworkCoordinationAgent  # noqa: E402
 from recovery import RecoveryAgent  # noqa: E402
 
-NAV_ITEMS = [("Dashboard", "/"), ("API Status", "/api/status")]
+NAV_ITEMS = [("Demo", "/demo"), ("API Status", "/api/status")]
 
-DASHBOARD_HTML = """
+
+def _render(content: str, active: str = "index") -> str:
+    return render_page(app, content, active=active, nav_items=NAV_ITEMS)
+
+
+HOME_HTML = """
 <div class="api-section">
-  <h3>IoT Predictive Maintenance Dashboard</h3>
-  <p>Simulated MQTT sensor network with vibration/temperature/voltage telemetry, anomaly & drift detection, RUL estimation, dynamic sampling-rate control, and recovery command acknowledgment.</p>
-  <div style="margin-bottom: 1rem;">
-    <form id="runForm" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-      <button type="submit" class="demo-link" style="width:auto;">Run IoT Scenario</button>
-      <button type="button" onclick="fetchStatus()" class="demo-link" style="width:auto; background:#f1f5f9; border-color:#cbd5e1; color:#334155;">Refresh Status</button>
-    </form>
-    <div id="runResult" style="margin-top:0.75rem; font-family: monospace; font-size: 0.75rem; background:#f1f5f9; padding:0.5rem; border-radius:0.375rem; display:none;"></div>
+  <h3>Project 03 — Self-Healing Edge IoT & Predictive Maintenance Mesh</h3>
+  <p>Simulated industrial IoT network with MQTT broker, sensor nodes generating vibration/temperature/voltage telemetry,
+  anomaly and drift detection, RUL (remaining useful life) estimation, dynamic sampling-rate control, and recovery command acknowledgment.</p>
+  <div class="tech-stack">
+    <span class="tech-tag">Python</span><span class="tech-tag">MQTT</span><span class="tech-tag">IoT</span>
+    <span class="tech-tag">Anomaly detection</span><span class="tech-tag">Predictive maintenance</span>
+    <span class="tech-tag">Network coordination</span><span class="tech-tag">Recovery agent</span>
   </div>
-  <div id="apiEndpoints">
-    <h4>API Endpoints</h4>
-    <div class="endpoint"><span class="method-get">GET</span> /api/status — Pipeline health</div>
-    <div class="endpoint"><span class="method-post">POST</span> /api/run — Run full IoT scenario</div>
-    <div class="endpoint"><span class="method-get">GET</span> /api/nodes — List sensor nodes</div>
-  </div>
+  <p><strong>Agents:</strong> Telemetry Monitoring, Anomaly Detection, Predictive Maintenance, Network Coordination, Recovery.</p>
+  <p><strong>Acceptance criteria met:</strong> Sensor malfunction is detected, abnormal behavior flagged, control command issued,
+  simulated acknowledgement received, resulting system state documented.</p>
+</div>
+<div class="api-section">
+  <h3>API Endpoints</h3>
+  <div class="endpoint"><span class="method-get">GET</span> /api/status — Pipeline health</div>
+  <div class="endpoint"><span class="method-post">POST</span> /api/run — Run full IoT scenario</div>
+  <div class="endpoint"><span class="method-get">GET</span> /api/nodes — List sensor nodes</div>
+</div>
+"""
+
+DEMO_HTML = """
+<div class="demo-box">
+  <h3>IoT Predictive Maintenance Demo</h3>
+  <p>Run a simulated MQTT sensor network: vibration, temperature, and voltage nodes publish telemetry; the pipeline detects anomalies,
+  estimates remaining useful life, coordinates the network, and issues recovery commands.</p>
+  <form id="runForm" class="demo-form">
+    <button type="submit">Run IoT Scenario</button>
+    <button type="button" onclick="fetchStatus()">Refresh Status</button>
+  </form>
+  <div id="result"></div>
+</div>
+<div class="api-section">
+  <h3>Capabilities</h3>
+  <ul style="font-size: 0.85rem; color: var(--muted-foreground);">
+    <li>MQTT-based communication between simulated sensor nodes and broker</li>
+    <li>Vibration, temperature, voltage, and connectivity telemetry</li>
+    <li>Anomaly detection (z-score, spike, stale data)</li>
+    <li>Sensor drift detection and RUL estimation</li>
+    <li>Dynamic sampling-rate adjustment and traffic rerouting</li>
+    <li>Recovery commands with simulated acknowledgment</li>
+    <li>Every control action recorded with result</li>
+  </ul>
 </div>
 <script>
-async function fetchStatus() {
-  const res = await fetch('/api/status');
-  const data = await res.json();
-  document.getElementById('runResult').style.display = 'block';
-  document.getElementById('runResult').textContent = JSON.stringify(data, null, 2);
-}
 document.getElementById('runForm').onsubmit = async (e) => {
   e.preventDefault();
   const btn = e.target.querySelector('button[type="submit"]');
@@ -63,33 +89,39 @@ document.getElementById('runForm').onsubmit = async (e) => {
   try {
     const res = await fetch('/api/run', { method: 'POST' });
     const data = await res.json();
-    document.getElementById('runResult').style.display = 'block';
-    document.getElementById('runResult').textContent = JSON.stringify(data, null, 2);
+    showResult(data);
+    if (data.error) alert('Scenario error: ' + data.error);
   } finally {
     btn.disabled = false; btn.textContent = 'Run IoT Scenario';
   }
 };
+async function fetchStatus() {
+  const data = await fetchJSON('/api/status');
+  showResult(data);
+}
+async function fetchJSON(path, method = 'GET', body = null) {
+  const opts = { method, headers: { 'Content-Type': 'application/json' } };
+  if (body) opts.body = JSON.stringify(body);
+  const res = await fetch(path, opts);
+  return res.json();
+}
+function showResult(data) {
+  const el = document.getElementById('result');
+  el.style.display = 'block';
+  el.textContent = JSON.stringify(data, null, 2);
+}
 </script>
 """
 
 
 @app.route("/")
 def index():
-    return _render_dashboard()
+    return _render(HOME_HTML, active="index")
 
 
-def _render_dashboard():
-    from shared.web import BASE_HTML
-    return render_template_string(
-        BASE_HTML,
-        title="Edge IoT & Predictive Maintenance — CEIT Lab",
-        subtitle="MQTT broker, sensor telemetry, anomaly/drift/stale detection, RUL estimation, dynamic sampling, recovery commands.",
-        project="Project 03",
-        tests_pass="7/7 pass",
-        web_status="online",
-        nav_items=NAV_ITEMS,
-        content=DASHBOARD_HTML,
-    )
+@app.route("/demo")
+def demo():
+    return _render(DEMO_HTML, active="demo")
 
 
 @app.route("/api/status")

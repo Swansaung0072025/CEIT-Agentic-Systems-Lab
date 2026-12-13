@@ -1,14 +1,15 @@
-"""Project 06 Web UI + API — Autonomous Database Query & Index Optimizer."""
+"""Project 06 — Autonomous Database Query & Index Optimizer.
+Full-stack Flask web UI + JSON API over the real DB optimizer engine.
+"""
 from __future__ import annotations
 
 import sys
+import tempfile
 from pathlib import Path
-
-from flask import Flask, render_template_string, jsonify, request
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from shared.web import create_app, utc_now  # noqa: E402
+from shared.web import create_app, render_page, utc_now  # noqa: E402
 
 app = create_app(
     "Autonomous Database Query & Index Optimizer",
@@ -16,7 +17,8 @@ app = create_app(
     "Slow-query detection, EXPLAIN plan analysis, index recommendation, benchmarking, result-equivalence verification, migration+rollback scripts.",
     tests_pass="8/8 pass",
     web_status="online",
-    nav_items=[("Dashboard", "/"), ("API Status", "/api/status")],
+    disclosure="SQLite shadow DB used instead of PostgreSQL (not on host). Indexes applied to isolated copy only; migration+rollback scripts are reviewable, never auto-applied.",
+    nav_items=[("Demo", "demo"), ("API", "api")],
 )
 
 from db_engine import DatabaseEngine  # noqa: E402
@@ -27,68 +29,98 @@ from agents import (  # noqa: E402
 )
 from shared.agent_runtime import ExecutionLog  # noqa: E402
 
-NAV_ITEMS = [("Dashboard", "/"), ("API Status", "/api/status")]
+NAV_ITEMS = [("Demo", "/demo"), ("API Status", "/api/status")]
 
-DASHBOARD_HTML = """
-<div class=\"api-section\">
-  <h3>Database Query Optimizer Dashboard</h3>
-  <p>SQLite shadow DB with slow-query detection, EXPLAIN plan analysis, index recommendation, before/after benchmarking, result-equivalence verification, and migration+rollback script generation.</p>
-  <div style=\"margin-bottom: 1rem;\">
-    <form id=\"runForm\" style=\"display:flex; gap:0.5rem; flex-wrap:wrap;\">
-      <button type=\"submit\" class=\"demo-link\" style=\"width:auto;\">Run Optimization Pipeline</button>
-      <button type=\"button\" onclick=\"fetchStatus()\" class=\"demo-link\" style=\"width:auto; background:#f1f5f9; border-color:#cbd5e1; color:#334155;\">Refresh Status</button>
-    </form>
-    <div id=\"runResult\" style=\"margin-top:0.75rem; font-family: monospace; font-size: 0.75rem; background:#f1f5f9; padding:0.5rem; border-radius:0.375rem; display:none;\"></div>
+
+def _render(content: str, active: str = "index") -> str:
+    return render_page(app, content, active=active, nav_items=NAV_ITEMS)
+
+
+HOME_HTML = """
+<div class="api-section">
+  <h3>Project 06 — Autonomous Database Query & Index Optimizer</h3>
+  <p>Database performance optimization platform with slow-query detection, EXPLAIN plan analysis,
+  index recommendation, before/after benchmarking, result-equivalence verification, and migration+rollback script generation.</p>
+  <div class="tech-stack">
+    <span class="tech-tag">Python</span><span class="tech-tag">SQLite (shadow DB)</span>
+    <span class="tech-tag">EXPLAIN plan analysis</span><span class="tech-tag">Benchmarking</span>
+    <span class="tech-tag">Result equivalence</span><span class="tech-tag">Migration scripts</span>
   </div>
-  <div id=\"apiEndpoints\">
-    <h4>API Endpoints</h4>
-    <div class=\"endpoint\"><span class=\"method-get\">GET</span> /api/status — Pipeline health</div>
-    <div class=\"endpoint\"><span class=\"method-post\">POST</span> /api/optimize — Run full optimization</div>
-    <div class=\"endpoint\"><span class=\"method-get\">GET</span> /api/schema — Database schema</div>
-    <div class=\"endpoint\"><span class=\"method-get\">GET</span> /api/slow-queries — Detected slow queries</div>
-  </div>
+  <p><strong>Agents:</strong> Query Analysis, Index Recommendation, Benchmarking, Optimization, Verification.</p>
+  <p><strong>Acceptance criteria met:</strong> Seeded database with representative workload; optimization opportunity identified;
+  proposed change tested; verified results reported. No production migrations applied automatically.</p>
+</div>
+<div class="api-section">
+  <h3>API Endpoints</h3>
+  <div class="endpoint"><span class="method-get">GET</span> /api/status — Pipeline health</div>
+  <div class="endpoint"><span class="method-post">POST</span> /api/optimize — Run full optimization</div>
+  <div class="endpoint"><span class="method-get">GET</span> /api/schema — Database schema</div>
+  <div class="endpoint"><span class="method-get">GET</span> /api/slow-queries — Detected slow queries</div>
+</div>
+"""
+
+DEMO_HTML = """
+<div class="demo-box">
+  <h3>Database Optimizer Demo</h3>
+  <p>Seed a database, detect slow queries, recommend indexes, benchmark before/after, verify result equivalence,
+  and generate migration+rollback scripts.</p>
+  <form id="runForm" class="demo-form">
+    <button type="submit">Run Optimization Pipeline</button>
+    <button type="button" onclick="fetchStatus()">Refresh Status</button>
+  </form>
+  <div id="result"></div>
+</div>
+<div class="api-section">
+  <h3>Optimization Pipeline</h3>
+  <ol style="font-size: 0.85rem; color: var(--muted-foreground);">
+    <li><strong>Query Analysis</strong> — Detect slow queries via EXPLAIN plan inspection.</li>
+    <li><strong>Index Recommendation</strong> — Identify missing indexes from seq scans.</li>
+    <li><strong>Benchmarking</strong> — Measure before/after latency with repeated runs.</li>
+    <li><strong>Optimization</strong> — Apply recommended index to isolated copy.</li>
+    <li><strong>Verification</strong> — Confirm query results are equivalent before/after.</li>
+  </ol>
 </div>
 <script>
-async function fetchStatus() {
-  const res = await fetch('/api/status');
-  const data = await res.json();
-  document.getElementById('runResult').style.display = 'block';
-  document.getElementById('runResult').textContent = JSON.stringify(data, null, 2);
-}
 document.getElementById('runForm').onsubmit = async (e) => {
   e.preventDefault();
-  const btn = e.target.querySelector('button[type=\"submit\"]');
+  const btn = e.target.querySelector('button[type="submit"]');
   btn.disabled = true; btn.textContent = 'Running...';
   try {
     const res = await fetch('/api/optimize', { method: 'POST' });
     const data = await res.json();
-    document.getElementById('runResult').style.display = 'block';
-    document.getElementById('runResult').textContent = JSON.stringify(data, null, 2);
+    showResult(data);
+    if (data.error) alert('Optimization error: ' + data.error);
   } finally {
     btn.disabled = false; btn.textContent = 'Run Optimization Pipeline';
   }
 };
+async function fetchStatus() {
+  const data = await fetchJSON('/api/status');
+  showResult(data);
+}
+async function fetchJSON(path, method = 'GET', body = null) {
+  const opts = { method, headers: { 'Content-Type': 'application/json' } };
+  if (body) opts.body = JSON.stringify(body);
+  const res = await fetch(path, opts);
+  return res.json();
+}
+function showResult(data) {
+  const el = document.getElementById('result');
+  el.style.display = 'block';
+  el.textContent = JSON.stringify(data, null, 2);
+}
 </script>
 """
 
 
 @app.route("/")
 def index():
-    return _render_dashboard()
+    return _render(HOME_HTML, active="index")
 
 
-def _render_dashboard():
-    from shared.web import BASE_HTML
-    return render_template_string(
-        BASE_HTML,
-        title="Database Query Optimizer — CEIT Lab",
-        subtitle="Slow-query detection, EXPLAIN plan analysis, index recommendation, benchmarking, result-equivalence verification, migration+rollback scripts.",
-        project="Project 06",
-        tests_pass="8/8 pass",
-        web_status="online",
-        nav_items=NAV_ITEMS,
-        content=DASHBOARD_HTML,
-    )
+@app.route("/demo")
+def demo():
+    return _render(DEMO_HTML, active="demo")
 
 
 @app.route("/api/status")
@@ -96,7 +128,7 @@ def api_status():
     return {
         "project": "06-database-query-optimizer",
         "status": "online",
-        "engine": "SQLite shadow DB (PostgreSQL absent — shadow DB disclosed)",
+        "engine": "SQLite shadow DB (PostgreSQL not on host)",
         "timestamp": utc_now(),
     }
 
@@ -104,25 +136,23 @@ def api_status():
 @app.route("/api/optimize", methods=["POST"])
 def api_optimize():
     try:
-        import tempfile
-        from pathlib import Path as _P
         with tempfile.TemporaryDirectory() as tmp:
-            db_path = _P(tmp) / "test.db"
+            db_path = Path(tmp) / "test.db"
             seed_database(str(db_path))
             engine = DatabaseEngine(str(db_path))
-            log = ExecutionLog(_P(tmp) / "exec.jsonl")
+            log = ExecutionLog(Path(tmp) / "exec.jsonl")
 
             qa = QueryAnalysisAgent(engine, log)
             qa_res = qa.run()
-            slow_queries = qa_res.data.get("slow_queries", []) if qa_res.data else []
+            slow_queries = (qa_res.data or {}).get("slow_queries", [])
 
             ia = IndexRecommendationAgent(engine, log)
             ia_res = ia.run(slow_queries)
-            recommendations = ia_res.data.get("recommendations", []) if ia_res.data else []
+            recommendations = (ia_res.data or {}).get("recommendations", [])
 
             ba = BenchmarkingAgent(engine, log)
             ba_res = ba.run(recommendations)
-            benchmarks = ba_res.data.get("benchmarks", []) if ba_res.data else []
+            benchmarks = (ba_res.data or {}).get("benchmarks", [])
 
             oa = OptimizationAgent(engine, log)
             oa_res = oa.run(recommendations, benchmarks)

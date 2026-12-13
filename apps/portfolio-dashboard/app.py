@@ -22,7 +22,7 @@ PROJECTS = [
         "tests": "6/6 pass",
         "web": "Online",
         "tech": ["Python", "Prometheus", "Git", "Agent Runtime"],
-        "url": "/projects/01-infrastructure-incident-agent/",
+        "url": "http://127.0.0.1:5001/",
     },
     {
         "id": "02",
@@ -31,7 +31,7 @@ PROJECTS = [
         "tests": "8/8 pass",
         "web": "Online",
         "tech": ["Python", "MITRE ATT&CK", "Honeypot", "Firewall Rules"],
-        "url": "/projects/02-network-intrusion-honeypot/",
+        "url": "http://127.0.0.1:5002/",
     },
     {
         "id": "03",
@@ -40,7 +40,7 @@ PROJECTS = [
         "tests": "7/7 pass",
         "web": "Online",
         "tech": ["Python", "MQTT", "IoT", "Predictive Maintenance"],
-        "url": "/projects/03-edge-iot-predictive-maintenance/",
+        "url": "http://127.0.0.1:5003/",
     },
     {
         "id": "04",
@@ -49,7 +49,7 @@ PROJECTS = [
         "tests": "8/8 pass",
         "web": "Online",
         "tech": ["Python", "C/C++", "GPIO/UART/SPI/I2C", "Static Analysis"],
-        "url": "/projects/04-hardware-firmware-debugger/",
+        "url": "http://127.0.0.1:5004/",
     },
     {
         "id": "05",
@@ -58,7 +58,7 @@ PROJECTS = [
         "tests": "7/7 pass",
         "web": "Online",
         "tech": ["Python", "Verilog", "RTL", "Simulation"],
-        "url": "/projects/05-rtl-design-verification/",
+        "url": "http://127.0.0.1:5005/",
     },
     {
         "id": "06",
@@ -67,7 +67,7 @@ PROJECTS = [
         "tests": "8/8 pass",
         "web": "Online",
         "tech": ["Python", "SQLite", "EXPLAIN", "Benchmarking"],
-        "url": "/projects/06-database-query-optimizer/",
+        "url": "http://127.0.0.1:5006/",
     },
     {
         "id": "07",
@@ -76,7 +76,7 @@ PROJECTS = [
         "tests": "7/7 pass",
         "web": "Online",
         "tech": ["Python", "Flask", "SQLi", "SSRF", "Auth Bypass"],
-        "url": "/projects/07-penetration-testing-patching/",
+        "url": "http://127.0.0.1:5007/",
     },
     {
         "id": "08",
@@ -85,7 +85,7 @@ PROJECTS = [
         "tests": "5/5 pass",
         "web": "Online",
         "tech": ["Python", "Raft", "Distributed Systems", "Chaos Engineering"],
-        "url": "/projects/08-distributed-chaos-lab/",
+        "url": "http://127.0.0.1:5008/",
     },
     {
         "id": "09",
@@ -94,7 +94,7 @@ PROJECTS = [
         "tests": "5/5 pass",
         "web": "Online",
         "tech": ["Python", "Burmese", "TF-IDF", "Sandboxed OS"],
-        "url": "/projects/09-local-first-voice-document-os/",
+        "url": "http://127.0.0.1:5009/",
     },
     {
         "id": "10",
@@ -103,7 +103,7 @@ PROJECTS = [
         "tests": "7/7 pass",
         "web": "Online",
         "tech": ["C", "GCC/Clang", "Benchmarking", "Performance"],
-        "url": "/projects/10-compiler-performance-tuner/",
+        "url": "http://127.0.0.1:5010/",
     },
 ]
 

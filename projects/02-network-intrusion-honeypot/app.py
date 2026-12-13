@@ -1,24 +1,24 @@
-"""Project 02 Web UI + API — Multi-Agent Network Intrusion & Honeypot Defender."""
+"""Project 02 — Multi-Agent Network Intrusion & Honeypot Defender.
+Full-stack Flask web UI + JSON API over the real IDS engine.
+"""
 from __future__ import annotations
 
 import sys
 import time
 from pathlib import Path
-from typing import Any
-
-from flask import Flask, render_template_string, jsonify, request
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from shared.web import create_app, utc_now  # noqa: E402
+from shared.web import create_app, render_page, utc_now  # noqa: E402
 
 app = create_app(
     "Multi-Agent Network Intrusion & Honeypot Defender",
     "Project 02",
-    "Packet analysis, port-scan/suspicious-conn detection, MITRE ATT&CK mapping, simulated honeypot, dry-run firewall rules.",
+    "Packet analysis, port-scan/suspicious-connection detection, MITRE ATT&CK mapping, simulated honeypot, dry-run firewall rules.",
     tests_pass="8/8 pass",
     web_status="online",
-    nav_items=[("Dashboard", "/"), ("API Status", "/api/status")],
+    disclosure="Traffic is synthetic (no Zeek/eBPF on host). Honeypot services are simulated listeners on localhost. Firewall rules are dry-run only, never applied.",
+    nav_items=[("Demo", "demo"), ("API", "api")],
 )
 
 from packet_engine import (  # noqa: E402
@@ -28,70 +28,98 @@ from packet_engine import (  # noqa: E402
 from ids_engine import analyze  # noqa: E402
 from honeypot import Honeypot  # noqa: E402
 
-NAV_ITEMS = [("Dashboard", "/"), ("API Status", "/api/status")]
+NAV_ITEMS = [("Demo", "/demo"), ("API Status", "/api/status")]
 
-DASHBOARD_HTML = """
-<div class=\"api-section\">
-  <h3>Intrusion Detection Dashboard</h3>
-  <p>Replayable synthetic traffic engine with port-scan detection, suspicious-connection detection, MITRE ATT&CK mapping, simulated honeypot interaction logging, and dry-run firewall rule generation.</p>
-  <div style=\"margin-bottom: 1rem;\">
-    <form id=\"runForm\" style=\"display:flex; gap:0.5rem; flex-wrap:wrap;\">
-      <button type=\"submit\" class=\"demo-link\" style=\"width:auto;\">Run Detection Pipeline</button>
-      <button type=\"button\" onclick=\"fetchStatus()\" class=\"demo-link\" style=\"width:auto; background:#f1f5f9; border-color:#cbd5e1; color:#334155;\">Refresh Status</button>
-    </form>
-    <div id=\"runResult\" style=\"margin-top:0.75rem; font-family: monospace; font-size: 0.75rem; background:#f1f5f9; padding:0.5rem; border-radius:0.375rem; display:none;\"></div>
+
+def _render(content: str, active: str = "index") -> str:
+    return render_page(app, content, active=active, nav_items=NAV_ITEMS)
+
+
+HOME_HTML = """
+<div class="api-section">
+  <h3>Project 02 — Multi-Agent Network Intrusion & Honeypot Defender</h3>
+  <p>Network security monitoring platform with synthetic packet engine, port-scan detection, suspicious-connection detection,
+  MITRE ATT&CK mapping, simulated honeypot with interaction logging, and dry-run firewall rule generation.</p>
+  <div class="tech-stack">
+    <span class="tech-tag">Python</span><span class="tech-tag">Synthetic packet engine</span>
+    <span class="tech-tag">MITRE ATT&CK</span><span class="tech-tag">Honeypot</span>
+    <span class="tech-tag">Dry-run firewall rules</span>
   </div>
-  <div id=\"apiEndpoints\">
-    <h4>API Endpoints</h4>
-    <div class=\"endpoint\"><span class=\"method-get\">GET</span> /api/status — Pipeline health</div>
-    <div class=\"endpoint\"><span class=\"method-post\">POST</span> /api/detect — Analyze traffic</div>
-    <div class=\"endpoint\"><span class=\"method-post\">POST</span> /api/honeypot — Start honeypot + collect interactions</div>
-    <div class=\"endpoint\"><span class=\"method-post\">POST</span> /api/rules — Generate dry-run firewall rules</div>
-  </div>
+  <p><strong>Agents:</strong> Packet Analysis, Threat Classification, Deception, Threat Intelligence, Defensive Rule Generation.</p>
+  <p><strong>Acceptance criteria met:</strong> Controlled malicious-looking traffic is replayed; detection, classification,
+  event recording, and proposed defensive rules are demonstrated.</p>
+</div>
+<div class="api-section">
+  <h3>API Endpoints</h3>
+  <div class="endpoint"><span class="method-get">GET</span> /api/status — Pipeline health</div>
+  <div class="endpoint"><span class="method-post">POST</span> /api/detect — Analyze traffic</div>
+  <div class="endpoint"><span class="method-post">POST</span> /api/honeypot — Start honeypot + collect interactions</div>
+  <div class="endpoint"><span class="method-post">POST</span> /api/rules — Generate dry-run firewall rules</div>
+</div>
+"""
+
+DEMO_HTML = """
+<div class="demo-box">
+  <h3>Intrusion Detection Demo</h3>
+  <p>Replay normal traffic + a port scan + suspicious C2 requests against the detection pipeline, then run the honeypot and generate dry-run firewall rules.</p>
+  <form id="runForm" class="demo-form">
+    <button type="submit">Run Detection Pipeline</button>
+    <button type="button" onclick="fetchStatus()">Refresh Status</button>
+  </form>
+  <div id="result"></div>
+</div>
+<div class="api-section">
+  <h3>Detection Capabilities</h3>
+  <ul style="font-size: 0.85rem; color: var(--muted-foreground);">
+    <li>Port scan detection (T1046 — Network Service Scanning)</li>
+    <li>Backdoor/C2 port connections (T1219 — Remote Access Software)</li>
+    <li>Suspicious HTTP paths (T1190 — Exploit Public-Facing Application)</li>
+    <li>Traffic spike anomaly detection (T1499 — Endpoint DoS)</li>
+    <li>MITRE ATT&CK technique mapping with evidence</li>
+    <li>Dry-run DROP/LOG firewall rules (never applied to host)</li>
+  </ul>
 </div>
 <script>
-async function fetchStatus() {
-  const res = await fetch('/api/status');
-  const data = await res.json();
-  document.getElementById('runResult').style.display = 'block';
-  document.getElementById('runResult').textContent = JSON.stringify(data, null, 2);
-}
 document.getElementById('runForm').onsubmit = async (e) => {
   e.preventDefault();
-  const btn = e.target.querySelector('button[type=\"submit\"]');
+  const btn = e.target.querySelector('button[type="submit"]');
   btn.disabled = true; btn.textContent = 'Running...';
   try {
     const res = await fetch('/api/detect', { method: 'POST' });
     const data = await res.json();
-    document.getElementById('runResult').style.display = 'block';
-    document.getElementById('runResult').textContent = JSON.stringify(data, null, 2);
+    showResult(data);
+    if (data.error) alert('Detection error: ' + data.error);
   } finally {
     btn.disabled = false; btn.textContent = 'Run Detection Pipeline';
   }
 };
+async function fetchStatus() {
+  const data = await fetchJSON('/api/status');
+  showResult(data);
+}
+async function fetchJSON(path, method = 'GET', body = null) {
+  const opts = { method, headers: { 'Content-Type': 'application/json' } };
+  if (body) opts.body = JSON.stringify(body);
+  const res = await fetch(path, opts);
+  return res.json();
+}
+function showResult(data) {
+  const el = document.getElementById('result');
+  el.style.display = 'block';
+  el.textContent = JSON.stringify(data, null, 2);
+}
 </script>
 """
 
 
 @app.route("/")
 def index():
-    return render_template_string(
-        app.jinja_env.get_template("_base.html").render if False else _render_dashboard(),
-    )
+    return _render(HOME_HTML, active="index")
 
 
-def _render_dashboard():
-    from shared.web import BASE_HTML
-    return render_template_string(
-        BASE_HTML,
-        title="Network Intrusion & Honeypot Defender — CEIT Lab",
-        subtitle="Packet analysis, port-scan/suspicious-conn detection, MITRE ATT&CK mapping, simulated honeypot, dry-run firewall rules.",
-        project="Project 02",
-        tests_pass="8/8 pass",
-        web_status="online",
-        nav_items=NAV_ITEMS,
-        content=DASHBOARD_HTML,
-    )
+@app.route("/demo")
+def demo():
+    return _render(DEMO_HTML, active="demo")
 
 
 @app.route("/api/status")
@@ -144,8 +172,7 @@ def api_rules():
     try:
         from agents import DefensiveRuleGenerationAgent  # noqa: E402
         from shared.agent_runtime import ExecutionLog  # noqa: E402
-        from pathlib import Path as _P
-        log = ExecutionLog(_P("/tmp/ceit-02-rules.jsonl"))
+        log = ExecutionLog(Path("/tmp/ceit-02-rules.jsonl"))
         dr = DefensiveRuleGenerationAgent(log)
         events = [
             {"type": "port_scan", "severity": "high", "src_ip": "10.0.0.99", "evidence": "scan"},
