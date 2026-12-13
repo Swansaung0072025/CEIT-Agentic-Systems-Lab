@@ -120,8 +120,20 @@ def main() -> None:
 
         # verify majority has the values
         for w in acknowledged:
+            # Wait for write to replicate to a majority of nodes
+            replicated = False
+            for _ in range(50):
+                count = sum(
+                    1 for n in NODES
+                    if (cluster.state(n) or {}).get("state_machine", {}).get(w["key"]) == w["value"]
+                )
+                if count >= 2:  # majority of 3
+                    replicated = True
+                    break
+                time.sleep(0.1)
+            assert replicated, f"write {w['key']}={w['value']} not replicated to majority"
             st = cluster.state(leader)
-            assert st["state_machine"].get(w["key"]) == w["value"], "leader missing committed write"
+            assert (st or {}).get("state_machine", {}).get(w["key"]) == w["value"], "leader missing committed write"
 
         # 3. Crash the leader; new leader elected; committed data survives.
         log_event(logger, "demo.phase", phase="crash_leader")
@@ -150,8 +162,8 @@ def main() -> None:
         res = client_set(cluster, new_leader, "config:quorum", "majority-only")
         print(f"[demo] majority write during partition: {res.get('ok')}")
         # node-3 must be stale
-        st3 = cluster.state("node-3")
-        assert st3["state_machine"].get("config:quorum") is None, "partitioned node must not learn majority writes"
+        st3 = cluster.state("node-3") or {}
+        assert st3.get("state_machine", {}).get("config:quorum") is None, "partitioned node must not learn majority writes"
         print("[demo] partitioned node correctly stale")
 
         # 5. Heal; verify convergence.
@@ -160,7 +172,7 @@ def main() -> None:
         deadline = time.monotonic() + 8.0
         converged = False
         while time.monotonic() < deadline:
-            states = {n: cluster.state(n).get("state_machine", {}) for n in NODES if cluster.is_alive(n)}
+            states = {n: (cluster.state(n) or {}).get("state_machine", {}) for n in NODES if cluster.is_alive(n)}
             if states and len({frozenset(s.items()) for s in states.values()}) <= 1:
                 converged = True
                 break

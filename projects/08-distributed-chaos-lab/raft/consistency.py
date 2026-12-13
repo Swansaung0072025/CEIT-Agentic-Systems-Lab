@@ -42,7 +42,7 @@ class ConsistencyAnalysisAgent(BaseAgent):
             key, value = w["key"], w["value"]
             count = sum(
                 1 for n in nodes
-                if self.cluster.state(n).get("state_machine", {}).get(key) == value
+                if (self.cluster.state(n) or {}).get("state_machine", {}).get(key) == value
             )
             ok = count >= majority
             all_ok = all_ok and ok
@@ -53,7 +53,7 @@ class ConsistencyAnalysisAgent(BaseAgent):
             })
 
         # 2. convergence across all live nodes
-        states = {n: self.cluster.state(n).get("state_machine", {}) for n in nodes}
+        states = {n: (self.cluster.state(n) or {}).get("state_machine", {}) for n in nodes}
         converged = len({frozenset(s.items()) for s in states.values() if s}) <= 1 and bool(states)
         report["checks"].append({
             "check": "state_convergence", "nodes": len(states),
@@ -62,7 +62,7 @@ class ConsistencyAnalysisAgent(BaseAgent):
         all_ok = all_ok and converged
 
         # 3. commit indices monotonic within term (log consistency proxy)
-        commits = {n: self.cluster.state(n).get("commit_index", 0) for n in nodes}
+        commits = {n: (self.cluster.state(n) or {}).get("commit_index", 0) for n in nodes}
         report["checks"].append({"check": "commit_indices", "indices": commits})
 
         report["overall"] = "preserved" if all_ok else "violated"
