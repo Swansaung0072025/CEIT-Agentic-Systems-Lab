@@ -1,0 +1,13 @@
+[project]
+name = "ceit-agentic-systems-lab"
+version = "0.1.0"
+description = "CEIT Agentic Systems Laboratory — 10 independent engineering projects with AI-agent reasoning"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+ceit-demo = "shared.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["projects/*/tests"]
+addopts = "-q"

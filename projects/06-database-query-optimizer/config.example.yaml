@@ -1,0 +1,20 @@
+# Project 06 example configuration
+database:
+  engine: sqlite          # PostgreSQL not available on host; SQLite shadow used
+  db_path: .demo-state/demo.db
+  slow_threshold_ms: 50
+
+workload:
+  query: |
+    SELECT id, ts, value FROM events
+    WHERE sensor_id = 'sensor-7' AND ts >= '2026-11-10 00:00:00'
+    ORDER BY ts LIMIT 10;
+
+benchmark:
+  repeats: 20
+  significant_improvement_pct: 5
+
+optimization:
+  apply_automatically: false   # index applied only to isolated demo copy; migration SQL written for review
+  index_sql: |
+    CREATE INDEX IF NOT EXISTS idx_events_sensor_ts ON events(sensor_id, ts);

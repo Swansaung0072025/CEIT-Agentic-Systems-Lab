@@ -1,0 +1,30 @@
+# Project 02 example configuration
+detection:
+  port_scan_threshold: 10
+  traffic_spike_multiplier: 3.0
+
+honeypot:
+  services:
+    - name: ftp
+      port: 19021
+      banner: "FTP server ready"
+    - name: http
+      port: 19080
+      banner: "HTTP/1.1 200 OK"
+    - name: ssh
+      port: 19022
+      banner: "SSH-2.0-OpenSSH_7.4"
+
+mitre_techniques:
+  - id: T1046
+    name: Network Service Scanning
+  - id: T1190
+    name: Exploit Public-Facing Application
+  - id: T1219
+    name: Remote Access Software
+  - id: T1499
+    name: Endpoint Denial of Service
+
+firewall:
+  format: iptables/nftables-style dry-run
+  apply_automatically: false

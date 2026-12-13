@@ -1,0 +1,14 @@
+# Project 01 example configuration
+service:
+  host: 127.0.0.1
+  port: 8701
+  metrics_path: /metrics
+  scrape_interval_s: 0.5
+
+detection:
+  latency_threshold_ms: 500
+  error_rate_threshold: 0.10
+
+remediation:
+  default_action: rollback_last_commit
+  apply_automatically: false   # must be opt-in per run (--apply); never automatic

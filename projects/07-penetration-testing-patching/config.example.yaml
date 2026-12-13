@@ -1,0 +1,29 @@
+# Project 07 example configuration
+staging_app:
+  host: 127.0.0.1
+  port: 5050
+
+vulnerabilities:
+  - id: sql_injection
+    endpoint: /search
+    parameter: q
+  - id: ssrf
+    endpoint: /fetch
+    parameter: url
+  - id: auth_bypass
+    endpoint: /admin
+    parameter: X-Admin-Token
+
+red_team:
+  exploits:
+    - sql_injection
+    - ssrf
+    - auth_bypass
+
+blue_team:
+  patch_mode: source_code_rewrite
+  verify_fixes: true
+
+reporting:
+  format: json
+  output_dir: incidents

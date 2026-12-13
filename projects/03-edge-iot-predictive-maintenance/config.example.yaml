@@ -1,0 +1,21 @@
+# Project 03 example configuration
+mesh:
+  broker_host: 127.0.0.1
+  broker_port: 18883
+  nodes:
+    - id: node-1
+    - id: node-2
+    - id: node-3
+
+detection:
+  z_threshold: 3.0
+  stale_seconds: 4.0
+
+maintenance:
+  voltage_failure_threshold_v: 3.6
+  samples_per_hour: 7200
+
+control:
+  normal_sample_interval_ms: 500
+  fast_sample_interval_ms: 200
+  backup_route: "backup"
