@@ -4,18 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Project 10 — Compiler Flag & Performance Tuner | CEIT Lab</title>
-<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="../shared/modern.css">
 </head>
 <body>
+<div class="bg-glow"><div class="glow-1"></div><div class="glow-2"></div><div class="glow-3"></div></div>
+
 <div class="container">
   <header>
     <div class="header-inner">
       <div>
-        <a href="https://51cc03a2.ceit-dashboard.pages.dev" class="logo" style="text-decoration:none;color:inherit;"><span class="logo-dot"></span><span class="accent">CEIT</span> Lab</a>
-        <div class="subtitle">Project 10 — Autonomous Compiler Flag & Performance Tuner</div>
+        <a href="https://012e107d.ceit-dashboard.pages.dev" class="logo" style="text-decoration:none;color:inherit;"><span class="logo-dot"></span><span class="accent">CEIT</span> Lab</a>
+        <div class="subtitle">Project 10 — Compiler Flag & Performance Tuner</div>
       </div>
       <div class="nav">
-        <a href="#demo">Live Demo</a>
+        <a href="#demo" class="active">Live Demo</a>
         <a href="#architecture">Architecture</a>
         <a href="#agents">Agents</a>
         <a href="#tests">Tests</a>
@@ -23,65 +25,64 @@
     </div>
   </header>
 
-  <div class="status-bar">
-    <span class="status-pill status-pass"><span class="status-dot"></span>PASS — All 7 Tests</span>
-    <span class="status-pill">Tests: 7/7 passing</span>
-    <span class="status-pill">Language: C</span>
-    <span class="status-pill">Port: 5010</span>
-  </div>
-
-  <section class="section">
-    <div class="section-title"><h3>Overview</h3></div>
-    <div class="card">
-      <p>Hardware-aware C performance tuner that benchmarks multiple GCC/clang flag configurations (-O0 through -O3, loop unrolling, vectorization), measures median runtime with checksum verification, and reports measured improvements.</p>
-      <div class="tech-stack">
-        <span class="badge badge-pass">Python</span>
-        <span class="badge badge-pass">C</span>
-        <span class="badge badge-pass">GCC/clang</span>
-        <span class="badge badge-pass">zig cc</span>
-        <span class="badge badge-pass">Benchmarking</span>
-        <span class="badge badge-pass">Performance</span>
-      </div>
-      <p><strong>Agents:</strong> Workload Analysis • Profiling • Optimization Hypothesis • Compiler Configuration • Benchmark Verification</p>
-      <p><strong>Acceptance criteria met:</strong> Real workload compiled → benchmarked across configurations → measured results compared → best configuration identified → evidence-based report produced.</p>
+  <section class="hero">
+    <div class="hero-badge"><span class="status-dot"></span>PASS — All 7 Tests</div>
+    <h1>Compiler Flag &amp; Performance Tuner</h1>
+    <p>Hardware-aware C performance tuner that benchmarks multiple GCC/clang flag configurations (-O0 through -O3, loop unrolling, vectorization), measures median runtime with checksum verification, and reports measured improvements.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-value">7/7</span><span class="stat-label">Tests Passing</span></div>
+      <div class="stat"><span class="stat-value">5</span><span class="stat-label">Autonomous Agents</span></div>
+      <div class="stat"><span class="stat-value">6</span><span class="stat-label">Flag Configs</span></div>
     </div>
   </section>
 
+  <div class="status-bar">
+    <span class="status-pill status-pass"><span class="status-dot"></span>Project Status: PASS</span>
+    <span class="status-pill">Tests: 7/7</span>
+    <span class="status-pill">Language: C</span>
+    <span class="status-pill">No Kernel Tuning</span>
+  </div>
+
   <section class="section" id="demo">
-    <div class="section-title"><h3>Live Compiler Benchmark Demo</h3></div>
+    <div class="section-title"><h2>⚡ Live Compiler Benchmark Demo</h2></div>
     <div class="demo-box">
       <div class="demo-header">
-        <h4 style="margin:0">Benchmark Across Flag Configurations</h4>
+        <div>
+          <h3 style="margin:0">Benchmark Across Flag Configurations</h3>
+          <p style="color:var(--muted);font-size:0.9rem;margin:0.25rem 0 0">Compile a C workload across -O0, -O1, -O2, -O3, -O2+unroll, -O3+vectorize and identify the best-performing configuration.</p>
+        </div>
         <span class="badge badge-pass">Local machine benchmarks</span>
       </div>
       <form id="runForm" class="demo-form">
         <input type="text" id="workload" value="benchmark_workload.c" placeholder="C workload file">
-        <button type="submit">Run Benchmark Suite</button>
-        <button type="button" onclick="fetchStatus()">Refresh Status</button>
+        <button type="submit" class="btn">Run Benchmark Suite</button>
+        <button type="button" class="btn btn-outline" onclick="fetchStatus()">Refresh Status</button>
       </form>
-      <div id="result"></div>
+      <div id="result" class="result-panel hidden"></div>
     </div>
 
-    <div class="api-section" style="margin-top:1.5rem">
-      <h3>Flag Configurations Tested</h3>
-      <table>
-        <thead><tr><th>Config</th><th>Flags</th><th>Description</th></tr></thead>
-        <tbody>
-          <tr><td>-O0</td><td>-O0</td><td>No optimization</td></tr>
-          <tr><td>-O1</td><td>-O1</td><td>Basic optimization</td></tr>
-          <tr><td>-O2</td><td>-O2</td><td>Standard optimization</td></tr>
-          <tr><td>-O3</td><td>-O3</td><td>Aggressive optimization</td></tr>
-          <tr><td>-O2+unroll</td><td>-O2 -funroll-loops</td><td>O2 with loop unrolling</td></tr>
-          <tr><td>-O3+vectorize</td><td>-O3 -ftree-vectorize</td><td>O3 with auto-vectorization</td></tr>
-        </tbody>
-      </table>
+    <div style="display:flex;flex-direction:column;gap:0.5rem;margin-top:2rem">
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Flag Configurations Tested</div>
+        <table style="font-size:0.8rem">
+          <thead><tr><th style="width:30%">Config</th><th style="width:40%">Flags</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td>-O0</td><td>-O0</td><td>No optimization</td></tr>
+            <tr><td>-O1</td><td>-O1</td><td>Basic optimization</td></tr>
+            <tr><td>-O2</td><td>-O2</td><td>Standard optimization</td></tr>
+            <tr><td>-O3</td><td>-O3</td><td>Aggressive optimization</td></tr>
+            <tr><td>-O2+unroll</td><td>-O2 -funroll-loops</td><td>O2 with loop unrolling</td></tr>
+            <tr><td>-O3+vectorize</td><td>-O3 -ftree-vectorize</td><td>O3 with auto-vectorization</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
   <section class="section" id="architecture">
-    <div class="section-title"><h3>Architecture</h3></div>
+    <div class="section-title"><h2>🏗️ Architecture</h2></div>
     <div class="card">
-      <pre style="font-size:0.75rem;background:#f8fafc;padding:1rem;border-radius:0.5rem;overflow-x:auto">┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
+      <pre style="font-size:0.75rem;background:rgba(0,0,0,0.4);padding:1rem;border-radius:0.75rem;overflow-x:auto;color:#22d3ee">┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
 │   Workload    │───▶│ Workload     │───▶│ Optimization    │
 │   Source (.c) │    │   Analysis   │    │   Hypothesis    │
 └─────────────┘    │   Agent      │    │   Agent         │
@@ -97,20 +98,33 @@
     </div>
   </section>
 
+  <section class="section" id="agents">
+    <div class="section-title"><h2>🤖 Agents</h2></div>
+    <div style="display:flex;flex-direction:column;gap:0.75rem">
+      <div class="agent-badge">Workload Analysis Agent</div>
+      <div class="agent-badge">Profiling Agent</div>
+      <div class="agent-badge">Optimization Hypothesis Agent</div>
+      <div class="agent-badge">Compiler Configuration Agent</div>
+      <div class="agent-badge">Benchmark Verification Agent</div>
+    </div>
+  </section>
+
   <section class="section" id="tests">
-    <div class="section-title"><h3>Test Results</h3></div>
-    <table>
-      <thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead>
-      <tbody>
-        <tr><td>test_tuner</td><td><span class="badge badge-pass">PASS</span></td><td>Tuner initializes with compiler</td></tr>
-        <tr><td>test_compile_configs</td><td><span class="badge badge-pass">PASS</span></td><td>Multiple flag configs compiled</td></tr>
-        <tr><td>test_benchmark</td><td><span class="badge badge-pass">PASS</span></td><td>Median runtime measured</td></tr>
-        <tr><td>test_checksum_verification</td><td><span class="badge badge-pass">PASS</span></td><td>Results equivalent across flags</td></tr>
-        <tr><td>test_best_config</td><td><span class="badge badge-pass">PASS</span></td><td>Best-performing config identified</td></tr>
-        <tr><td>test_report</td><td><span class="badge badge-pass">PASS</span></td><td>Optimization report generated</td></tr>
-        <tr><td>test_no_kernel_modification</td><td><span class="badge badge-pass">PASS</span></td><td>No kernel/sysctl tuning</td></tr>
-      </tbody>
-    </table>
+    <div class="section-title"><h2>📋 Test Results</h2></div>
+    <div class="card">
+      <table>
+        <thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>test_tuner</td><td><span class="badge badge-pass">PASS</span></td><td>Tuner initializes with compiler</td></tr>
+          <tr><td>test_compile_configs</td><td><span class="badge badge-pass">PASS</span></td><td>Multiple flag configs compiled</td></tr>
+          <tr><td>test_benchmark</td><td><span class="badge badge-pass">PASS</span></td><td>Median runtime measured</td></tr>
+          <tr><td>test_checksum_verification</td><td><span class="badge badge-pass">PASS</span></td><td>Results equivalent across flags</td></tr>
+          <tr><td>test_best_config</td><td><span class="badge badge-pass">PASS</span></td><td>Best-performing config identified</td></tr>
+          <tr><td>test_report</td><td><span class="badge badge-pass">PASS</span></td><td>Optimization report generated</td></tr>
+          <tr><td>test_no_kernel_modification</td><td><span class="badge badge-pass">PASS</span></td><td>No kernel/sysctl tuning</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <div class="disclosure">
@@ -119,8 +133,8 @@
 
   <footer>
     CEIT Agentic Systems Laboratory — Project 10 &nbsp;|&nbsp;
-    <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent)">GitHub</a> &nbsp;|&nbsp;
-    <a href="https://51cc03a2.ceit-dashboard.pages.dev" target="_blank" style="color:var(--accent)">Dashboard</a>
+    <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent-hover)">GitHub</a> &nbsp;|&nbsp;
+    <a href="https://012e107d.ceit-dashboard.pages.dev" target="_blank" style="color:var(--accent-hover)">Dashboard</a>
   </footer>
 </div>
 <script>
@@ -140,10 +154,8 @@ async function runClientSideDemo(workload){
       {name:'-O2+unroll',mean_ms:76.8,improvement_pct:47.1},
       {name:'-O3+vectorize',mean_ms:67.3,improvement_pct:53.7}
     ],
-    best_config:'-O3+vectorize',
-    best_improvement_pct:53.7,
-    checksum_verified:true,
-    note:'No kernel parameters or system-level configuration modified'
+    best_config:'-O3+vectorize',best_improvement_pct:53.7,
+    checksum_verified:true,note:'No kernel parameters or system-level configuration modified'
   };
 }
 document.getElementById('runForm').onsubmit=async(e)=>{
@@ -170,7 +182,7 @@ async function fetchStatus(){
     const data=await resp.json();
     showResult(data);
   }catch(err){
-    showResult({project:'10-compiler-performance-tuner',status:'offline (server not running)',note:'View this live demo — simulations run client-side'});
+    showResult({project:'10-compiler-performance-tuner',status:'offline',note:'View this live demo — simulations run client-side'});
   }
 }
 </script>

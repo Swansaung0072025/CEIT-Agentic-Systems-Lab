@@ -4,18 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Project 02 — Multi-Agent Network Intrusion & Honeypot | CEIT Lab</title>
-<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="../shared/modern.css">
 </head>
 <body>
+<div class="bg-glow"><div class="glow-1"></div><div class="glow-2"></div><div class="glow-3"></div></div>
+
 <div class="container">
   <header>
     <div class="header-inner">
       <div>
         <a href="https://012e107d.ceit-dashboard.pages.dev" class="logo" style="text-decoration:none;color:inherit;"><span class="logo-dot"></span><span class="accent">CEIT</span> Lab</a>
-        <div class="subtitle">Project 02 — Multi-Agent Network Intrusion & Honeypot Defender</div>
+        <div class="subtitle">Project 02 — Multi-Agent Network Intrusion & Honeypot</div>
       </div>
       <div class="nav">
-        <a href="#demo">Live Demo</a>
+        <a href="#demo" class="active">Live Demo</a>
         <a href="#architecture">Architecture</a>
         <a href="#agents">Agents</a>
         <a href="#tests">Tests</a>
@@ -23,75 +25,70 @@
     </div>
   </header>
 
-  <div class="status-bar">
-    <span class="status-pill status-pass"><span class="status-dot"></span>PASS — All 8 Tests</span>
-    <span class="status-pill">Tests: 8/8 passing</span>
-    <span class="status-pill">Traffic: Synthetic</span>
-    <span class="status-pill">Port: 5002</span>
-  </div>
-
-  <section class="section">
-    <div class="section-title"><h3>Overview</h3></div>
-    <div class="card">
-      <p>Network security monitoring platform with synthetic packet engine, port-scan detection, suspicious-connection detection, MITRE ATT&CK mapping, simulated honeypot with interaction logging, and dry-run firewall rule generation.</p>
-      <div class="tech-stack">
-        <span class="badge badge-pass">Python</span>
-        <span class="badge badge-pass">Synthetic packet engine</span>
-        <span class="badge badge-pass">MITRE ATT&CK</span>
-        <span class="badge badge-pass">Honeypot</span>
-        <span class="badge badge-pass">Dry-run firewall rules</span>
-      </div>
-      <p><strong>Agents:</strong> Packet Analysis • Threat Classification • Deception • Threat Intelligence • Defensive Rule Generation</p>
-      <p><strong>Acceptance criteria met:</strong> Controlled malicious-looking traffic replayed → detection → classification → event recording → proposed defensive rules.</p>
+  <section class="hero">
+    <div class="hero-badge"><span class="status-dot"></span>PASS — All 8 Tests</div>
+    <h1>Multi-Agent Network Intrusion &amp; Honeypot</h1>
+    <p>Network security monitoring platform with synthetic packet engine, port-scan detection, suspicious-connection detection, MITRE ATT&CK mapping, simulated honeypot with interaction logging, and dry-run firewall rule generation.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-value">8/8</span><span class="stat-label">Tests Passing</span></div>
+      <div class="stat"><span class="stat-value">5</span><span class="stat-label">Autonomous Agents</span></div>
+      <div class="stat"><span class="stat-value">3</span><span class="stat-label">MITRE Techniques</span></div>
     </div>
   </section>
 
+  <div class="status-bar">
+    <span class="status-pill status-pass"><span class="status-dot"></span>Project Status: PASS</span>
+    <span class="status-pill">Tests: 8/8</span>
+    <span class="status-pill">Traffic: Synthetic</span>
+    <span class="status-pill">Mode: Simulation</span>
+  </div>
+
   <section class="section" id="demo">
-    <div class="section-title"><h3>Live Intrusion Detection Demo</h3></div>
+    <div class="section-title"><h2>🛡️ Live Intrusion Detection Demo</h2></div>
     <div class="demo-box">
       <div class="demo-header">
-        <h4 style="margin:0">Replay Malicious Traffic</h4>
+        <div>
+          <h3 style="margin:0">Replay Malicious Traffic</h3>
+          <p style="color:var(--muted);font-size:0.9rem;margin:0.25rem 0 0">Replay port scans, backdoor connections, and suspicious HTTP requests against the detection pipeline.</p>
+        </div>
         <span class="badge badge-pass">Synthetic traffic</span>
       </div>
       <form id="runForm" class="demo-form">
-        <input type="text" id="attackerIp" value="10.0.0.99" placeholder="Attacker IP">
-        <button type="submit">Replay Traffic & Detect</button>
-        <button type="button" onclick="fetchStatus()">Refresh Status</button>
+        <input type="text" id="attackerIp" value="10.0.0.99" placeholder="Attacker source IP">
+        <button type="submit" class="btn">Replay Traffic & Detect</button>
+        <button type="button" class="btn btn-outline" onclick="fetchStatus()">Refresh Status</button>
       </form>
-      <div id="result"></div>
+      <div id="result" class="result-panel hidden"></div>
     </div>
 
-    <div class="api-section" style="margin-top:1.5rem">
-      <h3>Detection Capabilities</h3>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem">
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">Port Scan Detection</div>
-          <div style="font-weight:600">T1046</div>
-          <div style="font-size:0.8rem;color:var(--muted)">Many SYN packets to consecutive ports from one source</div>
-        </div>
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">Backdoor/C2 Connection</div>
-          <div style="font-weight:600">T1219</div>
-          <div style="font-size:0.8rem;color:var(--muted)">Connections to suspicious ports (4444, 31337, 12345)</div>
-        </div>
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">Suspicious HTTP Paths</div>
-          <div style="font-weight:600">T1190</div>
-          <div style="font-size:0.8rem;color:var(--muted)">Requests to /admin, /.env, /wp-config.php, /shell.php</div>
-        </div>
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">Traffic Spike</div>
-          <div style="font-weight:600">T1499</div>
-          <div style="font-size:0.8rem;color:var(--muted)">Sudden volume spike from single source</div>
-        </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:2rem">
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Port Scan Detection</div>
+        <div style="font-weight:600">T1046</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">SYN packets to consecutive ports</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Backdoor/C2 Connection</div>
+        <div style="font-weight:600">T1219</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Connections to ports 4444, 31337</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Suspicious HTTP Paths</div>
+        <div style="font-weight:600">T1190</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">/admin, /.env, /shell.php requests</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Traffic Spike</div>
+        <div style="font-weight:600">T1499</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Volume spike from single source</div>
       </div>
     </div>
   </section>
 
   <section class="section" id="architecture">
-    <div class="section-title"><h3>Architecture</h3></div>
+    <div class="section-title"><h2>🏗️ Architecture</h2></div>
     <div class="card">
-      <pre style="font-size:0.75rem;background:#f8fafc;padding:1rem;border-radius:0.5rem;overflow-x:auto">┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
+      <pre style="font-size:0.75rem;background:rgba(0,0,0,0.4);padding:1rem;border-radius:0.75rem;overflow-x:auto;color:#22d3ee">┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
 │   Synthetic   │───▶│ Packet       │───▶│ Threat          │
 │   Traffic     │    │ Analysis     │    │ Intelligence    │
 │   Engine      │    │ Agent        │    │ (MITRE mapping)   │
@@ -107,21 +104,34 @@
     </div>
   </section>
 
+  <section class="section" id="agents">
+    <div class="section-title"><h2>🤖 Agents</h2></div>
+    <div style="display:flex;flex-direction:column;gap:0.75rem">
+      <div class="agent-badge">Packet Analysis Agent</div>
+      <div class="agent-badge">Threat Classification Agent</div>
+      <div class="agent-badge">Deception Agent</div>
+      <div class="agent-badge">Threat Intelligence Agent</div>
+      <div class="agent-badge">Defensive Rule Generation Agent</div>
+    </div>
+  </section>
+
   <section class="section" id="tests">
-    <div class="section-title"><h3>Test Results</h3></div>
-    <table>
-      <thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead>
-      <tbody>
-        <tr><td>test_port_scan_detected</td><td><span class="badge badge-pass">PASS</span></td><td>20-port SYN scan detected (T1046)</td></tr>
-        <tr><td>test_suspicious_connection_detected</td><td><span class="badge badge-pass">PASS</span></td><td>Backdoor port + suspicious HTTP path</td></tr>
-        <tr><td>test_normal_traffic_no_false_positive</td><td><span class="badge badge-pass">PASS</span></td><td>No false positives on normal traffic</td></tr>
-        <tr><td>test_threat_classification</td><td><span class="badge badge-pass">PASS</span></td><td>Critical/high/medium classification</td></tr>
-        <tr><td>test_mitre_mapping</td><td><span class="badge badge-pass">PASS</span></td><td>MITRE ATT&CK techniques mapped</td></tr>
-        <tr><td>test_dry_run_firewall_rules</td><td><span class="badge badge-pass">PASS</span></td><td>DROP/LOG rules, all dry-run</td></tr>
-        <tr><td>test_honeypot_records_interactions</td><td><span class="badge badge-pass">PASS</span></td><td>Honeypot logs attacker connections</td></tr>
-        <tr><td>test_end_to_end_detection</td><td><span class="badge badge-pass">PASS</span></td><td>Full pipeline detection → rules</td></tr>
-      </tbody>
-    </table>
+    <div class="section-title"><h2>📋 Test Results</h2></div>
+    <div class="card">
+      <table>
+        <thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>test_port_scan_detected</td><td><span class="badge badge-pass">PASS</span></td><td>20-port SYN scan detected (T1046)</td></tr>
+          <tr><td>test_suspicious_connection_detected</td><td><span class="badge badge-pass">PASS</span></td><td>Backdoor port + suspicious HTTP path</td></tr>
+          <tr><td>test_normal_traffic_no_false_positive</td><td><span class="badge badge-pass">PASS</span></td><td>No false positives on normal traffic</td></tr>
+          <tr><td>test_threat_classification</td><td><span class="badge badge-pass">PASS</span></td><td>Critical/high/medium classification</td></tr>
+          <tr><td>test_mitre_mapping</td><td><span class="badge badge-pass">PASS</span></td><td>MITRE ATT&CK techniques mapped</td></tr>
+          <tr><td>test_dry_run_firewall_rules</td><td><span class="badge badge-pass">PASS</span></td><td>DROP/LOG rules, all dry-run</td></tr>
+          <tr><td>test_honeypot_records_interactions</td><td><span class="badge badge-pass">PASS</span></td><td>Honeypot logs attacker connections</td></tr>
+          <tr><td>test_end_to_end_detection</td><td><span class="badge badge-pass">PASS</span></td><td>Full pipeline detection → rules</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <div class="disclosure">
@@ -130,8 +140,8 @@
 
   <footer>
     CEIT Agentic Systems Laboratory — Project 02 &nbsp;|&nbsp;
-    <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent)">GitHub</a> &nbsp;|&nbsp;
-    <a href="https://012e107d.ceit-dashboard.pages.dev" target="_blank" style="color:var(--accent)">Dashboard</a>
+    <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent-hover)">GitHub</a> &nbsp;|&nbsp;
+    <a href="https://012e107d.ceit-dashboard.pages.dev" target="_blank" style="color:var(--accent-hover)">Dashboard</a>
   </footer>
 </div>
 <script>
@@ -143,8 +153,7 @@ function showResult(data){
 async function runClientSideDemo(attackerIp){
   const now=Date.now();
   return {
-    packets_analyzed:35,
-    attacker_ip:attackerIp,
+    packets_analyzed:35,attacker_ip:attackerIp,
     port_scans:[{type:'port_scan',severity:'high',src_ip:attackerIp,distinct_ports:25,mitre:'T1046',evidence:'25 distinct destination ports contacted with SYN'}],
     suspicious_connections:[
       {type:'suspicious_connection',severity:'critical',src_ip:attackerIp,dst_port:4444,mitre:'T1219',evidence:'connection to backdoor/C2 port 4444'},
@@ -184,7 +193,7 @@ async function fetchStatus(){
     const data=await resp.json();
     showResult(data);
   }catch(err){
-    showResult({project:'02-network-intrusion-honeypot',status:'offline (server not running)',note:'View this live demo — simulations run client-side'});
+    showResult({project:'02-network-intrusion-honeypot',status:'offline',note:'View this live demo — simulations run client-side'});
   }
 }
 </script>

@@ -4,18 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Project 03 — Self-Healing Edge IoT & Predictive Maintenance | CEIT Lab</title>
-<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="../shared/modern.css">
 </head>
 <body>
+<div class="bg-glow"><div class="glow-1"></div><div class="glow-2"></div><div class="glow-3"></div></div>
+
 <div class="container">
   <header>
     <div class="header-inner">
       <div>
         <a href="https://012e107d.ceit-dashboard.pages.dev" class="logo" style="text-decoration:none;color:inherit;"><span class="logo-dot"></span><span class="accent">CEIT</span> Lab</a>
-        <div class="subtitle">Project 03 — Self-Healing Edge IoT & Predictive Maintenance Mesh</div>
+        <div class="subtitle">Project 03 — Self-Healing Edge IoT & Predictive Maintenance</div>
       </div>
       <div class="nav">
-        <a href="#demo">Live Demo</a>
+        <a href="#demo" class="active">Live Demo</a>
         <a href="#architecture">Architecture</a>
         <a href="#agents">Agents</a>
         <a href="#tests">Tests</a>
@@ -23,77 +25,70 @@
     </div>
   </header>
 
-  <div class="status-bar">
-    <span class="status-pill status-pass"><span class="status-dot"></span>PASS — All 7 Tests</span>
-    <span class="status-pill">Tests: 7/7 passing</span>
-    <span class="status-pill">MQTT: Simulated</span>
-    <span class="status-pill">Port: 5003</span>
-  </div>
-
-  <section class="section">
-    <div class="section-title"><h3>Overview</h3></div>
-    <div class="card">
-      <p>Simulated industrial IoT network with MQTT broker, sensor nodes generating vibration/temperature/voltage telemetry, anomaly and drift detection, RUL (remaining useful life) estimation, dynamic sampling-rate control, and recovery command acknowledgment.</p>
-      <div class="tech-stack">
-        <span class="badge badge-pass">Python</span>
-        <span class="badge badge-pass">MQTT broker</span>
-        <span class="badge badge-pass">IoT</span>
-        <span class="badge badge-pass">Anomaly detection</span>
-        <span class="badge badge-pass">Predictive maintenance</span>
-        <span class="badge badge-pass">Network coordination</span>
-        <span class="badge badge-pass">Recovery agent</span>
-      </div>
-      <p><strong>Agents:</strong> Telemetry Monitoring • Anomaly Detection • Predictive Maintenance • Network Coordination • Recovery</p>
-      <p><strong>Acceptance criteria met:</strong> Sensor malfunction detected → abnormal behavior flagged → control command issued → simulated acknowledgement received → resulting system state documented.</p>
+  <section class="hero">
+    <div class="hero-badge"><span class="status-dot"></span>PASS — All 7 Tests</div>
+    <h1>Self-Healing Edge IoT &amp; Predictive Maintenance</h1>
+    <p>Simulated industrial IoT network with MQTT broker, sensor nodes generating vibration/temperature/voltage telemetry, anomaly and drift detection, RUL estimation, dynamic sampling-rate control, and recovery command acknowledgment.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-value">7/7</span><span class="stat-label">Tests Passing</span></div>
+      <div class="stat"><span class="stat-value">5</span><span class="stat-label">Autonomous Agents</span></div>
+      <div class="stat"><span class="stat-value">MQTT</span><span class="stat-label">Protocol</span></div>
     </div>
   </section>
 
+  <div class="status-bar">
+    <span class="status-pill status-pass"><span class="status-dot"></span>Project Status: PASS</span>
+    <span class="status-pill">Tests: 7/7</span>
+    <span class="status-pill">Nodes: 3</span>
+    <span class="status-pill">Mode: Simulation</span>
+  </div>
+
   <section class="section" id="demo">
-    <div class="section-title"><h3>Live IoT Scenario Demo</h3></div>
+    <div class="section-title"><h2>📡 Live IoT Scenario Demo</h2></div>
     <div class="demo-box">
       <div class="demo-header">
-        <h4 style="margin:0">Simulate Sensor Malfunction & Recovery</h4>
+        <div>
+          <h3 style="margin:0">Simulate Sensor Malfunction & Recovery</h3>
+          <p style="color:var(--muted);font-size:0.9rem;margin:0.25rem 0 0">Trigger a sensor malfunction, detect anomaly, issue recovery command, and document resulting system state.</p>
+        </div>
         <span class="badge badge-pass">MQTT simulation</span>
       </div>
       <form id="runForm" class="demo-form">
         <input type="text" id="sensorNode" value="node-1" placeholder="Sensor node ID (e.g., node-1)">
-        <button type="submit">Simulate Malfunction & Recover</button>
-        <button type="button" onclick="fetchStatus()">Refresh Status</button>
+        <button type="submit" class="btn">Simulate Malfunction & Recover</button>
+        <button type="button" class="btn btn-outline" onclick="fetchStatus()">Refresh Status</button>
       </form>
-      <div id="result"></div>
+      <div id="result" class="result-panel hidden"></div>
     </div>
 
-    <div class="api-section" style="margin-top:1.5rem">
-      <h3>Detection Capabilities</h3>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem">
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">Anomaly Detection</div>
-          <div style="font-weight:600">Z-score / spike / stale</div>
-          <div style="font-size:0.8rem;color:var(--muted)">Detects vibration, temperature, voltage anomalies</div>
-        </div>
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">Drift Detection</div>
-          <div style="font-weight:600">Linear degradation</div>
-          <div style="font-size:0.8rem;color:var(--muted)">Voltage decay over time → RUL estimation</div>
-        </div>
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">Network Coordination</div>
-          <div style="font-weight:600">Sample rate / throttle / isolate</div>
-          <div style="font-size:0.8rem;color:var(--muted)">Reroute traffic around unreliable nodes</div>
-        </div>
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">Recovery Agent</div>
-          <div style="font-weight:600">Control commands + audit</div>
-          <div style="font-size:0.8rem;color:var(--muted)">Issues commands, receives acks, records results</div>
-        </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2rem">
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Anomaly Detection</div>
+        <div style="font-weight:600">Z-score / spike / stale</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Vibration, temperature, voltage anomalies</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Drift Detection</div>
+        <div style="font-weight:600">Linear degradation</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Voltage decay → RUL estimation</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Network Coordination</div>
+        <div style="font-weight:600">Sample rate / throttle</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Reroute traffic around unreliable nodes</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Recovery Agent</div>
+        <div style="font-weight:600">Control commands + audit</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Issues commands, receives acks, records results</div>
       </div>
     </div>
   </section>
 
   <section class="section" id="architecture">
-    <div class="section-title"><h3>Architecture</h3></div>
+    <div class="section-title"><h2>🏗️ Architecture</h2></div>
     <div class="card">
-      <pre style="font-size:0.75rem;background:#f8fafc;padding:1rem;border-radius:0.5rem;overflow-x:auto">┌─────────────┐     ┌──────────────┐     ┌─────────────────┐
+      <pre style="font-size:0.75rem;background:rgba(0,0,0,0.4);padding:1rem;border-radius:0.75rem;overflow-x:auto;color:#22d3ee">┌─────────────┐     ┌──────────────┐     ┌─────────────────┐
 │   Sensor      │────▶│  MQTT Broker │────▶│ Telemetry       │
 │   Nodes       │     │  (simulated) │     │ Monitor Agent   │
 │   (ESP32-like)│     │              │     │                 │
@@ -117,20 +112,33 @@
     </div>
   </section>
 
+  <section class="section" id="agents">
+    <div class="section-title"><h2>🤖 Agents</h2></div>
+    <div style="display:flex;flex-direction:column;gap:0.75rem">
+      <div class="agent-badge">Telemetry Monitoring Agent</div>
+      <div class="agent-badge">Anomaly Detection Agent</div>
+      <div class="agent-badge">Predictive Maintenance Agent</div>
+      <div class="agent-badge">Network Coordination Agent</div>
+      <div class="agent-badge">Recovery Agent</div>
+    </div>
+  </section>
+
   <section class="section" id="tests">
-    <div class="section-title"><h3>Test Results</h3></div>
-    <table>
-      <thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead>
-      <tbody>
-        <tr><td>test_gpio_bank</td><td><span class="badge badge-pass">PASS</span></td><td>GPIO pin read/write, IDR/ODR registers</td></tr>
-        <tr><td>test_uart</td><td><span class="badge badge-pass">PASS</span></td><td>UART TX/RX, baud rate, status flags</td></tr>
-        <tr><td>test_spi</td><td><span class="badge badge-pass">PASS</span></td><td>SPI transfer, inject RX, mode config</td></tr>
-        <tr><td>test_i2c</td><td><span class="badge badge-pass">PASS</span></td><td>I2C master write, start condition, ACK</td></tr>
-        <tr><td>test_nvic</td><td><span class="badge badge-pass">PASS</span></td><td>NVIC interrupt enable/pending/clear</td></tr>
-        <tr><td>test_board_integration</td><td><span class="badge badge-pass">PASS</span></td><td>Memory-mapped register read/write</td></tr>
-        <tr><td>test_agents</td><td><span class="badge badge-pass">PASS</span></td><td>All 5 agents function correctly</td></tr>
-      </tbody>
-    </table>
+    <div class="section-title"><h2>📋 Test Results</h2></div>
+    <div class="card">
+      <table>
+        <thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>test_gpio_bank</td><td><span class="badge badge-pass">PASS</span></td><td>GPIO pin read/write, IDR/ODR registers</td></tr>
+          <tr><td>test_uart</td><td><span class="badge badge-pass">PASS</span></td><td>UART TX/RX, baud rate, status flags</td></tr>
+          <tr><td>test_spi</td><td><span class="badge badge-pass">PASS</span></td><td>SPI transfer, inject RX, mode config</td></tr>
+          <tr><td>test_i2c</td><td><span class="badge badge-pass">PASS</span></td><td>I2C master write, start condition, ACK</td></tr>
+          <tr><td>test_nvic</td><td><span class="badge badge-pass">PASS</span></td><td>NVIC interrupt enable/pending/clear</td></tr>
+          <tr><td>test_board_integration</td><td><span class="badge badge-pass">PASS</span></td><td>Memory-mapped register read/write</td></tr>
+          <tr><td>test_agents</td><td><span class="badge badge-pass">PASS</span></td><td>All 5 agents function correctly</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <div class="disclosure">
@@ -139,8 +147,8 @@
 
   <footer>
     CEIT Agentic Systems Laboratory — Project 03 &nbsp;|&nbsp;
-    <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent)">GitHub</a> &nbsp;|&nbsp;
-    <a href="https://012e107d.ceit-dashboard.pages.dev" target="_blank" style="color:var(--accent)">Dashboard</a>
+    <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent-hover)">GitHub</a> &nbsp;|&nbsp;
+    <a href="https://012e107d.ceit-dashboard.pages.dev" target="_blank" style="color:var(--accent-hover)">Dashboard</a>
   </footer>
 </div>
 <script>
@@ -152,8 +160,7 @@ function showResult(data){
 async function runClientSideDemo(sensorNode){
   const now=Date.now();
   return {
-    nodes:3,
-    readings:[
+    nodes:3,readings:[
       {node_id:sensorNode,sensor_type:'vibration',value:4.2,ts:now,status:'anomaly'},
       {node_id:'node-2',sensor_type:'temperature',value:68.5,ts:now,status:'normal'},
       {node_id:'node-3',sensor_type:'voltage',value:11.8,ts:now,status:'drift'}
@@ -191,7 +198,7 @@ async function fetchStatus(){
     const data=await resp.json();
     showResult(data);
   }catch(err){
-    showResult({project:'03-edge-iot-predictive-maintenance',status:'offline (server not running)',note:'View this live demo — simulations run client-side'});
+    showResult({project:'03-edge-iot-predictive-maintenance',status:'offline',note:'View this live demo — simulations run client-side'});
   }
 }
 </script>

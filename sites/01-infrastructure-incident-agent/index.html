@@ -4,19 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Project 01 — Autonomous Infrastructure & Incident Response | CEIT Lab</title>
-<link rel="stylesheet" href="../shared/style.css">
-<script src="../shared/chart-utils.js"></script>
+<link rel="stylesheet" href="../shared/modern.css">
 </head>
 <body>
+<div class="bg-glow"><div class="glow-1"></div><div class="glow-2"></div><div class="glow-3"></div></div>
+
 <div class="container">
   <header>
     <div class="header-inner">
       <div>
         <a href="https://012e107d.ceit-dashboard.pages.dev" class="logo" style="text-decoration:none;color:inherit;"><span class="logo-dot"></span><span class="accent">CEIT</span> Lab</a>
-        <div class="subtitle">Project 01 — Autonomous Infrastructure & Incident Response Agent</div>
+        <div class="subtitle">Project 01 — Autonomous Infrastructure & Incident Response</div>
       </div>
       <div class="nav">
-        <a href="#demo">Live Demo</a>
+        <a href="#demo" class="active">Live Demo</a>
         <a href="#architecture">Architecture</a>
         <a href="#agents">Agents</a>
         <a href="#tests">Tests</a>
@@ -24,90 +25,78 @@
     </div>
   </header>
 
-  <div class="status-bar">
-    <span class="status-pill status-pass"><span class="status-dot"></span>PASS — All 6 Tests</span>
-    <span class="status-pill">Tests: 6/6 passing</span>
-    <span class="status-pill">Service: Simulated</span>
-    <span class="status-pill">Port: 5001</span>
-  </div>
-
-  <section class="section">
-    <div class="section-title"><h3>Overview</h3></div>
-    <div class="card">
-      <p>Multi-agent SRE platform that detects service outages, correlates Prometheus-style metrics and application logs, generates root-cause hypotheses, proposes read-only remediation plans, and produces evidence-backed postmortem reports.</p>
-      <div class="tech-stack">
-        <span class="badge badge-pass">Python</span>
-        <span class="badge badge-pass">Prometheus-style scraping</span>
-        <span class="badge badge-pass">Anomaly detection</span>
-        <span class="badge badge-pass">Root-cause analysis</span>
-        <span class="badge badge-pass">Git patches</span>
-        <span class="badge badge-pass">Postmortem reports</span>
-      </div>
-      <p><strong>Agents:</strong> Triage • Diagnostics • Root-Cause Analysis • Remediation • Incident Reporting</p>
-      <p><strong>Acceptance criteria met:</strong> Simulated service outage detected → diagnostic evidence gathered → plausible cause identified → remediation recommended → incident report generated. Remediation is read-only; never auto-applied.</p>
+  <section class="hero">
+    <div class="hero-badge"><span class="status-dot"></span>PASS — All 6 Tests</div>
+    <h1>Autonomous Infrastructure &amp; Incident Response</h1>
+    <p>Multi-agent SRE platform that detects service outages, correlates Prometheus-style metrics and application logs, generates root-cause hypotheses, proposes read-only remediation plans, and produces evidence-backed postmortem reports.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-value">6/6</span><span class="stat-label">Tests Passing</span></div>
+      <div class="stat"><span class="stat-value">5</span><span class="stat-label">Autonomous Agents</span></div>
+      <div class="stat"><span class="stat-value">Simulated</span><span class="stat-label">Infrastructure</span></div>
     </div>
   </section>
 
+  <div class="status-bar">
+    <span class="status-pill status-pass"><span class="status-dot"></span>Project Status: PASS</span>
+    <span class="status-pill">Tests: 6/6</span>
+    <span class="status-pill">Agents: 5</span>
+    <span class="status-pill">Mode: Simulation</span>
+  </div>
+
   <section class="section" id="demo">
-    <div class="section-title"><h3>Live Incident Response Demo</h3></div>
+    <div class="section-title"><h2>🚨 Live Incident Response Demo</h2></div>
     <div class="demo-box">
       <div class="demo-header">
-        <h4 style="margin:0">Inject Outage & Run Pipeline</h4>
+        <div>
+          <h3 style="margin:0">Inject Outage & Run Pipeline</h3>
+          <p style="color:var(--muted);font-size:0.9rem;margin:0.25rem 0 0">Simulate a service outage and watch the 5-agent pipeline respond in real time.</p>
+        </div>
         <span class="badge badge-pass">Real-time simulation</span>
       </div>
       <form id="runForm" class="demo-form">
-        <input type="text" id="faultType" value="latency" placeholder="Fault type (latency/error/service-down)">
-        <button type="submit">Inject Fault & Run Pipeline</button>
-        <button type="button" onclick="fetchStatus()">Refresh Status</button>
+        <input type="text" id="faultType" value="latency" placeholder="Fault type: latency, error, service-down">
+        <button type="submit" class="btn">Inject Fault & Run Pipeline</button>
+        <button type="button" class="btn btn-outline" onclick="fetchStatus()">Refresh Status</button>
       </form>
-      <div id="result"></div>
+      <div id="result" class="result-panel hidden"></div>
     </div>
 
-    <div class="api-section" style="margin-top:1.5rem">
-      <h3>Pipeline Phases</h3>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem">
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">1. Triage</div>
-          <div style="font-weight:600">Detects anomalies</div>
-          <div style="font-size:0.8rem;color:var(--muted)">Scrapes metrics, identifies abnormal latency/error rates</div>
-        </div>
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">2. Diagnostics</div>
-          <div style="font-weight:600">Read-only health checks</div>
-          <div style="font-size:0.8rem;color:var(--muted)">Tail logs, check git history, verify port connectivity</div>
-        </div>
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">3. Root-Cause</div>
-          <div style="font-weight:600">Evidence-backed hypothesis</div>
-          <div style="font-size:0.8rem;color:var(--muted)">Correlates logs, metrics, deployment history, git changes</div>
-        </div>
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">4. Remediation</div>
-          <div style="font-weight:600">Read-only fix proposal</div>
-          <div style="font-size:0.8rem;color:var(--muted)">Generates Git patch / rollback plan (never auto-applied)</div>
-        </div>
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">5. Reporting</div>
-          <div style="font-weight:600">Postmortem report</div>
-          <div style="font-size:0.8rem;color:var(--muted)">Incident timeline + technical postmortem</div>
-        </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2rem">
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">1. Triage Agent</div>
+        <div style="font-weight:600">Detects anomalies</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Scrapes metrics, identifies abnormal latency/error rates</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">2. Diagnostics Agent</div>
+        <div style="font-weight:600">Read-only health checks</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Tail logs, check git history, verify port connectivity</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">3. Root-Cause Agent</div>
+        <div style="font-weight:600">Evidence-backed hypothesis</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Correlates logs, metrics, deployment history, git changes</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">4. Remediation Agent</div>
+        <div style="font-weight:600">Read-only fix proposal</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Generates Git patch / rollback plan (never auto-applied)</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">5. Reporting Agent</div>
+        <div style="font-weight:600">Postmortem report</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Incident timeline + technical postmortem</div>
       </div>
     </div>
   </section>
 
   <section class="section" id="architecture">
-    <div class="section-title"><h3>Architecture</h3></div>
+    <div class="section-title"><h2>🏗️ Architecture</h2></div>
     <div class="card">
-      <pre style="font-size:0.75rem;background:#f8fafc;padding:1rem;border-radius:0.5rem;overflow-x:auto">┌─────────────┐    ┌─────────────┐    ┌─────────────┐
+      <pre style="font-size:0.75rem;background:rgba(0,0,0,0.4);padding:1rem;border-radius:0.75rem;overflow-x:auto;color:#22d3ee">┌─────────────┐    ┌─────────────┐    ┌─────────────┐
 │   Prometheus │───▶│  Triage     │───▶│ Diagnostics │
 │   (metrics)  │    │   Agent     │    │   Agent     │
 └─────────────┘    └─────────────┘    └─────────────┘
-                                           │
-                                           ▼
-                                  ┌─────────────┐
-                                  │    RCA      │
-                                  │   Agent     │
-                                  └─────────────┘
                                            │
                       ┌────────────────────┼────────────────────┐
                       ▼                    ▼                    ▼
@@ -118,19 +107,32 @@
     </div>
   </section>
 
+  <section class="section" id="agents">
+    <div class="section-title"><h2>🤖 Agents</h2></div>
+    <div style="display:flex;flex-direction:column;gap:0.75rem">
+      <div class="agent-badge">Triage Agent</div>
+      <div class="agent-badge">Diagnostics Agent</div>
+      <div class="agent-badge">Root-Cause Analysis Agent</div>
+      <div class="agent-badge">Remediation Agent</div>
+      <div class="agent-badge">Incident Reporting Agent</div>
+    </div>
+  </section>
+
   <section class="section" id="tests">
-    <div class="section-title"><h3>Test Results</h3></div>
-    <table>
-      <thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead>
-      <tbody>
-        <tr><td>test_anomaly_detected</td><td><span class="badge badge-pass">PASS</span></td><td>Latency spike triggers incident</td></tr>
-        <tr><td>test_rca_hypothesis</td><td><span class="badge badge-pass">PASS</span></td><td>Root-cause identified with confidence</td></tr>
-        <tr><td>test_remediation_proposal</td><td><span class="badge badge-pass">PASS</span></td><td>Read-only patch generated</td></tr>
-        <tr><td>test_incident_report</td><td><span class="badge badge-pass">PASS</span></td><td>Postmortem report written</td></tr>
-        <tr><td>test_read_only_no_auto_apply</td><td><span class="badge badge-pass">PASS</span></td><td>Remediation never auto-applied</td></tr>
-        <tr><td>test_pipeline_end_to_end</td><td><span class="badge badge-pass">PASS</span></td><td>Full pipeline produces report</td></tr>
-      </tbody>
-    </table>
+    <div class="section-title"><h2>📋 Test Results</h2></div>
+    <div class="card">
+      <table>
+        <thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>test_anomaly_detected</td><td><span class="badge badge-pass">PASS</span></td><td>Latency spike triggers incident</td></tr>
+          <tr><td>test_rca_hypothesis</td><td><span class="badge badge-pass">PASS</span></td><td>Root-cause identified with confidence</td></tr>
+          <tr><td>test_remediation_proposal</td><td><span class="badge badge-pass">PASS</span></td><td>Read-only patch generated</td></tr>
+          <tr><td>test_incident_report</td><td><span class="badge badge-pass">PASS</span></td><td>Postmortem report written</td></tr>
+          <tr><td>test_read_only_no_auto_apply</td><td><span class="badge badge-pass">PASS</span></td><td>Remediation never auto-applied</td></tr>
+          <tr><td>test_pipeline_end_to_end</td><td><span class="badge badge-pass">PASS</span></td><td>Full pipeline produces report</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <div class="disclosure">
@@ -139,12 +141,11 @@
 
   <footer>
     CEIT Agentic Systems Laboratory — Project 01 &nbsp;|&nbsp;
-    <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent)">GitHub</a> &nbsp;|&nbsp;
-    <a href="https://012e107d.ceit-dashboard.pages.dev" target="_blank" style="color:var(--accent)">Dashboard</a>
+    <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent-hover)">GitHub</a> &nbsp;|&nbsp;
+    <a href="https://012e107d.ceit-dashboard.pages.dev" target="_blank" style="color:var(--accent-hover)">Dashboard</a>
   </footer>
 </div>
 <script>
-// ===== Live Demo Simulation =====
 function showResult(data){
   const el=document.getElementById('result');
   el.style.display='block';
@@ -162,13 +163,10 @@ async function runClientSideDemo(faultType){
     {ts:now+3000,event:'Reporting: postmortem written to incidents/incident-20261213.md'}
   ];
   return {
-    status:'incident_handled',
-    fault:faultType,
-    timeline,
-    triage:{incident:true,critical_count:1,events:[{type:'latency_spike',severity:'high',evidence:'p99 latency 4.2x baseline'}]},
-    diagnostics:{app_log:{lines:40,total:1500},port:{reachable:true},git_log:{entries:['a1b2c3d fix: optimize query','c4d5e6f feat: add caching']}},
-    rca:{hypothesis:'service-side latency injection (simulated fault)',confidence:'high',evidence:['service reports fault=latency','p99 latency 4.2x baseline']},
-    remediation:{action:'rollback_last_commit',applied:false,patch_preview:'git revert a1b2c3d\n--- a/src/main.c\n+++ b/src/main.c\n@@ -10,7 +10,7 @@\n-    rc = slow_query();\n+    rc = fast_query();'},
+    status:'incident_handled',fault:faultType,timeline,
+    triage:{incident:true,critical_count:1},
+    rca:{hypothesis:'service-side latency injection (simulated fault)',confidence:'high'},
+    remediation:{action:'rollback_last_commit',applied:false,patch_preview:'git revert a1b2c3d'},
     report:{report_path:'incidents/incident-20261213.md',status:'written'}
   };
 }
@@ -196,7 +194,7 @@ async function fetchStatus(){
     const data=await resp.json();
     showResult(data);
   }catch(err){
-    showResult({project:'01-infrastructure-incident-agent',status:'offline (server not running)',note:'View this live demo — simulations run client-side'});
+    showResult({project:'01-infrastructure-incident-agent',status:'offline',note:'View this live demo — simulations run client-side'});
   }
 }
 </script>

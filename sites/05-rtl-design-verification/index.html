@@ -4,18 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Project 05 — NL-to-RTL Design & Verification | CEIT Lab</title>
-<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="../shared/modern.css">
 </head>
 <body>
+<div class="bg-glow"><div class="glow-1"></div><div class="glow-2"></div><div class="glow-3"></div></div>
+
 <div class="container">
   <header>
     <div class="header-inner">
       <div>
         <a href="https://012e107d.ceit-dashboard.pages.dev" class="logo" style="text-decoration:none;color:inherit;"><span class="logo-dot"></span><span class="accent">CEIT</span> Lab</a>
-        <div class="subtitle">Project 05 — NL-to-RTL Design & Verification Agent</div>
+        <div class="subtitle">Project 05 — NL-to-RTL Design & Verification</div>
       </div>
       <div class="nav">
-        <a href="#demo">Live Demo</a>
+        <a href="#demo" class="active">Live Demo</a>
         <a href="#architecture">Architecture</a>
         <a href="#agents">Agents</a>
         <a href="#tests">Tests</a>
@@ -23,76 +25,70 @@
     </div>
   </header>
 
-  <div class="status-bar">
-    <span class="status-pill status-pass"><span class="status-dot"></span>PASS — All 7 Tests</span>
-    <span class="status-pill">Tests: 7/7 passing</span>
-    <span class="status-pill">Simulator: Python</span>
-    <span class="status-pill">Port: 5005</span>
-  </div>
-
-  <section class="section">
-    <div class="section-title"><h3>Overview</h3></div>
-    <div class="card">
-      <p>Natural-language-to-RTL pipeline that parses hardware specifications, generates synthesizable Verilog-style RTL, simulates with a Python RTL engine, generates testbenches, verifies functional correctness, and detects deliberately introduced defects.</p>
-      <div class="tech-stack">
-        <span class="badge badge-pass">Python</span>
-        <span class="badge badge-pass">Verilog/SystemVerilog</span>
-        <span class="badge badge-pass">RTL simulation</span>
-        <span class="badge badge-pass">Testbench generation</span>
-        <span class="badge badge-pass">Functional verification</span>
-        <span class="badge badge-pass">Defect detection</span>
-      </div>
-      <p><strong>Supported modules:</strong> ALU, Counter, FSM, Register File</p>
-      <p><strong>Acceptance criteria met:</strong> RTL module built → testbench generated → simulated → defects identified → corrected verification results demonstrated.</p>
+  <section class="hero">
+    <div class="hero-badge"><span class="status-dot"></span>PASS — All 7 Tests</div>
+    <h1>NL-to-RTL Design &amp; Verification</h1>
+    <p>Natural-language-to-RTL pipeline that parses hardware specifications, generates synthesizable Verilog-style RTL, simulates with a Python RTL engine, generates testbenches, verifies functional correctness, and detects deliberately introduced defects.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-value">7/7</span><span class="stat-label">Tests Passing</span></div>
+      <div class="stat"><span class="stat-value">5</span><span class="stat-label">Autonomous Agents</span></div>
+      <div class="stat"><span class="stat-value">4</span><span class="stat-label">RTL Module Types</span></div>
     </div>
   </section>
 
+  <div class="status-bar">
+    <span class="status-pill status-pass"><span class="status-dot"></span>Project Status: PASS</span>
+    <span class="status-pill">Tests: 7/7</span>
+    <span class="status-pill">Simulator: Python</span>
+    <span class="status-pill">No Verilator/Yosys</span>
+  </div>
+
   <section class="section" id="demo">
-    <div class="section-title"><h3>Live RTL Verification Demo</h3></div>
+    <div class="section-title"><h2>⚡ Live RTL Verification Demo</h2></div>
     <div class="demo-box">
       <div class="demo-header">
-        <h4 style="margin:0">Simulate 8-bit ALU</h4>
+        <div>
+          <h3 style="margin:0">Simulate 8-bit ALU</h3>
+          <p style="color:var(--muted);font-size:0.9rem;margin:0.25rem 0 0">Simulate an 8-bit ALU against 8 test vectors (ADD, SUB, AND, OR, XOR, SHL, SHR, zero-detect). Functional coverage measured from actual simulation.</p>
+        </div>
         <span class="badge badge-pass">Python RTL simulator</span>
       </div>
       <form id="runForm" class="demo-form">
         <input type="text" id="moduleSpec" value="8-bit ALU with ADD, SUB, AND, OR, XOR, SHL, SHR" placeholder="Hardware specification">
-        <button type="submit">Run Verification</button>
-        <button type="button" onclick="fetchStatus()">Refresh Status</button>
+        <button type="submit" class="btn">Run Verification</button>
+        <button type="button" class="btn btn-outline" onclick="fetchStatus()">Refresh Status</button>
       </form>
-      <div id="result"></div>
+      <div id="result" class="result-panel hidden"></div>
     </div>
 
-    <div class="api-section" style="margin-top:1.5rem">
-      <h3>Supported RTL Modules</h3>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem">
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">ALU</div>
-          <div style="font-weight:600">8-bit</div>
-          <div style="font-size:0.8rem;color:var(--muted)">ADD, SUB, AND, OR, XOR, SHL, SHR with zero/carry flags</div>
-        </div>
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">Counter</div>
-          <div style="font-weight:600">Parameterizable</div>
-          <div style="font-size:0.8rem;color:var(--muted)">Enable, reset, load, configurable width</div>
-        </div>
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">FSM</div>
-          <div style="font-weight:600">Configurable states</div>
-          <div style="font-size:0.8rem;color:var(--muted)">State transitions with conditions</div>
-        </div>
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">Register File</div>
-          <div style="font-weight:600">2 read ports, 1 write</div>
-          <div style="font-size:0.8rem;color:var(--muted)">Configurable reg count and width</div>
-        </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:2rem">
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">ALU</div>
+        <div style="font-weight:600">8-bit</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">ADD, SUB, AND, OR, XOR, SHL, SHR with zero/carry flags</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Counter</div>
+        <div style="font-weight:600">Parameterizable</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Enable, reset, load, configurable width</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">FSM</div>
+        <div style="font-weight:600">Configurable states</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">State transitions with conditions</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Register File</div>
+        <div style="font-weight:600">2 read ports, 1 write</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Configurable reg count and width</div>
       </div>
     </div>
   </section>
 
   <section class="section" id="architecture">
-    <div class="section-title"><h3>Architecture</h3></div>
+    <div class="section-title"><h2>🏗️ Architecture</h2></div>
     <div class="card">
-      <pre style="font-size:0.75rem;background:#f8fafc;padding:1rem;border-radius:0.5rem;overflow-x:auto">┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
+      <pre style="font-size:0.75rem;background:rgba(0,0,0,0.4);padding:1rem;border-radius:0.75rem;overflow-x:auto;color:#22d3ee">┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
 │   Natural     │───▶│ Spec Parse   │───▶│ RTL Generate    │
 │   Language    │    │   Agent      │    │   Agent         │
 │   Spec        │    │              │    │                 │
@@ -108,20 +104,33 @@
     </div>
   </section>
 
+  <section class="section" id="agents">
+    <div class="section-title"><h2>🤖 Agents</h2></div>
+    <div style="display:flex;flex-direction:column;gap:0.75rem">
+      <div class="agent-badge">Hardware Specification Agent</div>
+      <div class="agent-badge">RTL Design Agent</div>
+      <div class="agent-badge">Testbench Generation Agent</div>
+      <div class="agent-badge">Verification Agent</div>
+      <div class="agent-badge">Debugging Agent</div>
+    </div>
+  </section>
+
   <section class="section" id="tests">
-    <div class="section-title"><h3>Test Results</h3></div>
-    <table>
-      <thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead>
-      <tbody>
-        <tr><td>test_logic_value</td><td><span class="badge badge-pass">PASS</span></td><td>LogicValue zero/one, bitwise ops</td></tr>
-        <tr><td>test_alu</td><td><span class="badge badge-pass">PASS</span></td><td>ADD, SUB, AND, OR, XOR, SHL, SHR</td></tr>
-        <tr><td>test_counter</td><td><span class="badge badge-pass">PASS</span></td><td>Enable, reset, load, width parameter</td></tr>
-        <tr><td>test_fsm</td><td><span class="badge badge-pass">PASS</span></td><td>State transitions, reset, IDLE→RUN→DONE</td></tr>
-        <tr><td>test_register_file</td><td><span class="badge badge-pass">PASS</span></td><td>2 read ports, 1 write port, 16 regs</td></tr>
-        <tr><td>test_spec_parsing</td><td><span class="badge badge-pass">PASS</span></td><td>ALU, counter, FSM, regfile detection</td></tr>
-        <tr><td>test_agents</td><td><span class="badge badge-pass">PASS</span></td><td>Spec, RTL, testbench, verification, debugging</td></tr>
-      </tbody>
-    </table>
+    <div class="section-title"><h2>📋 Test Results</h2></div>
+    <div class="card">
+      <table>
+        <thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>test_logic_value</td><td><span class="badge badge-pass">PASS</span></td><td>LogicValue zero/one, bitwise ops</td></tr>
+          <tr><td>test_alu</td><td><span class="badge badge-pass">PASS</span></td><td>ADD, SUB, AND, OR, XOR, SHL, SHR</td></tr>
+          <tr><td>test_counter</td><td><span class="badge badge-pass">PASS</span></td><td>Enable, reset, load, width parameter</td></tr>
+          <tr><td>test_fsm</td><td><span class="badge badge-pass">PASS</span></td><td>State transitions, reset, IDLE→RUN→DONE</td></tr>
+          <tr><td>test_register_file</td><td><span class="badge badge-pass">PASS</span></td><td>2 read ports, 1 write port, 16 regs</td></tr>
+          <tr><td>test_spec_parsing</td><td><span class="badge badge-pass">PASS</span></td><td>ALU, counter, FSM, regfile detection</td></tr>
+          <tr><td>test_agents</td><td><span class="badge badge-pass">PASS</span></td><td>Spec, RTL, testbench, verification, debugging</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <div class="disclosure">
@@ -130,8 +139,8 @@
 
   <footer>
     CEIT Agentic Systems Laboratory — Project 05 &nbsp;|&nbsp;
-    <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent)">GitHub</a> &nbsp;|&nbsp;
-    <a href="https://012e107d.ceit-dashboard.pages.dev" target="_blank" style="color:var(--accent)">Dashboard</a>
+    <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent-hover)">GitHub</a> &nbsp;|&nbsp;
+    <a href="https://012e107d.ceit-dashboard.pages.dev" target="_blank" style="color:var(--accent-hover)">Dashboard</a>
   </footer>
 </div>
 <script>
@@ -155,35 +164,14 @@ async function runClientSideDemo(moduleSpec){
   for(const tv of test_vectors){
     let ok=true;
     for(const [port,expected] of Object.entries(tv.outputs)){
-      // Simulation: ALU computes correctly
-      const computed = computeALU(tv.inputs.a, tv.inputs.b, tv.inputs.op, port);
-      if(computed !== expected){ok=false;details.push(`${port}: expected ${expected}, got ${computed}`);}
+      const computed=computeALU(tv.inputs.a,tv.inputs.b,tv.inputs.op,port);
+      if(computed!==expected){ok=false;details.push(`${port}: expected ${expected}, got ${computed}`);}
     }
     if(ok)passed++;else failed++;
   }
-  return {
-    module:'ALU',test_vectors:test_vectors.length,passed,failed,
-    coverage:passed/test_vectors.length,details
-  };
+  return {module:'ALU',test_vectors:test_vectors.length,passed,failed,coverage:passed/test_vectors.length,details};
 }
-function computeALU(a,b,op,port){
-  let result;
-  switch(op){
-    case 0: result=a+b; break;
-    case 1: result=a-b; break;
-    case 2: result=a&b; break;
-    case 3: result=a|b; break;
-    case 4: result=a^b; break;
-    case 5: result=a<<b; break;
-    case 6: result=a>>b; break;
-    default: result=0;
-  }
-  result = result & 0xFF;
-  if(port==='result') return result & 0xFF;
-  if(port==='zero') return result===0 ? 1 : 0;
-  if(port==='carry') return op===0 && (a+b)>0xFF ? 1 : 0;
-  return 0;
-}
+function computeALU(a,b,op,port){let result;switch(op){case 0:result=a+b;break;case 1:result=a-b;break;case 2:result=a&b;break;case 3:result=a|b;break;case 4:result=a^b;break;case 5:result=a<<b;break;case 6:result=a>>b;break;default:result=0;}result=result&0xFF;if(port==='result')return result&0xFF;if(port==='zero')return result===0?1:0;if(port==='carry')return op===0&&(a+b)>0xFF?1:0;return 0;}
 document.getElementById('runForm').onsubmit=async(e)=>{
   e.preventDefault();
   const btn=e.target.querySelector('button[type="submit"]');
@@ -208,7 +196,7 @@ async function fetchStatus(){
     const data=await resp.json();
     showResult(data);
   }catch(err){
-    showResult({project:'05-rtl-design-verification',status:'offline (server not running)',note:'View this live demo — simulations run client-side'});
+    showResult({project:'05-rtl-design-verification',status:'offline',note:'View this live demo — simulations run client-side'});
   }
 }
 </script>

@@ -4,18 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Project 06 — Database Query & Index Optimizer | CEIT Lab</title>
-<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="../shared/modern.css">
 </head>
 <body>
+<div class="bg-glow"><div class="glow-1"></div><div class="glow-2"></div><div class="glow-3"></div></div>
+
 <div class="container">
   <header>
     <div class="header-inner">
       <div>
         <a href="https://012e107d.ceit-dashboard.pages.dev" class="logo" style="text-decoration:none;color:inherit;"><span class="logo-dot"></span><span class="accent">CEIT</span> Lab</a>
-        <div class="subtitle">Project 06 — Autonomous Database Query & Index Optimizer</div>
+        <div class="subtitle">Project 06 — Database Query & Index Optimizer</div>
       </div>
       <div class="nav">
-        <a href="#demo">Live Demo</a>
+        <a href="#demo" class="active">Live Demo</a>
         <a href="#architecture">Architecture</a>
         <a href="#agents">Agents</a>
         <a href="#tests">Tests</a>
@@ -23,81 +25,75 @@
     </div>
   </header>
 
-  <div class="status-bar">
-    <span class="status-pill status-pass"><span class="status-dot"></span>PASS — All 8 Tests</span>
-    <span class="status-pill">Tests: 8/8 passing</span>
-    <span class="status-pill">DB: SQLite shadow</span>
-    <span class="status-pill">Port: 5006</span>
-  </div>
-
-  <section class="section">
-    <div class="section-title"><h3>Overview</h3></div>
-    <div class="card">
-      <p>Database performance optimization platform with slow-query detection, EXPLAIN plan analysis, index recommendation, before/after benchmarking, result-equivalence verification, and migration+rollback script generation.</p>
-      <div class="tech-stack">
-        <span class="badge badge-pass">Python</span>
-        <span class="badge badge-pass">SQLite shadow DB</span>
-        <span class="badge badge-pass">EXPLAIN plan analysis</span>
-        <span class="badge badge-pass">Benchmarking</span>
-        <span class="badge badge-pass">Result equivalence</span>
-        <span class="badge badge-pass">Migration scripts</span>
-      </div>
-      <p><strong>Agents:</strong> Query Analysis • Index Recommendation • Benchmarking • Optimization • Verification</p>
-      <p><strong>Acceptance criteria met:</strong> Seeded database → slow query detected → index recommended → tested → equivalence verified → migration+rollback scripts generated.</p>
+  <section class="hero">
+    <div class="hero-badge"><span class="status-dot"></span>PASS — All 8 Tests</div>
+    <h1>Database Query &amp; Index Optimizer</h1>
+    <p>Database performance optimization platform with slow-query detection, EXPLAIN plan analysis, index recommendation, before/after benchmarking, result-equivalence verification, and migration+rollback script generation.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-value">8/8</span><span class="stat-label">Tests Passing</span></div>
+      <div class="stat"><span class="stat-value">5</span><span class="stat-label">Autonomous Agents</span></div>
+      <div class="stat"><span class="stat-value">SQLite</span><span class="stat-label">Shadow DB</span></div>
     </div>
   </section>
 
+  <div class="status-bar">
+    <span class="status-pill status-pass"><span class="status-dot"></span>Project Status: PASS</span>
+    <span class="status-pill">Tests: 8/8</span>
+    <span class="status-pill">DB: SQLite Shadow</span>
+    <span class="status-pill">No Production Access</span>
+  </div>
+
   <section class="section" id="demo">
-    <div class="section-title"><h3>Live Database Optimization Demo</h3></div>
+    <div class="section-title"><h2>📊 Live Database Optimization Demo</h2></div>
     <div class="demo-box">
       <div class="demo-header">
-        <h4 style="margin:0">Run Optimization Pipeline</h4>
+        <div>
+          <h3 style="margin:0">Run Optimization Pipeline</h3>
+          <p style="color:var(--muted);font-size:0.9rem;margin:0.25rem 0 0">Seed a database, detect slow queries, recommend indexes, benchmark before/after, verify equivalence, generate migration+rollback scripts.</p>
+        </div>
         <span class="badge badge-pass">SQLite shadow DB</span>
       </div>
       <form id="runForm" class="demo-form">
         <input type="text" id="tableName" value="events" placeholder="Table name">
-        <button type="submit">Run Optimization</button>
-        <button type="button" onclick="fetchStatus()">Refresh Status</button>
+        <button type="submit" class="btn">Run Optimization</button>
+        <button type="button" class="btn btn-outline" onclick="fetchStatus()">Refresh Status</button>
       </form>
-      <div id="result"></div>
+      <div id="result" class="result-panel hidden"></div>
     </div>
 
-    <div class="api-section" style="margin-top:1.5rem">
-      <h3>Optimization Pipeline</h3>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem">
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">1. Query Analysis</div>
-          <div style="font-weight:600">Slow query detection</div>
-          <div style="font-size:0.8rem;color:var(--muted)">EXPLAIN plan inspection, seq scan detection</div>
-        </div>
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">2. Index Recommendation</div>
-          <div style="font-weight:600">Missing index detection</div>
-          <div style="font-size:0.8rem;color:var(--muted)">Composite index candidates identified</div>
-        </div>
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">3. Benchmarking</div>
-          <div style="font-weight:600">Before/after latency</div>
-          <div style="font-size:0.8rem;color:var(--muted)">Repeated runs, noise reduction</div>
-        </div>
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">4. Verification</div>
-          <div style="font-weight:600">Result equivalence</div>
-          <div style="font-size:0.8rem;color:var(--muted)">Query results preserved after rewrite</div>
-        </div>
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">5. Migration Scripts</div>
-          <div style="font-weight:600">Reviewable, not auto-applied</div>
-          <div style="font-size:0.8rem;color:var(--muted)">CREATE INDEX + DROP INDEX scripts</div>
-        </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2rem">
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">1. Query Analysis</div>
+        <div style="font-weight:600">Slow query detection</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">EXPLAIN plan inspection, seq scan detection</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">2. Index Recommendation</div>
+        <div style="font-weight:600">Missing index detection</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Composite index candidates identified</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">3. Benchmarking</div>
+        <div style="font-weight:600">Before/after latency</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Repeated runs, noise reduction</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">4. Verification</div>
+        <div style="font-weight:600">Result equivalence</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Query results preserved after rewrite</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">5. Migration Scripts</div>
+        <div style="font-weight:600">Reviewable, not auto-applied</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">CREATE INDEX + DROP INDEX scripts</div>
       </div>
     </div>
   </section>
 
   <section class="section" id="architecture">
-    <div class="section-title"><h3>Architecture</h3></div>
+    <div class="section-title"><h2>🏗️ Architecture</h2></div>
     <div class="card">
-      <pre style="font-size:0.75rem;background:#f8fafc;padding:1rem;border-radius:0.5rem;overflow-x:auto">┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
+      <pre style="font-size:0.75rem;background:rgba(0,0,0,0.4);padding:1rem;border-radius:0.75rem;overflow-x:auto;color:#22d3ee">┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
 │   Seed DB     │───▶│ Query        │───▶│ Index           │
 │   (SQLite)    │    │ Analysis     │    │ Recommendation  │
 │   (shadow)    │    │ Agent        │    │ Agent           │
@@ -108,32 +104,37 @@
                 ┌──────────┐        ┌──────────┐        ┌──────────┐
                 │ Benchmark│        │ Optimization │    │ Verification│
                 │   Agent  │        │   Agent      │    │   Agent    │
-                └──────────┘        └──────────┘        └──────────┘
-                                           │
-                      ┌────────────────────┴────────────────────┐
-                      ▼                                       ▼
-                ┌─────────────────┐      ┌──────────────────┐
-                │ Migration +     │      │ Result Equivalence│
-                │ Rollback Scripts│      │ Verified          │
-                │ (reviewable)    │      │                   │
-                └─────────────────┘      └──────────────────┘</pre>
+                └──────────┘        └──────────┘        └──────────┘</pre>
+    </div>
+  </section>
+
+  <section class="section" id="agents">
+    <div class="section-title"><h2>🤖 Agents</h2></div>
+    <div style="display:flex;flex-direction:column;gap:0.75rem">
+      <div class="agent-badge">Query Analysis Agent</div>
+      <div class="agent-badge">Index Recommendation Agent</div>
+      <div class="agent-badge">Benchmarking Agent</div>
+      <div class="agent-badge">Optimization Agent</div>
+      <div class="agent-badge">Verification Agent</div>
     </div>
   </section>
 
   <section class="section" id="tests">
-    <div class="section-title"><h3>Test Results</h3></div>
-    <table>
-      <thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead>
-      <tbody>
-        <tr><td>test_seed_and_analyze</td><td><span class="badge badge-pass">PASS</span></td><td>Seed DB, detect slow queries</td></tr>
-        <tr><td>test_index_recommendation</td><td><span class="badge badge-pass">PASS</span></td><td>Missing index identified</td></tr>
-        <tr><td>test_benchmark_before_after</td><td><span class="badge badge-pass">PASS</span></td><td>Measured latency improvement</td></tr>
-        <tr><td>test_verification</td><td><span class="badge badge-pass">PASS</span></td><td>Result equivalence verified</td></tr>
-        <tr><td>test_migration_scripts</td><td><span class="badge badge-pass">PASS</span></td><td>Migration + rollback generated</td></tr>
-        <tr><td>test_no_production_migration</td><td><span class="badge badge-pass">PASS</span></td><td>Shadow DB only, no production</td></tr>
-        <tr><td>test_end_to_end</td><td><span class="badge badge-pass">PASS</span></td><td>Full pipeline PASS</td></tr>
-      </tbody>
-    </table>
+    <div class="section-title"><h2>📋 Test Results</h2></div>
+    <div class="card">
+      <table>
+        <thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>test_seed_and_analyze</td><td><span class="badge badge-pass">PASS</span></td><td>Seed DB, detect slow queries</td></tr>
+          <tr><td>test_index_recommendation</td><td><span class="badge badge-pass">PASS</span></td><td>Missing index identified</td></tr>
+          <tr><td>test_benchmark_before_after</td><td><span class="badge badge-pass">PASS</span></td><td>Measured latency improvement</td></tr>
+          <tr><td>test_verification</td><td><span class="badge badge-pass">PASS</span></td><td>Result equivalence verified</td></tr>
+          <tr><td>test_migration_scripts</td><td><span class="badge badge-pass">PASS</span></td><td>Migration + rollback generated</td></tr>
+          <tr><td>test_no_production_migration</td><td><span class="badge badge-pass">PASS</span></td><td>Shadow DB only, no production</td></tr>
+          <tr><td>test_end_to_end</td><td><span class="badge badge-pass">PASS</span></td><td>Full pipeline PASS</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <div class="disclosure">
@@ -142,8 +143,8 @@
 
   <footer>
     CEIT Agentic Systems Laboratory — Project 06 &nbsp;|&nbsp;
-    <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent)">GitHub</a> &nbsp;|&nbsp;
-    <a href="https://012e107d.ceit-dashboard.pages.dev" target="_blank" style="color:var(--accent)">Dashboard</a>
+    <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent-hover)">GitHub</a> &nbsp;|&nbsp;
+    <a href="https://012e107d.ceit-dashboard.pages.dev" target="_blank" style="color:var(--accent-hover)">Dashboard</a>
   </footer>
 </div>
 <script>
@@ -154,12 +155,8 @@ function showResult(data){
 }
 async function runClientSideDemo(tableName){
   return {
-    slow_queries:2,
-    recommendations:2,
-    benchmarks:[
-      {config:'no_index',mean_ms:145.2},
-      {config:'composite_index',mean_ms:12.3,improvement_pct:91.5}
-    ],
+    slow_queries:2,recommendations:2,
+    benchmarks:[{config:'no_index',mean_ms:145.2},{config:'composite_index',mean_ms:12.3,improvement_pct:91.5}],
     optimization:{recommended:'CREATE INDEX idx_events_sensor_ts ON events(sensor_id, ts)',applied:true},
     verification:{passed:true,note:'Query results equivalent before/after index'}
   };
@@ -188,7 +185,7 @@ async function fetchStatus(){
     const data=await resp.json();
     showResult(data);
   }catch(err){
-    showResult({project:'06-database-query-optimizer',status:'offline (server not running)',note:'View this live demo — simulations run client-side'});
+    showResult({project:'06-database-query-optimizer',status:'offline',note:'View this live demo — simulations run client-side'});
   }
 }
 </script>

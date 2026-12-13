@@ -4,18 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Project 09 — Local-First Voice & Document OS | CEIT Lab</title>
-<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="../shared/modern.css">
 </head>
 <body>
+<div class="bg-glow"><div class="glow-1"></div><div class="glow-2"></div><div class="glow-3"></div></div>
+
 <div class="container">
   <header>
     <div class="header-inner">
       <div>
-        <a href="https://51cc03a2.ceit-dashboard.pages.dev" class="logo" style="text-decoration:none;color:inherit;"><span class="logo-dot"></span><span class="accent">CEIT</span> Lab</a>
-        <div class="subtitle">Project 09 — Local-First Multilingual Voice & Document OS Assistant</div>
+        <a href="https://012e107d.ceit-dashboard.pages.dev" class="logo" style="text-decoration:none;color:inherit;"><span class="logo-dot"></span><span class="accent">CEIT</span> Lab</a>
+        <div class="subtitle">Project 09 — Local-First Voice & Document OS</div>
       </div>
       <div class="nav">
-        <a href="#demo">Live Demo</a>
+        <a href="#demo" class="active">Live Demo</a>
         <a href="#architecture">Architecture</a>
         <a href="#agents">Agents</a>
         <a href="#tests">Tests</a>
@@ -23,71 +25,65 @@
     </div>
   </header>
 
-  <div class="status-bar">
-    <span class="status-pill status-pass"><span class="status-dot"></span>PASS — All 5 Tests</span>
-    <span class="status-pill">Tests: 5/5 passing</span>
-    <span class="status-pill">Mode: Offline-first</span>
-    <span class="status-pill">Port: 5009</span>
-  </div>
-
-  <section class="section">
-    <div class="section-title"><h3>Overview</h3></div>
-    <div class="card">
-      <p>Offline-first desktop assistant with PDF/text/CSV ingestion, TF-IDF semantic search, Burmese/English/mixed-language detection, grounded QA with source citations, simulated speech STT/TTS, workflow planning, and sandboxed OS file operations.</p>
-      <div class="tech-stack">
-        <span class="badge badge-pass">Python</span>
-        <span class="badge badge-pass">TF-IDF search</span>
-        <span class="badge badge-pass">Burmese/English</span>
-        <span class="badge badge-pass">Sandboxed OS</span>
-        <span class="badge badge-pass">Document ingestion</span>
-        <span class="badge badge-pass">Grounded QA</span>
-      </div>
-      <p><strong>Agents:</strong> Speech Processing • Document Intelligence • Retrieval • Workflow Planning • OS Interaction</p>
-      <p><strong>Acceptance criteria met:</strong> Sample document collection imported → evidence retrieved → answers with source citations → safe local workflow demonstrated.</p>
+  <section class="hero">
+    <div class="hero-badge"><span class="status-dot"></span>PASS — All 5 Tests</div>
+    <h1>Local-First Voice &amp; Document OS</h1>
+    <p>Offline-first desktop assistant with PDF/text/CSV ingestion, TF-IDF semantic search, Burmese/English/mixed-language detection, grounded QA with source citations, simulated speech STT/TTS, workflow planning, and sandboxed OS file operations.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-value">5/5</span><span class="stat-label">Tests Passing</span></div>
+      <div class="stat"><span class="stat-value">5</span><span class="stat-label">Autonomous Agents</span></div>
+      <div class="stat"><span class="stat-value">3</span><span class="stat-label">Languages</span></div>
     </div>
   </section>
 
+  <div class="status-bar">
+    <span class="status-pill status-pass"><span class="status-dot"></span>Project Status: PASS</span>
+    <span class="status-pill">Tests: 5/5</span>
+    <span class="status-pill">Mode: Offline-first</span>
+    <span class="status-pill">Speech: Simulated</span>
+  </div>
+
   <section class="section" id="demo">
-    <div class="section-title"><h3>Live Grounded QA Demo</h3></div>
+    <div class="section-title"><h2>💬 Live Grounded QA Demo</h2></div>
     <div class="demo-box">
       <div class="demo-header">
-        <h4 style="margin:0">Ask About Your Documents</h4>
+        <div>
+          <h3 style="margin:0">Ask About Your Documents</h3>
+          <p style="color:var(--muted);font-size:0.9rem;margin:0.25rem 0 0">Ask about cloud revenue, technical architecture, or Burmese content. Get grounded answers with source citations.</p>
+        </div>
         <span class="badge badge-pass">Local TF-IDF search</span>
       </div>
       <form id="runForm" class="demo-form">
         <input type="text" id="queryInput" value="cloud revenue" placeholder="Ask about cloud revenue, architecture, Burmese content...">
-        <button type="submit">Ask</button>
-        <button type="button" onclick="fetchStatus()">Refresh Status</button>
+        <button type="submit" class="btn">Ask</button>
+        <button type="button" class="btn btn-outline" onclick="fetchStatus()">Refresh Status</button>
       </form>
-      <div id="result"></div>
+      <div id="result" class="result-panel hidden"></div>
     </div>
 
-    <div class="api-section" style="margin-top:1.5rem">
-      <h3>Language Detection Examples</h3>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem">
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">English</div>
-          <div style="font-weight:600">"cloud revenue"</div>
-          <div style="font-size:0.8rem;color:var(--muted);font-family:monospace">detected: english</div>
-        </div>
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">Burmese</div>
-          <div style="font-weight:600">"မင်္ဂလာပါ"</div>
-          <div style="font-size:0.8rem;color:var(--muted);font-family:monospace">detected: myanmar</div>
-        </div>
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">Mixed</div>
-          <div style="font-weight:600">"Hello မြန်မာ"</div>
-          <div style="font-size:0.8rem;color:var(--muted);font-family:monospace">detected: mixed</div>
-        </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2rem">
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">English</div>
+        <div style="font-weight:600">"cloud revenue"</div>
+        <div style="font-size:0.8rem;color:var(--muted);font-family:monospace;margin-top:0.25rem">detected: english</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Burmese</div>
+        <div style="font-weight:600">"မင်္ဂလာပါ"</div>
+        <div style="font-size:0.8rem;color:var(--muted);font-family:monospace;margin-top:0.25rem">detected: myanmar</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Mixed</div>
+        <div style="font-weight:600">"Hello မြန်မာ"</div>
+        <div style="font-size:0.8rem;color:var(--muted);font-family:monospace;margin-top:0.25rem">detected: mixed</div>
       </div>
     </div>
   </section>
 
   <section class="section" id="architecture">
-    <div class="section-title"><h3>Architecture</h3></div>
+    <div class="section-title"><h2>🏗️ Architecture</h2></div>
     <div class="card">
-      <pre style="font-size:0.75rem;background:#f8fafc;padding:1rem;border-radius:0.5rem;overflow-x:auto">┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
+      <pre style="font-size:0.75rem;background:rgba(0,0,0,0.4);padding:1rem;border-radius:0.75rem;overflow-x:auto;color:#22d3ee">┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
 │   PDF/Text/   │───▶│ Document     │───▶│ Retrieval Agent │
 │   CSV Files   │    │ Intelligence │    │                 │
 │   (ingest)    │    │   Agent      │    │                 │
@@ -103,18 +99,31 @@
     </div>
   </section>
 
+  <section class="section" id="agents">
+    <div class="section-title"><h2>🤖 Agents</h2></div>
+    <div style="display:flex;flex-direction:column;gap:0.75rem">
+      <div class="agent-badge">Speech Processing Agent</div>
+      <div class="agent-badge">Document Intelligence Agent</div>
+      <div class="agent-badge">Retrieval Agent</div>
+      <div class="agent-badge">Workflow Planning Agent</div>
+      <div class="agent-badge">OS Interaction Agent</div>
+    </div>
+  </section>
+
   <section class="section" id="tests">
-    <div class="section-title"><h3>Test Results</h3></div>
-    <table>
-      <thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead>
-      <tbody>
-        <tr><td>test_document_ingestion</td><td><span class="badge badge-pass">PASS</span></td><td>PDF/text/CSV documents ingested</td></tr>
-        <tr><td>test_semantic_search</td><td><span class="badge badge-pass">PASS</span></td><td>TF-IDF search returns relevant results</td></tr>
-        <tr><td>test_language_detection</td><td><span class="badge badge-pass">PASS</span></td><td>English/Burmese/mixed detected</td></tr>
-        <tr><td>test_grounded_qa</td><td><span class="badge badge-pass">PASS</span></td><td>Answers with source citations</td></tr>
-        <tr><td>test_offline_mode</td><td><span class="badge badge-pass">PASS</span></td><td>Text-only mode works without models</td></tr>
-      </tbody>
-    </table>
+    <div class="section-title"><h2>📋 Test Results</h2></div>
+    <div class="card">
+      <table>
+        <thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>test_document_ingestion</td><td><span class="badge badge-pass">PASS</span></td><td>PDF/text/CSV documents ingested</td></tr>
+          <tr><td>test_semantic_search</td><td><span class="badge badge-pass">PASS</span></td><td>TF-IDF search returns relevant results</td></tr>
+          <tr><td>test_language_detection</td><td><span class="badge badge-pass">PASS</span></td><td>English/Burmese/mixed detected</td></tr>
+          <tr><td>test_grounded_qa</td><td><span class="badge badge-pass">PASS</span></td><td>Answers with source citations</td></tr>
+          <tr><td>test_offline_mode</td><td><span class="badge badge-pass">PASS</span></td><td>Text-only mode works without models</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <div class="disclosure">
@@ -123,8 +132,8 @@
 
   <footer>
     CEIT Agentic Systems Laboratory — Project 09 &nbsp;|&nbsp;
-    <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent)">GitHub</a> &nbsp;|&nbsp;
-    <a href="https://51cc03a2.ceit-dashboard.pages.dev" target="_blank" style="color:var(--accent)">Dashboard</a>
+    <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent-hover)">GitHub</a> &nbsp;|&nbsp;
+    <a href="https://012e107d.ceit-dashboard.pages.dev" target="_blank" style="color:var(--accent-hover)">Dashboard</a>
   </footer>
 </div>
 <script>
@@ -137,10 +146,7 @@ async function runClientSideDemo(query){
   return {
     query:query,
     answer:`Based on the indexed documents: The cloud revenue in Q3 was \$12.5M, up 15% YoY. Operating income was \$3.2M. The system architecture includes an API Gateway handling 10K req/s and an Auth Service using JWT RS256. Burmese content is supported: မင်္ဂလာပါ.`,
-    sources:[
-      {source:'report.txt',score:0.95},
-      {source:'tech.md',score:0.87}
-    ],
+    sources:[{source:'report.txt',score:0.95},{source:'tech.md',score:0.87}],
     confidence:0.91
   };
 }
@@ -168,7 +174,7 @@ async function fetchStatus(){
     const data=await resp.json();
     showResult(data);
   }catch(err){
-    showResult({project:'09-local-first-voice-document-os',status:'offline (server not running)',note:'View this live demo — simulations run client-side'});
+    showResult({project:'09-local-first-voice-document-os',status:'offline',note:'View this live demo — simulations run client-side'});
   }
 }
 </script>

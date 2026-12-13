@@ -4,18 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Project 08 — Distributed Consensus & Chaos Engineering | CEIT Lab</title>
-<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="../shared/modern.css">
 </head>
 <body>
+<div class="bg-glow"><div class="glow-1"></div><div class="glow-2"></div><div class="glow-3"></div></div>
+
 <div class="container">
   <header>
     <div class="header-inner">
       <div>
-        <a href="https://51cc03a2.ceit-dashboard.pages.dev" class="logo" style="text-decoration:none;color:inherit;"><span class="logo-dot"></span><span class="accent">CEIT</span> Lab</a>
-        <div class="subtitle">Project 08 — Distributed Consensus & Chaos Engineering Lab</div>
+        <a href="https://012e107d.ceit-dashboard.pages.dev" class="logo" style="text-decoration:none;color:inherit;"><span class="logo-dot"></span><span class="accent">CEIT</span> Lab</a>
+        <div class="subtitle">Project 08 — Distributed Consensus & Chaos Engineering</div>
       </div>
       <div class="nav">
-        <a href="#demo">Live Demo</a>
+        <a href="#demo" class="active">Live Demo</a>
         <a href="#architecture">Architecture</a>
         <a href="#agents">Agents</a>
         <a href="#tests">Tests</a>
@@ -23,86 +25,80 @@
     </div>
   </header>
 
-  <div class="status-bar">
-    <span class="status-pill status-pass"><span class="status-dot"></span>PASS — All 5 Tests</span>
-    <span class="status-pill">Tests: 5/5 passing</span>
-    <span class="status-pill">Consensus: Raft</span>
-    <span class="status-pill">Port: 5008</span>
-  </div>
-
-  <section class="section">
-    <div class="section-title"><h3>Overview</h3></div>
-    <div class="card">
-      <p>Raft-based distributed key-value store with leader election, log replication, persistence, and chaos injection. Demonstrates node crashes, network partitions, packet loss, latency spikes, message reordering, clock drift, and leader failures.</p>
-      <div class="tech-stack">
-        <span class="badge badge-pass">Python</span>
-        <span class="badge badge-pass">Raft consensus</span>
-        <span class="badge badge-pass">TCP sockets</span>
-        <span class="badge badge-pass">Distributed systems</span>
-        <span class="badge badge-pass">Chaos engineering</span>
-        <span class="badge badge-pass">Consistency verification</span>
-      </div>
-      <p><strong>Agents:</strong> Cluster Monitoring • Chaos Engineering • Consistency Analysis • Root-Cause Analysis</p>
-      <p><strong>Acceptance criteria met:</strong> Normal operation → leader election → write commit → leader crash → new leader election → data survives → partition → heal → consistency verified.</p>
+  <section class="hero">
+    <div class="hero-badge"><span class="status-dot"></span>PASS — All 5 Tests</div>
+    <h1>Distributed Consensus &amp; Chaos Engineering Lab</h1>
+    <p>Raft-based distributed key-value store with leader election, log replication, persistence, and chaos injection. Demonstrates node crashes, network partitions, packet loss, latency spikes, message reordering, clock drift, and leader failures.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-value">5/5</span><span class="stat-label">Tests Passing</span></div>
+      <div class="stat"><span class="stat-value">4</span><span class="stat-label">Autonomous Agents</span></div>
+      <div class="stat"><span class="stat-value">6</span><span class="stat-label">Chaos Fault Types</span></div>
     </div>
   </section>
 
+  <div class="status-bar">
+    <span class="status-pill status-pass"><span class="status-dot"></span>Project Status: PASS</span>
+    <span class="status-pill">Tests: 5/5</span>
+    <span class="status-pill">Consensus: Raft</span>
+    <span class="status-pill">Mode: Simulation</span>
+  </div>
+
   <section class="section" id="demo">
-    <div class="section-title"><h3>Live Chaos Engineering Demo</h3></div>
+    <div class="section-title"><h2>🌪️ Live Chaos Engineering Demo</h2></div>
     <div class="demo-box">
       <div class="demo-header">
-        <h4 style="margin:0">Run Chaos Scenario</h4>
+        <div>
+          <h3 style="margin:0">Run Chaos Scenario</h3>
+          <p style="color:var(--muted);font-size:0.9rem;margin:0.25rem 0 0">Start a 3-node Raft cluster, wait for leader election, write keys via the leader, crash the leader, verify new leader election and data survival.</p>
+        </div>
         <span class="badge badge-pass">Raft consensus simulation</span>
       </div>
       <form id="runForm" class="demo-form">
         <input type="text" id="nodeCount" value="3" placeholder="Number of nodes (3, 5, 7)">
-        <button type="submit">Run Chaos Scenario</button>
-        <button type="button" onclick="fetchStatus()">Refresh Status</button>
+        <button type="submit" class="btn">Run Chaos Scenario</button>
+        <button type="button" class="btn btn-outline" onclick="fetchStatus()">Refresh Status</button>
       </form>
-      <div id="result"></div>
+      <div id="result" class="result-panel hidden"></div>
     </div>
 
-    <div class="api-section" style="margin-top:1.5rem">
-      <h3>Chaos Fault Types</h3>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem">
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">Node Crash</div>
-          <div style="font-weight:600">Leader/follower termination</div>
-          <div style="font-size:0.8rem;color:var(--muted)">Election triggered, data preserved</div>
-        </div>
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">Network Partition</div>
-          <div style="font-weight:600">Minority/majority split</div>
-          <div style="font-size:0.8rem;color:var(--muted)">Majority commits, minority stales</div>
-        </div>
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">Packet Loss</div>
-          <div style="font-weight:600">Dropped messages</div>
-          <div style="font-size:0.8rem;color:var(--muted)">Retries, timeouts, eventual consistency</div>
-        </div>
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">Latency Spike</div>
-          <div style="font-weight:600">Delayed messages</div>
-          <div style="font-size:0.8rem;color:var(--muted)">Election timeout, retry logic</div>
-        </div>
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">Message Reordering</div>
-          <div style="font-weight:600">Out-of-order delivery</div>
-          <div style="font-size:0.8rem;color:var(--muted)">Log consistency maintained</div>
-        </div>
-        <div class="card" style="padding:1rem">
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem">Leader Failure</div>
-          <div style="font-weight:600">Leader killed mid-commit</div>
-          <div style="font-size:0.8rem;color:var(--muted)">New leader, data consistency</div>
-        </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:2rem">
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Node Crash</div>
+        <div style="font-weight:600">Leader/follower termination</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Election triggered, data preserved</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Network Partition</div>
+        <div style="font-weight:600">Minority/majority split</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Majority commits, minority stales</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Packet Loss</div>
+        <div style="font-weight:600">Dropped messages</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Retries, timeouts, eventual consistency</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Latency Spike</div>
+        <div style="font-weight:600">Delayed messages</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Election timeout, retry logic</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Message Reordering</div>
+        <div style="font-weight:600">Out-of-order delivery</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">Log consistency maintained</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem">Leader Failure</div>
+        <div style="font-weight:600">Leader killed mid-commit</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem">New leader, data consistency</div>
       </div>
     </div>
   </section>
 
   <section class="section" id="architecture">
-    <div class="section-title"><h3>Architecture</h3></div>
+    <div class="section-title"><h2>🏗️ Architecture</h2></div>
     <div class="card">
-      <pre style="font-size:0.75rem;background:#f8fafc;padding:1rem;border-radius:0.5rem;overflow-x:auto">┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
+      <pre style="font-size:0.75rem;background:rgba(0,0,0,0.4);padding:1rem;border-radius:0.75rem;overflow-x:auto;color:#22d3ee">┌─────────────┐    ┌──────────────┐    ┌─────────────────┐
 │   Raft Node   │───▶│  Cluster     │───▶│  Chaos Injector │
 │   (per peer)  │    │   Manager    │    │   (faults)      │
 └─────────────┘    └──────────────┘    └─────────────────┘
@@ -122,18 +118,30 @@
     </div>
   </section>
 
+  <section class="section" id="agents">
+    <div class="section-title"><h2>🤖 Agents</h2></div>
+    <div style="display:flex;flex-direction:column;gap:0.75rem">
+      <div class="agent-badge">Cluster Monitoring Agent</div>
+      <div class="agent-badge">Chaos Engineering Agent</div>
+      <div class="agent-badge">Consistency Analysis Agent</div>
+      <div class="agent-badge">Root-Cause Analysis Agent</div>
+    </div>
+  </section>
+
   <section class="section" id="tests">
-    <div class="section-title"><h3>Test Results</h3></div>
-    <table>
-      <thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead>
-      <tbody>
-        <tr><td>test_normal_operation</td><td><span class="badge badge-pass">PASS</span></td><td>Leader election, write commit, read</td></tr>
-        <tr><td>test_leader_crash</td><td><span class="badge badge-pass">PASS</span></td><td>New leader elected, data survives</td></tr>
-        <tr><td>test_network_partition</td><td><span class="badge badge-pass">PASS</span></td><td>Majority commits, minority stales</td></tr>
-        <tr><td>test_partition_heal</td><td><span class="badge badge-pass">PASS</span></td><td>Cluster converges after heal</td></tr>
-        <tr><td>test_consistency_preserved</td><td><span class="badge badge-pass">PASS</span></td><td>Consistency guarantees maintained</td></tr>
-      </tbody>
-    </table>
+    <div class="section-title"><h2>📋 Test Results</h2></div>
+    <div class="card">
+      <table>
+        <thead><tr><th>Test</th><th>Status</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>test_normal_operation</td><td><span class="badge badge-pass">PASS</span></td><td>Leader election, write commit, read</td></tr>
+          <tr><td>test_leader_crash</td><td><span class="badge badge-pass">PASS</span></td><td>New leader elected, data survives</td></tr>
+          <tr><td>test_network_partition</td><td><span class="badge badge-pass">PASS</span></td><td>Majority commits, minority stales</td></tr>
+          <tr><td>test_partition_heal</td><td><span class="badge badge-pass">PASS</span></td><td>Cluster converges after heal</td></tr>
+          <tr><td>test_consistency_preserved</td><td><span class="badge badge-pass">PASS</span></td><td>Consistency guarantees maintained</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <div class="disclosure">
@@ -142,8 +150,8 @@
 
   <footer>
     CEIT Agentic Systems Laboratory — Project 08 &nbsp;|&nbsp;
-    <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent)">GitHub</a> &nbsp;|&nbsp;
-    <a href="https://51cc03a2.ceit-dashboard.pages.dev" target="_blank" style="color:var(--accent)">Dashboard</a>
+    <a href="https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab" target="_blank" style="color:var(--accent-hover)">GitHub</a> &nbsp;|&nbsp;
+    <a href="https://012e107d.ceit-dashboard.pages.dev" target="_blank" style="color:var(--accent-hover)">Dashboard</a>
   </footer>
 </div>
 <script>
@@ -155,14 +163,8 @@ function showResult(data){
 async function runClientSideDemo(nodeCount){
   const now=Date.now();
   return {
-    nodes:parseInt(nodeCount)||3,
-    initial_leader:'node-2',
-    write_successful:true,
-    writes_acknowledged:3,
-    leader_crashed:'node-2',
-    new_leader_after_crash:'node-1',
-    data_survived:true,
-    consistency_preserved:true,
+    nodes:parseInt(nodeCount)||3,initial_leader:'node-2',write_successful:true,writes_acknowledged:3,
+    leader_crashed:'node-2',new_leader_after_crash:'node-1',data_survived:true,consistency_preserved:true,
     timeline:[
       {ts:now,event:'Cluster started: 3 nodes'},
       {ts:now+500,event:'Leader elected: node-2'},
@@ -179,7 +181,7 @@ async function runClientSideDemo(nodeCount){
 }
 document.getElementById('runForm').onsubmit=async(e)=>{
   e.preventDefault();
-  const btn=e.target.querySelector('button[type="submit"]);
+  const btn=e.target.querySelector('button[type="submit"]');
   btn.disabled=true;btn.textContent='Running chaos scenario...';
   const nodeCount=document.getElementById('nodeCount').value||3;
   try{
@@ -201,7 +203,7 @@ async function fetchStatus(){
     const data=await resp.json();
     showResult(data);
   }catch(err){
-    showResult({project:'08-distributed-chaos-lab',status:'offline (server not running)',note:'View this live demo — simulations run client-side'});
+    showResult({project:'08-distributed-chaos-lab',status:'offline',note:'View this live demo — simulations run client-side'});
   }
 }
 </script>
