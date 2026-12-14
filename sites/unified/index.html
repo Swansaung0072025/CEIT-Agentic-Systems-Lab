@@ -197,6 +197,14 @@ header{
   border-color:var(--accent-hover);
   color:#fff;
 }
+.btn-secondary{
+  background:var(--bg);
+  color:var(--text);
+}
+.btn-secondary:hover{
+  background:var(--surface);
+  border-color:var(--accent);
+}
 
 /* ── Sections ── */
 .section{
@@ -799,7 +807,7 @@ footer{
   <section id="demos" class="section">
     <div class="section-header">
       <h2 class="section-title">Interactive Visualizations</h2>
-      <span class="section-link">Click any card to run live</span>
+      <span class="section-link">Each card runs a live 3D simulation</span>
     </div>
     <div class="demo-grid" id="demosGrid"></div>
   </section>
@@ -810,18 +818,11 @@ footer{
   </footer>
 </div>
 
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-  }
-}
-</script>
-<script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+<!-- Three.js from CDN - loaded before module script -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js"></script>
 
+<script type="module">
 // ── Project Data ──
 const projects = [
   {id:1,slug:'infrastructure-incident',title:'Infrastructure & Incident Response',icon:'🔧',desc:'Multi-agent SRE platform: Triage→Diagnostics→RCA→Remediation→Reporting. Prometheus-style metrics, Git patches, postmortems.',tags:['SRE','Agents','Git','Prometheus'],color:'#000000',demoTitle:'Inject Outage & Run Pipeline',demoDesc:'Simulate a service outage and watch the 5-agent pipeline respond in real time with animated timeline and metrics.'},
@@ -836,9 +837,14 @@ const projects = [
   {id:10,slug:'compiler-tuner',title:'Compiler Flag & Performance Tuner',icon:'⚙️',desc:'C benchmarking across GCC/clang flags (-O0..-O3, unroll, vectorize), median runtime, checksum verification.',tags:['C','GCC','Benchmark','Performance'],color:'#000000',demoTitle:'Run Benchmark Suite',demoDesc:'Compile C workload across 6 flag configurations, visualize benchmark bars, speedup chart, and performance metrics.'}
 ];
 
+// Global Three.js references (loaded from CDN scripts)
+const THREE = window.THREE;
+const OrbitControls = THREE.OrbitControls;
+
 // ── Three.js Visualizations ──
 function initProjectViz(slug, container){
   if(!container) return;
+  // Clear container
   container.innerHTML = '';
   const width = container.clientWidth;
   const height = container.clientHeight || 200;
@@ -852,9 +858,12 @@ function initProjectViz(slug, container){
   const camera = new THREE.PerspectiveCamera(50, width/height, 0.1, 100);
   camera.position.set(0, 0, 15);
   
-  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.enablePan = false;
+  controls.enableZoom = false;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 0.3;
   
   createProjectScene(slug, scene);
   
@@ -881,10 +890,6 @@ function initProjectViz(slug, container){
 }
 
 function createProjectScene(slug, scene){
-  const accentMat = new THREE.MeshStandardMaterial({color:0x000000, metalness:0.3, roughness:0.4});
-  const darkMat = new THREE.MeshStandardMaterial({color:0x14141f, metalness:0.2, roughness:0.6});
-  const wireMat = new THREE.MeshBasicMaterial({color:0x000000, wireframe:true, transparent:true, opacity:0.3});
-  
   const makeTextSprite = (text, scale=1) => {
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
@@ -941,11 +946,11 @@ function createProjectScene(slug, scene){
 
 function createPipelineScene(scene){
   const phases = [
-    {name:'Triage', color:0x3b82f6, desc:'Scraping metrics'},
-    {name:'Diagnostics', color:0x8b5cf6, desc:'Health checks'},
-    {name:'RCA', color:0xf59e0b, desc:'Correlating logs'},
-    {name:'Remediation', color:0xef4444, desc:'Generating patch'},
-    {name:'Reporting', color:0x22c55e, desc:'Writing postmortem'}
+    {name:'Triage', color:0x3b82f6},
+    {name:'Diagnostics', color:0x8b5cf6},
+    {name:'RCA', color:0xf59e0b},
+    {name:'Remediation', color:0xef4444},
+    {name:'Reporting', color:0x22c55e}
   ];
   const group = new THREE.Group();
   phases.forEach((p,i)=>{
@@ -988,26 +993,6 @@ function createNetworkScene(scene){
     sprite.position.copy(pos.clone().multiplyScalar(1.4));
     scene.add(sprite);
   });
-  
-  function makeTextSprite(text, scale=1){
-    const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d');
-    canvas.width = 512; canvas.height = 128;
-    ctx.fillStyle = '#00000000'; ctx.fillRect(0,0,512,128);
-    ctx.font = `bold ${64}px 'Courier New', monospace`;
-    ctx.fillStyle = '#0a0a0a';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    const lines = text.split('\n');
-    lines.forEach((line,i)=>{
-      ctx.fillText(line, 256, 64 + (i - (lines.length-1)/2)*40);
-    });
-    const texture = new THREE.CanvasTexture(canvas);
-    const mat = new THREE.SpriteMaterial({map:texture, transparent:true, depthTest:false});
-    const sprite = new THREE.Sprite(mat);
-    sprite.scale.set(4, 1, 1);
-    return sprite;
-  };
 }
 
 function createIoTScene(scene){
@@ -1134,7 +1119,7 @@ function createPentestScene(scene){
     arrow.position.set((i-0.5)*3.5, -1.8, 0);
     arrow.rotation.z = -Math.PI/2;
     scene.add(arrow);
-  });
+  }
 }
 
 function createRaftScene(scene){
@@ -1275,12 +1260,20 @@ function renderDemos(){
         <p style="color:var(--muted);font-size:0.9rem;margin-bottom:var(--space-3);">${p.demoDesc}</p>
         <div class="demo-viz" id="demo-viz-${p.slug}"></div>
         <div class="demo-controls">
-          <button class="btn btn-primary btn-sm" onclick="runDemo(${p.id})">Run Demo</button>
-          <a href="#demo-${p.slug}" class="btn btn-secondary btn-sm">Full Page</a>
+          <button class="btn btn-primary btn-sm" onclick="runDemo(${p.id})">Open Full Demo</button>
         </div>
       </div>
     </article>
   `).join('');
+  
+  // Initialize ALL visualizations immediately
+  projects.forEach(p => {
+    const container = document.getElementById(`demo-viz-${p.slug}`);
+    if(container) {
+      // Small delay to ensure DOM is ready
+      setTimeout(() => initProjectViz(`demo-${p.slug}`, container), 100);
+    }
+  });
 }
 
 // ── Modal ──
@@ -1298,7 +1291,7 @@ function showProjectDemo(id){
       </div>
       <div class="modal-body">
         <p>${p.desc}</p>
-        <div class="viz-container" id="modal-viz-${p.slug}" style="height:300px;"></div>
+        <div class="viz-container" id="modal-viz-${p.slug}" style="height:350px;"></div>
         <div style="margin-top:24px;">
           <button class="btn btn-primary" onclick="runDemo(${p.id})">Run Live Demo</button>
         </div>
@@ -1306,7 +1299,7 @@ function showProjectDemo(id){
     </div>
   `;
   document.body.appendChild(modal);
-  initProjectViz(`demo-${p.slug}`, document.getElementById(`modal-viz-${p.slug}`));
+  setTimeout(() => initProjectViz(`demo-${p.slug}`, document.getElementById(`modal-viz-${p.slug}`)), 100);
   modal.addEventListener('click',(e)=>{if(e.target===modal) modal.remove()});
 }
 
@@ -1314,7 +1307,6 @@ function runDemo(id){
   const p = projects.find(p=>p.id===id);
   if(!p) return;
   showProjectDemo(id);
-  setTimeout(()=>initProjectViz(`demo-${p.slug}`, document.getElementById(`modal-viz-${p.slug}`)), 50);
 }
 
 // ── Initialize ──
