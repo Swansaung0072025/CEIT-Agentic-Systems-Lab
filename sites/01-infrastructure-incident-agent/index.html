@@ -5,12 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Project 01 — Autonomous Infrastructure & Incident Response | CEIT Lab</title>
 <style>
-/* ── Design Tokens ── */
-:root{--bg:#ffffff;--surface:#f7f7f7;--text:#0a0a0a;--muted:#666666;--accent:#000000;--accent-rgb:0,0,0;--success:#22c55e;--success-rgb:34,197,94;--warning:#f59e0b;--danger:#ef4444;--info:#3b82f6;--border:#0a0a0a;--radius:0;--space-1:4px;--space-2:8px;--space-3:16px;--space-4:32px;--space-5:64px;--font-display:'Helvetica Neue',Helvetica,Arial,sans-serif;--font-mono:'Courier New',Courier,monospace;--transition:all 0.2s ease}
+:root{--bg:#ffffff;--surface:#f7f7f7;--text:#0a0a0a;--muted:#666666;--accent:#000000;--success:#22c55e;--warning:#f59e0b;--danger:#ef4444;--info:#3b82f6;--border:#0a0a0a;--space-1:4px;--space-2:8px;--space-3:16px;--space-4:32px;--space-5:64px;--font-display:'Helvetica Neue',Helvetica,Arial,sans-serif;--font-mono:'Courier New',Courier,monospace;--transition:all 0.2s ease}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
 body{font-family:var(--font-display);background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:var(--text);text-decoration:none}a:hover{color:var(--muted)}
-.container{max-width:800px;margin:0 auto;padding:0 var(--space-3)}
+.container{max-width:1000px;margin:0 auto;padding:0 var(--space-3)}
 header{padding:var(--space-5) 0 var(--space-4);border-bottom:1px solid var(--border)}
 .nav{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500;letter-spacing:0.02em}.nav a{font-weight:400}.nav a:hover{color:var(--text)}
 .hero{padding:var(--space-5) 0 var(--space-6)}
@@ -18,24 +17,23 @@ header{padding:var(--space-5) 0 var(--space-4);border-bottom:1px solid var(--bor
 h1{font-size:56px;font-weight:800;line-height:1.1;letter-spacing:-0.02em;margin-bottom:var(--space-3)}
 .hero-sub{font-size:18px;color:var(--muted);max-width:480px;margin-bottom:var(--space-5);line-height:1.6}
 .cta-group{display:flex;gap:var(--space-2);flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:var(--space-1);padding:var(--space-2) var(--space-4);font-size:13px;font-weight:600;letter-spacing:0.05em;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;transition:var(--transition)}.btn:hover{background:var(--surface)}.btn-primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}.btn-primary:hover{background:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:var(--space-1);padding:var(--space-2) var(--space-4);font-size:13px;font-weight:600;letter-spacing:0.05em;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;transition:all 0.2s}.btn:hover{background:var(--surface)}.btn-primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}.btn-primary:hover{background:var(--text)}
 section{padding:var(--space-6) 0;border-bottom:1px solid #eee}section:last-child{border-bottom:none}
 .section-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:var(--space-5)}.section-head h2{font-size:24px;font-weight:800;letter-spacing:-0.02em}.section-head a{font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase}
 .demo-box{background:var(--surface);border:1px solid #eee;padding:var(--space-5)}
 .demo-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-4)}.demo-header h3{font-size:18px;font-weight:800;margin:0}
 .demo-form{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-3)}
-.demo-form input,.demo-form select{padding:var(--space-2) var(--space-3);font-size:13px;font-family:var(--font-mono);border:1px solid var(--border);background:var(--bg);color:var(--text);flex:1;min-width:160px}.demo-form input:focus,.demo-form select:focus{outline:none;border-color:var(--accent)}
-.viz-container{background:var(--bg);border:1px solid #eee;padding:var(--space-4);margin-top:var(--space-4)}
+.demo-form select{padding:var(--space-2) var(--space-3);font-size:13px;font-family:var(--font-mono);border:1px solid var(--border);background:var(--bg);color:var(--text);flex:1;min-width:160px}.demo-form select:focus{outline:none;border-color:var(--accent)}
+.viz-container{background:var(--bg);border:1px solid #eee;padding:var(--space-4);margin-top:var(--space-4);border-radius:0}
 .viz-title{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:var(--space-3)}
 .metric-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--space-3);margin-top:var(--space-3)}
 .metric-card{background:var(--bg);border:1px solid #eee;padding:var(--space-3);text-align:center}.metric-value{font-size:28px;font-weight:800;line-height:1}.metric-label{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-top:var(--space-1)}
 .timeline-viz{position:relative;padding-left:var(--space-4);margin-top:var(--space-3)}.timeline-viz::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:#eee}.timeline-item{position:relative;padding-bottom:var(--space-4)}.timeline-item:last-child{padding-bottom:0}.timeline-dot{position:absolute;left:-12px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}.timeline-time{font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-bottom:2px}.timeline-event{font-size:13px;color:var(--text)}
 .bar-chart{display:flex;flex-direction:column;gap:var(--space-2);margin-top:var(--space-3)}.bar-row{display:flex;align-items:center;gap:var(--space-3)}.bar-label{width:120px;font-size:12px;color:var(--text)}.bar-track{flex:1;height:16px;background:#eee;position:relative;overflow:hidden}.bar-fill{height:100%;background:var(--accent);transition:width 0.6s ease}.bar-value{width:50px;font-family:var(--font-mono);font-size:11px;color:var(--muted);text-align:right}
-.topology{display:flex;justify-content:center;align-items:center;gap:var(--space-4);flex-wrap:wrap;padding:var(--space-4)}.node{display:flex;flex-direction:column;align-items:center;gap:var(--space-1)}.node-circle{width:60px;height:60px;border-radius:50%;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;font-weight:800;position:relative}.node.leader .node-circle{background:var(--accent);color:var(--bg)}.node.follower .node-circle{background:var(--bg);color:var(--accent)}.node-label{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted)}.connection{width:40px;height:2px;background:#eee;position:relative}.connection.active{background:linear-gradient(90deg,var(--success),var(--info))}
-.sparkline{height:60px;width:100%;margin-top:var(--space-3)}
-.status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--space-3);margin-top:var(--space-3)}.status-item{background:var(--bg);border:1px solid #eee;padding:var(--space-3)}.status-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-2)}.status-name{font-size:12px;font-weight:600}.status-dot{width:8px;height:8px;border-radius:50%}.status-dot.ok{background:var(--success)}.status-dot.warn{background:var(--warning)}.status-dot.critical{background:var(--danger)}.status-value{font-family:var(--font-mono);font-size:20px;font-weight:800}
+.topology{display:flex;justify-content:center;align-items:center;gap:var(--space-4);flex-wrap:wrap;padding:var(--space-4)}.node{display:flex;flex-direction:column;align-items:center;gap:var(--space-1)}.node-circle{width:60px;height:60px;border-radius:50%;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;font-weight:800;position:relative}.node.leader .node-circle{background:var(--accent);color:var(--bg)}.node.follower .node-circle{background:var(--bg);color:var(--accent)}.node-label{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted)}.connection{width:40px;height:2px;background:#eee;position:relative}.connection.active{background:linear-gradient(90deg,#22c55e,#3b82f6)}
+.status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--space-3);margin-top:var(--space-3)}.status-item{background:var(--bg);border:1px solid #eee;padding:var(--space-3)}.status-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-2)}.status-name{font-size:12px;font-weight:600}.status-dot{width:8px;height:8px;border-radius:50%}.status-dot.ok{background:#22c55e}.status-dot.warn{background:#f59e0b}.status-dot.critical{background:#ef4444}.status-value{font-family:var(--font-mono);font-size:20px;font-weight:800}
 footer{padding:var(--space-5) 0;font-size:11px;color:var(--muted);border-top:1px solid #eee;font-family:var(--font-mono);letter-spacing:0.1em;text-transform:uppercase}
-@media(max-width:480px){h1{font-size:40px}.container{padding:0 var(--space-2)}.hero-sub{font-size:16px}.bar-label{width:80px}}
+@media(max-width:480px){h1{font-size:40px}.container{padding:0 var(--space-2)}.hero-sub{font-size:16px}}
 </style>
 </head>
 <body>
@@ -43,9 +41,7 @@ footer{padding:var(--space-5) 0;font-size:11px;color:var(--muted);border-top:1px
   <header>
     <nav class="nav">
       <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev" style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em;">CEIT Lab</a>
-      <div style="display:flex; gap: var(--space-3);">
-        <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Portfolio</a>
-      </div>
+      <div style="display:flex; gap: var(--space-3);"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Portfolio</a></div>
     </nav>
   </header>
 
@@ -60,15 +56,13 @@ footer{padding:var(--space-5) 0;font-size:11px;color:var(--muted);border-top:1px
   </section>
 
   <section id="demo">
-    <div class="section-head">
-      <h2>Live Incident Response Demo</h2>
-    </div>
+    <div class="section-head"><h2>Live Incident Response Demo</h2></div>
     <div class="demo-box">
       <div class="demo-header">
         <h3>Inject Outage & Run Pipeline</h3>
-        <span class="badge" style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS — 6/6 Tests</span>
+        <span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS — 6/6 Tests</span>
       </div>
-      <p style="color:var(--muted);font-size:14px;margin-bottom:var(--space-3);">Simulate a service outage and watch the 5-agent pipeline respond in real time. Remediation is read-only; never auto-applied.</p>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:var(--space-3);">Simulate a service outage and watch the 5-agent pipeline respond in real time with 3D agent topology and animated timeline.</p>
       <form id="runForm" class="demo-form">
         <select id="faultType">
           <option value="latency">Latency Spike (4.2× baseline)</option>
@@ -77,24 +71,26 @@ footer{padding:var(--space-5) 0;font-size:11px;color:var(--muted);border-top:1px
         </select>
         <button type="submit" class="btn btn-primary">Inject Fault & Run Pipeline</button>
       </form>
-      
+
       <div class="viz-container" id="vizOutput" style="display:none;">
-        <div class="viz-title">Pipeline Execution</div>
-        <div class="timeline-viz" id="timelineViz"></div>
-        
+        <!-- 3D Agent Topology -->
+        <div class="viz-title">3D Agent Topology — Real-time Pipeline</div>
+        <div style="height:400px;position:relative;">
+          <canvas id="topology3d" style="width:100%;height:100%;"></canvas>
+        </div>
+
+        <!-- 2D Animated Timeline -->
+        <div class="viz-title" style="margin-top:var(--space-4);">Pipeline Execution Timeline</div>
+        <div style="height:160px;">
+          <canvas id="timeline2d" style="width:100%;height:100%;"></canvas>
+        </div>
+
+        <!-- Metrics -->
         <div class="metric-row" style="margin-top:var(--space-4);">
-          <div class="metric-card">
-            <div class="metric-value" id="mTriage">—</div>
-            <div class="metric-label">Triage Time</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value" id="mRca">—</div>
-            <div class="metric-label">RCA Confidence</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value" id="mRemed">—</div>
-            <div class="metric-label">Remediation</div>
-          </div>
+          <div class="metric-card"><div class="metric-value" id="mTriage">—</div><div class="metric-label">Triage Time</div></div>
+          <div class="metric-card"><div class="metric-value" id="mDiag">—</div><div class="metric-label">Diagnostics</div></div>
+          <div class="metric-card"><div class="metric-value" id="mRca">—</div><div class="metric-label">RCA Confidence</div></div>
+          <div class="metric-card"><div class="metric-value" id="mRemed">—</div><div class="metric-label">Remediation</div></div>
         </div>
       </div>
     </div>
@@ -147,66 +143,219 @@ footer{padding:var(--space-5) 0;font-size:11px;color:var(--muted);border-top:1px
   <div style="margin-top:var(--space-6);padding:var(--space-4);background:var(--surface);border:1px solid #eee;font-size:13px;color:var(--muted);"><strong style="color:var(--text);">Simulation Disclosure:</strong> Prometheus metrics, service state, and incident data are generated by a deterministic Python simulator running client-side. No real infrastructure is accessed. Remediation proposals are Git patches — never applied to production.</div>
   <footer>CEIT Agentic Systems Laboratory — Project 01 · <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Back to Portfolio</a></footer>
 </div>
-<script>
-// Pipeline phases with timing
-const phases = [
-  {id:'triage', name:'Triage Agent', desc:'Scraping metrics, detecting anomaly', duration:800},
-  {id:'diagnostics', name:'Diagnostics Agent', desc:'Read-only health checks', duration:600},
-  {id:'rca', name:'Root-Cause Agent', desc:'Correlating logs, metrics, git history', duration:700},
-  {id:'remediation', name:'Remediation Agent', desc:'Generating read-only patch', duration:500},
-  {id:'reporting', name:'Reporting Agent', desc:'Writing postmortem', duration:400}
-];
 
+<script src="../shared/libs/viz.js"></script>
+<script>
+// 3D Agent Topology using Three.js
+let threeScene = null;
+function initTopology3D() {
+  const canvas = document.getElementById('topology3d');
+  if(!canvas) return;
+  
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setSize(canvas.offsetWidth, canvas.offsetHeight);
+  renderer.setPixelRatio(window.devicePixelRatio||1);
+  renderer.setClearColor(0xffffff, 0);
+  renderer.shadowMap.enabled = true;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, canvas.offsetWidth/canvas.offsetHeight, 0.1, 1000);
+  camera.position.set(0, 5, 10);
+  camera.lookAt(0, 0, 0);
+
+  // Lights
+  scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+  const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
+  dirLight.position.set(5, 10, 7); dirLight.castShadow = true; scene.add(dirLight);
+
+  // Ground
+  const groundGeo = new THREE.BoxGeometry(20, 0.1, 20);
+  const groundMat = new THREE.MeshStandardMaterial({color:0xf1f5f9, roughness:0.8});
+  const ground = new THREE.Mesh(groundGeo, groundMat);
+  ground.position.y = -0.5; ground.receiveShadow = true;
+  scene.add(ground);
+
+  // Agent nodes
+  const agents = [
+    {name:'Triage', pos:[-4,1,-2], color:0x3b82f6, desc:'Metrics Scraping'},
+    {name:'Diagnostics', pos:[0,1,-2], color:0x22c55e, desc:'Health Checks'},
+    {name:'Root-Cause', pos:[4,1,-2], color:0xf59e0b, desc:'Log Correlation'},
+    {name:'Remediation', pos:[0,1,2], color:0xef4444, desc:'Patch Generation'},
+    {name:'Reporting', pos:[0,1,-5], color:0x22c55e, desc:'Postmortem'}
+  ];
+
+  const agentMeshes = [];
+  agents.forEach(a=>{
+    const geo = new THREE.SphereGeometry(0.6, 32, 32);
+    const mat = new THREE.MeshStandardMaterial({color:a.color, roughness:0.3, metalness:0.2});
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(...a.pos);
+    mesh.castShadow = true;
+    mesh.userData = {name:a.name, desc:a.desc, baseY:a.pos[1]};
+    scene.add(mesh);
+    agentMeshes.push(mesh);
+
+    // Label
+    const labelDiv = document.createElement('div');
+    labelDiv.style.cssText = 'position:absolute;pointer-events:none;font:11px monospace;color:#0a0a0a;background:rgba(255,255,255,0.9);padding:2px 6px;border-radius:4px;border:1px solid #e2e8f0;white-space:nowrap;';
+    labelDiv.textContent = a.name;
+    document.body.appendChild(labelDiv);
+    mesh.userData.labelDiv = labelDiv;
+  });
+
+  // Arrows between agents
+  const arrowPositions = [
+    {from:[-4,1,-2], to:[0,1,-2]}, {from:[0,1,-2], to:[4,1,-2]},
+    {from:[4,1,-2], to:[0,1,2]}, {from:[0,1,2], to:[0,1,-5]}
+  ];
+  arrowPositions.forEach(p=>{
+    const dir = new THREE.Vector3().subVectors(new THREE.Vector3(...p.to), new THREE.Vector3(...p.from));
+    const len = dir.length();
+    const arrowGeo = new THREE.CylinderGeometry(0.08, 0.08, len-1.2, 8);
+    const arrowMat = new THREE.MeshStandardMaterial({color:0x64748b, roughness:0.5});
+    const arrow = new THREE.Mesh(arrowGeo, arrowMat);
+    const mid = new THREE.Vector3().addVectors(new THREE.Vector3(...p.from), new THREE.Vector3(...p.to)).multiplyScalar(0.5);
+    arrow.position.copy(mid);
+    arrow.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), dir.clone().normalize());
+    arrow.position.y += 0.1;
+    scene.add(arrow);
+  });
+
+  // Animation
+  let animating = true;
+  let phase = 0;
+  function animate(){
+    if(!animating) return;
+    
+    // Float agents
+    agentMeshes.forEach((m,i)=>{
+      const t = Date.now() * 0.001 + i;
+      m.position.y = m.userData.baseY + Math.sin(t*1.5) * 0.1;
+    });
+
+    // Update labels
+    agentMeshes.forEach(m=>{
+      if(m.userData.labelDiv){
+        const pos = m.position.clone().project(camera);
+        const x = (pos.x * 0.5 + 0.5) * window.innerWidth;
+        const y = (-pos.y * 0.5 + 0.5) * window.innerHeight;
+        m.userData.labelDiv.style.left = x + 'px';
+        m.userData.labelDiv.style.top = y + 'px';
+        m.userData.labelDiv.style.transform = 'translate(-50%, -120%)';
+      }
+    });
+
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  window.addEventListener('resize',()=>{
+    renderer.setSize(canvas.offsetWidth, canvas.offsetHeight);
+    camera.aspect = canvas.offsetWidth/canvas.offsetHeight;
+    camera.updateProjectionMatrix();
+  });
+
+  // Cleanup on unload
+  window.addEventListener('beforeunload',()=>{
+    document.querySelectorAll('[data-viz-label]').forEach(el=>el.remove());
+  });
+}
+
+// 2D Timeline Animation
+function initTimeline2D() {
+  const canvas = document.getElementById('timeline2d');
+  if(!canvas) return;
+  
+  const phases = [
+    {name:'Triage', desc:'Scraping metrics, detecting anomaly', duration:800},
+    {name:'Diagnostics', desc:'Read-only health checks', duration:600},
+    {name:'Root-Cause', desc:'Correlating logs, metrics, git history', duration:700},
+    {name:'Remediation', desc:'Generating read-only patch', duration:500},
+    {name:'Reporting', desc:'Writing postmortem', duration:400}
+  ];
+  
+  const timeline = new CEITViz.Timeline(document.getElementById('timeline2d'), phases);
+  return timeline;
+}
+
+// Main demo controller
 document.getElementById('runForm').onsubmit = async (e) => {
   e.preventDefault();
   const btn = e.target.querySelector('button[type="submit"]');
   btn.disabled = true; btn.textContent = 'Running pipeline...';
   
   const viz = document.getElementById('vizOutput');
-  const timeline = document.getElementById('timelineViz');
-  timeline.innerHTML = '';
   viz.style.display = 'block';
   
-  // Reset metrics
-  document.getElementById('mTriage').textContent = '—';
-  document.getElementById('mRca').textContent = '—';
-  document.getElementById('mRemed').textContent = '—';
+  // Initialize 3D if not done
+  if(!window.threeScene) initTopology3D();
+  
+  // Initialize 2D timeline
+  if(!window.timeline2d) window.timeline2d = initTimeline2D();
+  
+  // Run pipeline animation
+  const phases = [
+    {id:'triage', name:'Triage Agent', desc:'Scraping metrics, detecting anomaly', duration:800},
+    {id:'diagnostics', name:'Diagnostics Agent', desc:'Read-only health checks', duration:600},
+    {id:'rca', name:'Root-Cause Agent', desc:'Correlating logs, metrics, git history', duration:700},
+    {id:'remediation', name:'Remediation Agent', desc:'Generating read-only patch', duration:500},
+    {id:'reporting', name:'Reporting Agent', desc:'Writing postmortem', duration:400}
+  ];
   
   // Build timeline
-  phases.forEach((p, i) => {
+  const timeline = document.getElementById('timelineViz') || document.querySelector('.timeline-viz');
+  if(!timeline){
+    const container = document.querySelector('.viz-container');
+    const timelineDiv = document.createElement('div');
+    timelineDiv.className = 'timeline-viz';
+    timelineDiv.id = 'timelineViz';
+    container.appendChild(timelineDiv);
+  }
+  const timelineEl = document.getElementById('timelineViz');
+  timelineEl.innerHTML = '';
+  phases.forEach((p,i)=>{
     const item = document.createElement('div');
     item.className = 'timeline-item';
     item.id = `tl-${p.id}`;
-    item.innerHTML = `
-      <div class="timeline-dot" style="background:#eee;"></div>
-      <div class="timeline-time" id="time-${p.id}">Waiting...</div>
-      <div class="timeline-event">${p.name}: <span class="desc">${p.desc}</span></div>
-    `;
-    timeline.appendChild(item);
+    item.innerHTML = `<div class="timeline-dot" style="background:#eee;"></div><div class="timeline-time" id="time-${p.id}">Waiting...</div><div class="timeline-event">${p.name}: <span class="desc">${p.desc}</span></div>`;
+    timelineEl.appendChild(item);
   });
   
-  // Run phases sequentially
-  for (const p of phases) {
+  // Run phases
+  document.getElementById('mTriage').textContent = '—';
+  document.getElementById('mDiag').textContent = '—';
+  document.getElementById('mRca').textContent = '—';
+  document.getElementById('mRemed').textContent = '—';
+  
+  for(const p of phases){
     const dot = document.querySelector(`#tl-${p.id} .timeline-dot`);
     const timeEl = document.getElementById(`time-${p.id}`);
     
     dot.style.background = 'var(--accent)';
     dot.style.boxShadow = '0 0 10px var(--accent)';
     
-    await new Promise(r => setTimeout(r, p.duration));
+    await new Promise(r=>setTimeout(r, p.duration));
     
     dot.style.background = 'var(--success)';
     dot.style.boxShadow = '0 0 10px var(--success)';
     timeEl.textContent = `+${p.duration}ms`;
     timeEl.style.color = 'var(--success)';
     
-    if (p.id === 'triage') document.getElementById('mTriage').textContent = `${p.duration}ms`;
-    if (p.id === 'rca') document.getElementById('mRca').textContent = 'High (94%)';
-    if (p.id === 'remediation') document.getElementById('mRemed').textContent = 'Rollback (dry-run)';
+    if(p.id==='triage') document.getElementById('mTriage').textContent = `${p.duration}ms`;
+    if(p.id==='diagnostics') document.getElementById('mDiag').textContent = `${p.duration}ms`;
+    if(p.id==='rca') document.getElementById('mRca').textContent = 'High (94%)';
+    if(p.id==='remediation') document.getElementById('mRemed').textContent = 'Rollback (dry-run)';
   }
   
   btn.disabled = false; btn.textContent = 'Inject Fault & Run Pipeline';
 };
+
+// Initialize 3D on page load
+document.addEventListener('DOMContentLoaded', () => {
+  // Wait a bit for canvas to be ready
+  setTimeout(initTopology3D, 100);
+});
 </script>
 </body>
 </html>

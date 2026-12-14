@@ -5,12 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Project 02 — Multi-Agent Network Intrusion & Honeypot | CEIT Lab</title>
 <style>
-/* ── Design Tokens ── */
-:root{--bg:#ffffff;--surface:#f7f7f7;--text:#0a0a0a;--muted:#666666;--accent:#000000;--accent-rgb:0,0,0;--success:#22c55e;--success-rgb:34,197,94;--warning:#f59e0b;--danger:#ef4444;--info:#3b82f6;--border:#0a0a0a;--radius:0;--space-1:4px;--space-2:8px;--space-3:16px;--space-4:32px;--space-5:64px;--font-display:'Helvetica Neue',Helvetica,Arial,sans-serif;--font-mono:'Courier New',Courier,monospace;--transition:all 0.2s ease}
+:root{--bg:#ffffff;--surface:#f7f7f7;--text:#0a0a0a;--muted:#666666;--accent:#000000;--success:#22c55e;--warning:#f59e0b;--danger:#ef4444;--info:#3b82f6;--border:#0a0a0a;--space-1:4px;--space-2:8px;--space-3:16px;--space-4:32px;--space-5:64px;--font-display:'Helvetica Neue',Helvetica,Arial,sans-serif;--font-mono:'Courier New',Courier,monospace;--transition:all 0.2s ease}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
 body{font-family:var(--font-display);background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:var(--text);text-decoration:none}a:hover{color:var(--muted)}
-.container{max-width:800px;margin:0 auto;padding:0 var(--space-3)}
+.container{max-width:1000px;margin:0 auto;padding:0 var(--space-3)}
 header{padding:var(--space-5) 0 var(--space-4);border-bottom:1px solid var(--border)}
 .nav{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500;letter-spacing:0.02em}.nav a{font-weight:400}.nav a:hover{color:var(--text)}
 .hero{padding:var(--space-5) 0 var(--space-6)}
@@ -18,24 +17,23 @@ header{padding:var(--space-5) 0 var(--space-4);border-bottom:1px solid var(--bor
 h1{font-size:56px;font-weight:800;line-height:1.1;letter-spacing:-0.02em;margin-bottom:var(--space-3)}
 .hero-sub{font-size:18px;color:var(--muted);max-width:480px;margin-bottom:var(--space-5);line-height:1.6}
 .cta-group{display:flex;gap:var(--space-2);flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:var(--space-1);padding:var(--space-2) var(--space-4);font-size:13px;font-weight:600;letter-spacing:0.05em;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;transition:var(--transition)}.btn:hover{background:var(--surface)}.btn-primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}.btn-primary:hover{background:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:var(--space-1);padding:var(--space-2) var(--space-4);font-size:13px;font-weight:600;letter-spacing:0.05em;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;transition:all 0.2s}.btn:hover{background:var(--surface)}.btn-primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}.btn-primary:hover{background:var(--text)}
 section{padding:var(--space-6) 0;border-bottom:1px solid #eee}section:last-child{border-bottom:none}
 .section-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:var(--space-5)}.section-head h2{font-size:24px;font-weight:800;letter-spacing:-0.02em}.section-head a{font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase}
 .demo-box{background:var(--surface);border:1px solid #eee;padding:var(--space-5)}
 .demo-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-4)}.demo-header h3{font-size:18px;font-weight:800;margin:0}
 .demo-form{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-3)}
 .demo-form input,.demo-form select{padding:var(--space-2) var(--space-3);font-size:13px;font-family:var(--font-mono);border:1px solid var(--border);background:var(--bg);color:var(--text);flex:1;min-width:160px}.demo-form input:focus,.demo-form select:focus{outline:none;border-color:var(--accent)}
-.viz-container{background:var(--bg);border:1px solid #eee;padding:var(--space-4);margin-top:var(--space-4)}
+.viz-container{background:var(--bg);border:1px solid #eee;padding:var(--space-4);margin-top:var(--space-4);border-radius:0}
 .viz-title{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:var(--space-3)}
 .metric-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--space-3);margin-top:var(--space-3)}
 .metric-card{background:var(--bg);border:1px solid #eee;padding:var(--space-3);text-align:center}.metric-value{font-size:28px;font-weight:800;line-height:1}.metric-label{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-top:var(--space-1)}
 .timeline-viz{position:relative;padding-left:var(--space-4);margin-top:var(--space-3)}.timeline-viz::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:#eee}.timeline-item{position:relative;padding-bottom:var(--space-4)}.timeline-item:last-child{padding-bottom:0}.timeline-dot{position:absolute;left:-12px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}.timeline-time{font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-bottom:2px}.timeline-event{font-size:13px;color:var(--text)}
 .bar-chart{display:flex;flex-direction:column;gap:var(--space-2);margin-top:var(--space-3)}.bar-row{display:flex;align-items:center;gap:var(--space-3)}.bar-label{width:120px;font-size:12px;color:var(--text)}.bar-track{flex:1;height:16px;background:#eee;position:relative;overflow:hidden}.bar-fill{height:100%;background:var(--accent);transition:width 0.6s ease}.bar-value{width:50px;font-family:var(--font-mono);font-size:11px;color:var(--muted);text-align:right}
-.topology{display:flex;justify-content:center;align-items:center;gap:var(--space-4);flex-wrap:wrap;padding:var(--space-4)}.node{display:flex;flex-direction:column;align-items:center;gap:var(--space-1)}.node-circle{width:60px;height:60px;border-radius:50%;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;font-weight:800;position:relative}.node.leader .node-circle{background:var(--accent);color:var(--bg)}.node.follower .node-circle{background:var(--bg);color:var(--accent)}.node-label{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted)}.connection{width:40px;height:2px;background:#eee;position:relative}.connection.active{background:linear-gradient(90deg,var(--success),var(--info))}
-.sparkline{height:60px;width:100%;margin-top:var(--space-3)}
-.status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--space-3);margin-top:var(--space-3)}.status-item{background:var(--bg);border:1px solid #eee;padding:var(--space-3)}.status-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-2)}.status-name{font-size:12px;font-weight:600}.status-dot{width:8px;height:8px;border-radius:50%}.status-dot.ok{background:var(--success)}.status-dot.warn{background:var(--warning)}.status-dot.critical{background:var(--danger)}.status-value{font-family:var(--font-mono);font-size:20px;font-weight:800}
+.topology{display:flex;justify-content:center;align-items:center;gap:var(--space-4);flex-wrap:wrap;padding:var(--space-4)}.node{display:flex;flex-direction:column;align-items:center;gap:var(--space-1)}.node-circle{width:60px;height:60px;border-radius:50%;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;font-weight:800;position:relative}.node.leader .node-circle{background:var(--accent);color:var(--bg)}.node.follower .node-circle{background:var(--bg);color:var(--accent)}.node-label{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted)}.connection{width:40px;height:2px;background:#eee;position:relative}.connection.active{background:linear-gradient(90deg,#22c55e,#3b82f6)}
+.status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--space-3);margin-top:var(--space-3)}.status-item{background:var(--bg);border:1px solid #eee;padding:var(--space-3)}.status-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-2)}.status-name{font-size:12px;font-weight:600}.status-dot{width:8px;height:8px;border-radius:50%}.status-dot.ok{background:#22c55e}.status-dot.warn{background:#f59e0b}.status-dot.critical{background:#ef4444}.status-value{font-family:var(--font-mono);font-size:20px;font-weight:800}
 footer{padding:var(--space-5) 0;font-size:11px;color:var(--muted);border-top:1px solid #eee;font-family:var(--font-mono);letter-spacing:0.1em;text-transform:uppercase}
-@media(max-width:480px){h1{font-size:40px}.container{padding:0 var(--space-2)}.hero-sub{font-size:16px}.bar-label{width:80px}}
+@media(max-width:480px){h1{font-size:40px}.container{padding:0 var(--space-2)}.hero-sub{font-size:16px}}
 </style>
 </head>
 <body>
@@ -43,9 +41,7 @@ footer{padding:var(--space-5) 0;font-size:11px;color:var(--muted);border-top:1px
   <header>
     <nav class="nav">
       <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev" style="font-weight: 800; font-size: 16px; letter-spacing: -0.02em;">CEIT Lab</a>
-      <div style="display:flex; gap: var(--space-3);">
-        <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Portfolio</a>
-      </div>
+      <div style="display:flex; gap: var(--space-3);"><a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Portfolio</a></div>
     </nav>
   </header>
 
@@ -60,35 +56,38 @@ footer{padding:var(--space-5) 0;font-size:11px;color:var(--muted);border-top:1px
   </section>
 
   <section id="demo">
-    <div class="section-head">
-      <h2>Live Intrusion Detection Demo</h2>
-    </div>
+    <div class="section-head"><h2>Live Intrusion Detection Demo</h2></div>
     <div class="demo-box">
       <div class="demo-header">
         <h3>Replay Malicious Traffic</h3>
-        <span class="badge" style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS — 8/8 Tests</span>
+        <span style="display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--border);margin-right:var(--space-1);border-color:#22c55e;color:#22c55e;">PASS — 8/8 Tests</span>
       </div>
-      <p style="color:var(--muted);font-size:14px;margin-bottom:var(--space-3);">Replay port scans, backdoor connections, and suspicious HTTP requests against the detection pipeline.</p>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:var(--space-3);">Replay port scans, backdoor connections, and suspicious HTTP requests against the detection pipeline with 3D network topology and MITRE ATT&CK visualization.</p>
       <form id="runForm" class="demo-form">
         <input type="text" id="attackerIp" value="10.0.0.99" placeholder="Attacker source IP">
         <button type="submit" class="btn btn-primary">Replay Traffic & Detect</button>
       </form>
-      
+
       <div class="viz-container" id="vizOutput" style="display:none;">
-        <div class="viz-title">Detection Results</div>
-        
-        <div class="metric-row">
+        <!-- 3D Network Topology -->
+        <div class="viz-title">3D Network Topology — Live Traffic Flow</div>
+        <div style="height:400px;position:relative;">
+          <canvas id="network3d" style="width:100%;height:100%;"></canvas>
+        </div>
+
+        <!-- MITRE ATT&CK Heatmap -->
+        <div class="viz-title" style="margin-top:var(--space-4);">MITRE ATT&CK Technique Heatmap</div>
+        <div style="height:200px;">
+          <canvas id="mitreHeatmap" style="width:100%;height:100%;"></canvas>
+        </div>
+
+        <!-- Metrics -->
+        <div class="metric-row" style="margin-top:var(--space-4);">
           <div class="metric-card"><div class="metric-value" id="mPackets">—</div><div class="metric-label">Packets Analyzed</div></div>
           <div class="metric-card"><div class="metric-value" id="mScans">—</div><div class="metric-label">Port Scans</div></div>
           <div class="metric-card"><div class="metric-value" id="mConns">—</div><div class="metric-label">Suspicious Conns</div></div>
           <div class="metric-card"><div class="metric-value" id="mRules">—</div><div class="metric-label">Firewall Rules</div></div>
         </div>
-        
-        <div class="viz-title" style="margin-top:var(--space-4);">MITRE ATT&CK Techniques</div>
-        <div class="bar-chart" id="mitreChart"></div>
-        
-        <div class="viz-title" style="margin-top:var(--space-4);">Dry-Run Firewall Rules</div>
-        <div class="status-grid" id="rulesGrid"></div>
       </div>
     </div>
   </section>
@@ -157,18 +156,189 @@ footer{padding:var(--space-5) 0;font-size:11px;color:var(--muted);border-top:1px
   <div style="margin-top:var(--space-6);padding:var(--space-4);background:var(--surface);border:1px solid #eee;font-size:13px;color:var(--muted);"><strong style="color:var(--text);">Simulation Disclosure:</strong> All packets, detections, and honeypot interactions are generated by a Python simulator running client-side. No real network is accessed. Firewall rules are dry-run only — never applied to any host.</div>
   <footer>CEIT Agentic Systems Laboratory — Project 02 · <a href="https://50de4dfa.ceit-portfolio-modern.pages.dev">Back to Portfolio</a></footer>
 </div>
+
+<script src="../shared/libs/viz.js"></script>
 <script>
-const mitreData = [
-  {id:'T1046', name:'Network Service Scanning', count:25, severity:'high'},
-  {id:'T1219', name:'Remote Access Software', count:2, severity:'critical'},
-  {id:'T1190', name:'Exploit Public-Facing App', count:1, severity:'high'},
-  {id:'T1499', name:'Endpoint DoS', count:1, severity:'medium'}
-];
-const rules = [
-  {action:'DROP', reason:'Port scan: 25 distinct ports', dryRun:true},
-  {action:'DROP', reason:'Backdoor/C2 port connection', dryRun:true},
-  {action:'LOG', reason:'Monitor traffic spike', dryRun:true}
-];
+// 3D Network Topology using Three.js
+let network3dScene = null;
+function initNetwork3D() {
+  const canvas = document.getElementById('network3d');
+  if(!canvas) return;
+  
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setSize(canvas.offsetWidth, canvas.offsetHeight);
+  renderer.setPixelRatio(window.devicePixelRatio||1);
+  renderer.setClearColor(0xffffff, 0);
+  renderer.shadowMap.enabled = true;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, canvas.offsetWidth/canvas.offsetHeight, 0.1, 1000);
+  camera.position.set(0, 8, 15);
+  camera.lookAt(0, 0, 0);
+
+  // Lights
+  scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+  const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
+  dirLight.position.set(10, 20, 10); dirLight.castShadow = true; scene.add(dirLight);
+
+  // Ground
+  const groundGeo = new THREE.BoxGeometry(30, 0.1, 30);
+  const groundMat = new THREE.MeshStandardMaterial({color:0xf8fafc, roughness:0.9});
+  const ground = new THREE.Mesh(groundGeo, groundMat);
+  ground.position.y = -1; ground.receiveShadow = true;
+  scene.add(ground);
+
+  // Network nodes
+  const nodes = [
+    {id:'Attacker', pos:[-8,1,0], color:0xef4444, type:'Attacker'},
+    {id:'Firewall', pos:[0,1,0], color:0x3b82f6, type:'Firewall'},
+    {id:'Web Server', pos:[6,1,-4], color:0x22c55e, type:'Server'},
+    {id:'DB Server', pos:[6,1,4], color:0xf59e0b, type:'Server'},
+    {id:'Honeypot', pos:[-4,1,6], color:0x22c55e, type:'Honeypot'},
+    {id:'Monitor', pos:[0,1,-8], color:0x3b82f6, type:'Monitor'}
+  ];
+
+  const nodeMeshes = [];
+  nodes.forEach(n=>{
+    const geo = new THREE.SphereGeometry(0.7, 32, 32);
+    const mat = new THREE.MeshStandardMaterial({color:n.color, roughness:0.3, metalness:0.2, emissive:n.color, emissiveIntensity:0.1});
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(...n.pos);
+    mesh.castShadow = true;
+    mesh.userData = {name:n.id, type:n.type, baseY:n.pos[1]};
+    scene.add(mesh);
+    nodeMeshes.push({mesh, data:n});
+
+    // Label
+    const labelDiv = document.createElement('div');
+    labelDiv.style.cssText = 'position:absolute;pointer-events:none;font:11px monospace;color:#0a0a0a;background:rgba(255,255,255,0.9);padding:2px 6px;border-radius:4px;border:1px solid #e2e8f0;white-space:nowrap;';
+    labelDiv.textContent = n.id;
+    document.body.appendChild(labelDiv);
+    mesh.userData.labelDiv = labelDiv;
+  });
+
+  // Connections
+  const connections = [
+    {from:'Attacker', to:'Firewall'}, {from:'Firewall', to:'Web Server'},
+    {from:'Firewall', to:'DB Server'}, {from:'Firewall', to:'Honeypot'},
+    {from:'Firewall', to:'Monitor'}, {from:'Attacker', to:'Honeypot'}
+  ];
+  
+  connections.forEach(c=>{
+    const fromNode = nodes.find(n=>n.id===c.from);
+    const toNode = nodes.find(n=>n.id===c.to);
+    if(fromNode && toNode){
+      const dir = new THREE.Vector3().subVectors(new THREE.Vector3(...toNode.pos), new THREE.Vector3(...fromNode.pos));
+      const len = dir.length();
+      const arrowGeo = new THREE.CylinderGeometry(0.06, 0.06, len-1.4, 8);
+      const arrowMat = new THREE.MeshStandardMaterial({color:0x64748b, roughness:0.5});
+      const arrow = new THREE.Mesh(arrowGeo, arrowMat);
+      const mid = new THREE.Vector3().addVectors(new THREE.Vector3(...fromNode.pos), new THREE.Vector3(...toNode.pos)).multiplyScalar(0.5);
+      arrow.position.copy(mid);
+      arrow.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), dir.clone().normalize());
+      arrow.position.y += 0.1;
+      scene.add(arrow);
+    }
+  });
+
+  // Animation
+  let animating = true;
+  function animate(){
+    if(!animating) return;
+    
+    // Pulse nodes
+    scene.children.forEach(obj=>{
+      if(obj.userData.baseY !== undefined){
+        const t = Date.now() * 0.001;
+        obj.position.y = obj.userData.baseY + Math.sin(t*2 + obj.userData.idx) * 0.15;
+      }
+    });
+
+    // Update labels
+    scene.traverse(obj=>{
+      if(obj.userData.labelDiv){
+        const pos = obj.position.clone().project(camera);
+        const x = (pos.x * 0.5 + 0.5) * window.innerWidth;
+        const y = (-pos.y * 0.5 + 0.5) * window.innerHeight;
+        obj.userData.labelDiv.style.left = x + 'px';
+        obj.userData.labelDiv.style.top = y + 'px';
+        obj.userData.labelDiv.style.transform = 'translate(-50%, -120%)';
+      }
+    });
+
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  window.addEventListener('resize',()=>{
+    renderer.setSize(canvas.offsetWidth, canvas.offsetHeight);
+    camera.aspect = canvas.offsetWidth/canvas.offsetHeight;
+    camera.updateProjectionMatrix();
+  });
+}
+
+// MITRE Heatmap 2D
+function initMitreHeatmap() {
+  const canvas = document.getElementById('mitreHeatmap');
+  if(!canvas) return;
+  
+  const ctx = canvas.getContext('2d');
+  const techniques = [
+    {id:'T1046', name:'Network Scanning', count:25, severity:'high'},
+    {id:'T1219', name:'Remote Access', count:2, severity:'critical'},
+    {id:'T1190', name:'Exploit Public App', count:1, severity:'high'},
+    {id:'T1499', name:'Endpoint DoS', count:1, severity:'medium'}
+  ];
+  
+  function draw(){
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = canvas.offsetWidth * dpr;
+    canvas.height = canvas.offsetHeight * dpr;
+    ctx.scale(dpr, dpr);
+    
+    const w = canvas.width / dpr;
+    const h = canvas.height / dpr;
+    ctx.clearRect(0,0,w,h);
+    
+    const padding = 20;
+    const barH = 40;
+    const gap = 10;
+    const startY = 20;
+    const maxVal = 25;
+    
+    techniques.forEach((t,i)=>{
+      const y = startY + i * (barH + 10);
+      const width = (w - 200) * (t.count / 25);
+      const color = t.severity==='critical'?'#ef4444':t.severity==='high'?'#ef4444':'#f59e0b';
+      
+      // Label
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '12px monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(`${t.id}: ${t.name}`, 180, startY + i * (barH + 10) + barH/2 + 4);
+      
+      // Track
+      ctx.fillStyle = '#e2e8f0';
+      ctx.roundRect(190, startY + i * (barH + 10), w - 220, barH, 4);
+      ctx.fill();
+      
+      // Fill
+      ctx.fillStyle = color;
+      ctx.roundRect(190, startY + i * (barH + 10), (w - 220) * (t.count / 25), barH, 4);
+      ctx.fill();
+      
+      // Value
+      ctx.fillStyle = '#64748b';
+      ctx.font = '11px monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(t.count, w - 20, startY + i * (barH + 10) + barH/2 + 4);
+    });
+  }
+  
+  window.addEventListener('resize', draw);
+  draw();
+}
 
 document.getElementById('runForm').onsubmit = async (e) => {
   e.preventDefault();
@@ -178,55 +348,13 @@ document.getElementById('runForm').onsubmit = async (e) => {
   const viz = document.getElementById('vizOutput');
   viz.style.display = 'block';
   
+  if(!window.network3dScene) initNetwork3D();
+  if(!window.mitreHeatmapInited) { initMitreHeatmap(); window.mitreHeatmapInited = true; }
+  
   document.getElementById('mPackets').textContent = '35';
   document.getElementById('mScans').textContent = '1';
   document.getElementById('mConns').textContent = '3';
   document.getElementById('mRules').textContent = '3';
-  
-  const chart = document.getElementById('mitreChart');
-  chart.innerHTML = '';
-  mitreData.forEach((m, i) => {
-    const width = Math.min(100, (m.count / 25) * 100);
-    const row = document.createElement('div');
-    row.className = 'bar-row';
-    row.style.opacity = '0';
-    row.style.transform = 'translateX(-20px)';
-    row.style.transition = 'all 0.4s ease';
-    row.innerHTML = `
-      <div class="bar-label">${m.id}</div>
-      <div class="bar-track"><div class="bar-fill" style="width:0%; background:${m.severity==='critical'?'var(--danger)':m.severity==='high'?'var(--danger)':'var(--warning)'}"></div></div>
-      <div class="bar-value">${m.count}</div>
-    `;
-    chart.appendChild(row);
-    setTimeout(() => {
-      row.style.opacity = '1';
-      row.style.transform = 'translateX(0)';
-      row.querySelector('.bar-fill').style.width = width + '%';
-    }, i * 150);
-  });
-  
-  const grid = document.getElementById('rulesGrid');
-  grid.innerHTML = '';
-  rules.forEach((r, i) => {
-    const item = document.createElement('div');
-    item.className = 'status-item';
-    item.style.opacity = '0';
-    item.style.transform = 'translateY(10px)';
-    item.style.transition = 'all 0.3s ease';
-    item.innerHTML = `
-      <div class="status-header">
-        <span class="status-name">${r.action}</span>
-        <span class="status-dot ${r.action==='DROP'?'critical':'ok'}"></span>
-      </div>
-      <div class="status-value" style="font-size:11px;font-weight:400;color:var(--muted)">${r.reason}</div>
-      <div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);margin-top:4px;">DRY RUN: ${r.dryRun?'YES':'NO'}</div>
-    `;
-    grid.appendChild(item);
-    setTimeout(() => {
-      item.style.opacity = '1';
-      item.style.transform = 'translateY(0)';
-    }, i * 200);
-  });
   
   btn.disabled = false; btn.textContent = 'Replay Traffic & Detect';
 };
