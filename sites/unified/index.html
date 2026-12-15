@@ -846,57 +846,69 @@ const projects = [
 
 // ── Three.js Visualizations ──
 function initProjectViz(slug, container){
-  if(!container) return;
+  if(!container) {
+    console.error('initProjectViz: container not found', slug);
+    return;
+  }
+  if(typeof THREE === 'undefined') {
+    container.innerHTML = '<div style="padding:20px;color:#ef4444;font-family:monospace;text-align:center;">Three.js failed to load</div>';
+    return;
+  }
   container.innerHTML = '';
   container.classList.add('loading');
   
-  const width = container.clientWidth;
-  const height = container.clientHeight || 200;
-  
-  const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
-  renderer.setSize(width, height);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  container.appendChild(renderer.domElement);
-  
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(50, width/height, 0.1, 100);
-  camera.position.set(0, 0, 15);
-  
-  const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
-  controls.enablePan = false;
-  controls.enableZoom = false;
-  controls.autoRotate = true;
-  controls.autoRotateSpeed = 0.3;
-  
-  createProjectScene(slug, scene);
-  
-  // Better lighting for visibility
-  const ambient = new THREE.AmbientLight(0xffffff, 0.8);
-  scene.add(ambient);
-  const dirLight = new THREE.DirectionalLight(0xffffff, 0.6);
-  dirLight.position.set(5, 10, 7);
-  scene.add(dirLight);
-  const fillLight = new THREE.DirectionalLight(0xffffff, 0.3);
-  fillLight.position.set(-5, -5, -5);
-  scene.add(fillLight);
-  
-  function animate(){
-    requestAnimationFrame(animate);
-    controls.update();
-    renderer.render(scene, camera);
+  try {
+    const width = container.clientWidth || 300;
+    const height = container.clientHeight || 200;
+    
+    const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+    renderer.setSize(width, height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    container.appendChild(renderer.domElement);
+    
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(50, width/height, 0.1, 100);
+    camera.position.set(0, 0, 15);
+    
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.enablePan = false;
+    controls.enableZoom = false;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.3;
+    
+    createProjectScene(slug, scene);
+    
+    // Better lighting for visibility
+    const ambient = new THREE.AmbientLight(0xffffff, 0.8);
+    scene.add(ambient);
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.6);
+    dirLight.position.set(5, 10, 7);
+    scene.add(dirLight);
+    const fillLight = new THREE.DirectionalLight(0xffffff, 0.3);
+    fillLight.position.set(-5, -5, -5);
+    scene.add(fillLight);
+    
+    function animate(){
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+    
+    container.classList.remove('loading');
+    
+    window.addEventListener('resize',()=>{
+      const w = container.clientWidth || 300;
+      const h = container.clientHeight || 200;
+      camera.aspect = w/h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+  } catch(e) {
+    console.error('initProjectViz error:', e);
+    container.innerHTML = `<div style="padding:20px;color:#ef4444;font-family:monospace;text-align:center;font-size:12px;">3D Error: ${e.message}</div>`;
   }
-  animate();
-  
-  container.classList.remove('loading');
-  
-  window.addEventListener('resize',()=>{
-    const w = container.clientWidth;
-    const h = container.clientHeight || 200;
-    camera.aspect = w/h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
-  });
 }
 
 function createProjectScene(slug, scene){
@@ -1358,6 +1370,10 @@ function runDemo(id){
   if(!p) return;
   showProjectDemo(id);
 }
+
+// Expose to global scope for onclick handlers (module scripts don't auto-export)
+window.runDemo = runDemo;
+window.showProjectDemo = showProjectDemo;
 
 // ── Initialize ──
 function init(){
