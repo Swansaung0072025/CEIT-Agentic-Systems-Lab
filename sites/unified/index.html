@@ -818,11 +818,18 @@ footer{
   </footer>
 </div>
 
-<!-- Three.js from CDN - loaded before module script -->
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js"></script>
-
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
 <script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
 // ── Project Data ──
 const projects = [
   {id:1,slug:'infrastructure-incident',title:'Infrastructure & Incident Response',icon:'🔧',desc:'Multi-agent SRE platform: Triage→Diagnostics→RCA→Remediation→Reporting. Prometheus-style metrics, Git patches, postmortems.',tags:['SRE','Agents','Git','Prometheus'],color:'#000000',demoTitle:'Inject Outage & Run Pipeline',demoDesc:'Simulate a service outage and watch the 5-agent pipeline respond in real time with animated timeline and metrics.'},
@@ -837,15 +844,12 @@ const projects = [
   {id:10,slug:'compiler-tuner',title:'Compiler Flag & Performance Tuner',icon:'⚙️',desc:'C benchmarking across GCC/clang flags (-O0..-O3, unroll, vectorize), median runtime, checksum verification.',tags:['C','GCC','Benchmark','Performance'],color:'#000000',demoTitle:'Run Benchmark Suite',demoDesc:'Compile C workload across 6 flag configurations, visualize benchmark bars, speedup chart, and performance metrics.'}
 ];
 
-// Global Three.js references (loaded from CDN scripts)
-const THREE = window.THREE;
-const OrbitControls = THREE.OrbitControls;
-
 // ── Three.js Visualizations ──
 function initProjectViz(slug, container){
   if(!container) return;
-  // Clear container
   container.innerHTML = '';
+  container.classList.add('loading');
+  
   const width = container.clientWidth;
   const height = container.clientHeight || 200;
   
@@ -867,11 +871,15 @@ function initProjectViz(slug, container){
   
   createProjectScene(slug, scene);
   
-  const ambient = new THREE.AmbientLight(0xffffff, 0.6);
+  // Better lighting for visibility
+  const ambient = new THREE.AmbientLight(0xffffff, 0.8);
   scene.add(ambient);
-  const dirLight = new THREE.DirectionalLight(0x000000, 0.8);
+  const dirLight = new THREE.DirectionalLight(0xffffff, 0.6);
   dirLight.position.set(5, 10, 7);
   scene.add(dirLight);
+  const fillLight = new THREE.DirectionalLight(0xffffff, 0.3);
+  fillLight.position.set(-5, -5, -5);
+  scene.add(fillLight);
   
   function animate(){
     requestAnimationFrame(animate);
@@ -879,6 +887,8 @@ function initProjectViz(slug, container){
     renderer.render(scene, camera);
   }
   animate();
+  
+  container.classList.remove('loading');
   
   window.addEventListener('resize',()=>{
     const w = container.clientWidth;
@@ -961,7 +971,7 @@ function createPipelineScene(scene){
     group.add(box);
     if(i<4){
       const arrowGeo = new THREE.ConeGeometry(0.3, 0.8, 8);
-      const arrow = new THREE.Mesh(arrowGeo, new THREE.MeshStandardMaterial({color:0x666666}));
+      const arrow = new THREE.Mesh(arrowGeo, new THREE.MeshStandardMaterial({color:0x333333}));
       arrow.position.set((i-1.5)*3.2, 0, 0);
       arrow.rotation.z = -Math.PI/2;
       group.add(arrow);
@@ -981,7 +991,7 @@ function createNetworkScene(scene){
     const r = 5;
     const pos = new THREE.Vector3(Math.cos(angle)*r, Math.sin(angle)*r, 0);
     
-    const node = new THREE.Mesh(new THREE.SphereGeometry(0.5,16,16), new THREE.MeshStandardMaterial({color:0x3b82f6}));
+    const node = new THREE.Mesh(new THREE.SphereGeometry(0.5,16,16), new THREE.MeshStandardMaterial({color:0x3b82f6, metalness:0.2, roughness:0.5}));
     node.position.copy(pos);
     scene.add(node);
     
@@ -1007,6 +1017,12 @@ function createIoTScene(scene){
     box.position.copy(n.pos);
     scene.add(box);
     
+    const edges = new THREE.EdgesGeometry(new THREE.BoxGeometry(1.5,1.5,1.5));
+    const edgeMat = new THREE.LineBasicMaterial({color:0x000000, transparent:true, opacity:0.3});
+    const edgeMesh = new THREE.LineSegments(edges, edgeMat);
+    edgeMesh.position.copy(n.pos);
+    scene.add(edgeMesh);
+    
     const sprite = makeTextSprite(n.type);
     sprite.position.set(n.pos.x, n.pos.y+1.2, n.pos.z);
     scene.add(sprite);
@@ -1029,6 +1045,12 @@ function createFirmwareScene(scene){
     box.position.set((col-1.5)*2.5, 1-row*1.2, 0);
     grid.add(box);
     
+    const edges = new THREE.EdgesGeometry(new THREE.BoxGeometry(2.2, 0.8, 1));
+    const edgeMat = new THREE.LineBasicMaterial({color:0x000000, transparent:true, opacity:0.3});
+    const edgeMesh = new THREE.LineSegments(edges, edgeMat);
+    edgeMesh.position.set((col-1.5)*2.5, 1-row*1.2, 0);
+    grid.add(edgeMesh);
+    
     const sprite = makeTextSprite(name, 0.8);
     sprite.position.set((col-1.5)*2.5, 1-row*1.2-0.6, 0);
     grid.add(sprite);
@@ -1040,9 +1062,14 @@ function createALUScene(scene){
   const alu = new THREE.Mesh(new THREE.BoxGeometry(3, 2, 1.5), new THREE.MeshStandardMaterial({color:0x14141f, metalness:0.3, roughness:0.4}));
   scene.add(alu);
   
+  const aluEdges = new THREE.EdgesGeometry(new THREE.BoxGeometry(3, 2, 1.5));
+  const aluEdgeMat = new THREE.LineBasicMaterial({color:0x000000, transparent:true, opacity:0.3});
+  const aluEdgeMesh = new THREE.LineSegments(aluEdges, aluEdgeMat);
+  scene.add(aluEdgeMesh);
+  
   const inputs = ['A[7:0]','B[7:0]','OP[2:0]'];
   inputs.forEach((name,i)=>{
-    const box = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.6, 0.8), new THREE.MeshStandardMaterial({color:0x3b82f6}));
+    const box = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.6, 0.8), new THREE.MeshStandardMaterial({color:0x3b82f6, metalness:0.2, roughness:0.5}));
     box.position.set(-4, 1.5-i*0.9, 0);
     scene.add(box);
     const sprite = makeTextSprite(name, 0.6);
@@ -1057,7 +1084,7 @@ function createALUScene(scene){
   
   const outputs = ['RESULT[7:0]','ZERO','CARRY'];
   outputs.forEach((name,i)=>{
-    const box = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.6, 0.8), new THREE.MeshStandardMaterial({color:0x22c55e}));
+    const box = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.6, 0.8), new THREE.MeshStandardMaterial({color:0x22c55e, metalness:0.2, roughness:0.5}));
     box.position.set(4, 1.5-i*0.9, 0);
     scene.add(box);
     const sprite = makeTextSprite(name, 0.6);
@@ -1083,6 +1110,12 @@ function createDBScene(scene){
     bar.position.set((i-0.5)*2.5, c.height/2-1, 0);
     group.add(bar);
     
+    const edges = new THREE.EdgesGeometry(new THREE.BoxGeometry(1.5, c.height, 1));
+    const edgeMat = new THREE.LineBasicMaterial({color:0x000000, transparent:true, opacity:0.3});
+    const edgeMesh = new THREE.LineSegments(edges, edgeMat);
+    edgeMesh.position.set((i-0.5)*2.5, c.height/2-1, 0);
+    group.add(edgeMesh);
+    
     const sprite = makeTextSprite(`${c.name}\n${c.height*50}ms`, 0.8);
     sprite.position.set((i-0.5)*2.5, -2.5, 0);
     group.add(sprite);
@@ -1103,6 +1136,12 @@ function createPentestScene(scene){
     box.position.x = (i-1)*3.5;
     scene.add(box);
     
+    const edges = new THREE.EdgesGeometry(new THREE.BoxGeometry(2.5, 3, 1));
+    const edgeMat = new THREE.LineBasicMaterial({color:0x000000, transparent:true, opacity:0.3});
+    const edgeMesh = new THREE.LineSegments(edges, edgeMat);
+    edgeMesh.position.x = (i-1)*3.5;
+    scene.add(edgeMesh);
+    
     const sprite = makeTextSprite(p.name, 1);
     sprite.position.set((i-1)*3.5, 2, 0);
     scene.add(sprite);
@@ -1115,7 +1154,7 @@ function createPentestScene(scene){
   });
   
   for(let i=0;i<2;i++){
-    const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.8, 8), new THREE.MeshStandardMaterial({color:0x666666}));
+    const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.8, 8), new THREE.MeshStandardMaterial({color:0x333333}));
     arrow.position.set((i-0.5)*3.5, -1.8, 0);
     arrow.rotation.z = -Math.PI/2;
     scene.add(arrow);
@@ -1155,6 +1194,12 @@ function createVoiceScene(scene){
     box.position.copy(s.pos);
     scene.add(box);
     
+    const edges = new THREE.EdgesGeometry(new THREE.BoxGeometry(2.5, 1.5, 1));
+    const edgeMat = new THREE.LineBasicMaterial({color:0x000000, transparent:true, opacity:0.3});
+    const edgeMesh = new THREE.LineSegments(edges, edgeMat);
+    edgeMesh.position.copy(s.pos);
+    scene.add(edgeMesh);
+    
     const sprite = makeTextSprite(s.name, 0.7);
     sprite.position.set(s.pos.x, s.pos.y+1.2, 0);
     scene.add(sprite);
@@ -1178,11 +1223,11 @@ function createVoiceScene(scene){
 function createCompilerScene(scene){
   const configs = [
     {name:'-O0', h:3, c:0x666666},
-    {name:'-O1', h:2.3, c:'#888'},
-    {name:'-O2', h:1.8, c:'#aaa'},
-    {name:'-O3', h:1.6, c:'#3b82f6'},
-    {name:'-O2+unroll', h:1.5, c:'#2563eb'},
-    {name:'-O3+vec', h:1.3, c:'#22c55e'}
+    {name:'-O1', h:2.3, c:0x888888},
+    {name:'-O2', h:1.8, c:0xaaaaaa},
+    {name:'-O3', h:1.6, c:0x3b82f6},
+    {name:'-O2+unroll', h:1.5, c:0x2563eb},
+    {name:'-O3+vec', h:1.3, c:0x22c55e}
   ];
   
   const group = new THREE.Group();
@@ -1190,6 +1235,12 @@ function createCompilerScene(scene){
     const bar = new THREE.Mesh(new THREE.BoxGeometry(0.8, c.h, 0.8), new THREE.MeshStandardMaterial({color:c.c, metalness:0.3, roughness:0.4}));
     bar.position.set((i-2.5)*1.2, c.h/2-1.5, 0);
     group.add(bar);
+    
+    const edges = new THREE.EdgesGeometry(new THREE.BoxGeometry(0.8, c.h, 0.8));
+    const edgeMat = new THREE.LineBasicMaterial({color:0x000000, transparent:true, opacity:0.3});
+    const edgeMesh = new THREE.LineSegments(edges, edgeMat);
+    edgeMesh.position.set((i-2.5)*1.2, c.h/2-1.5, 0);
+    group.add(edgeMesh);
     
     const sprite = makeTextSprite(`${c.name}\n${c.h.toFixed(1)}`, 0.6);
     sprite.position.set((i-2.5)*1.2, -2, 0);
@@ -1266,12 +1317,11 @@ function renderDemos(){
     </article>
   `).join('');
   
-  // Initialize ALL visualizations immediately
-  projects.forEach(p => {
+  // Initialize ALL visualizations immediately with stagger
+  projects.forEach((p, idx) => {
     const container = document.getElementById(`demo-viz-${p.slug}`);
     if(container) {
-      // Small delay to ensure DOM is ready
-      setTimeout(() => initProjectViz(`demo-${p.slug}`, container), 100);
+      setTimeout(() => initProjectViz(`demo-${p.slug}`, container), 100 + idx * 50);
     }
   });
 }
