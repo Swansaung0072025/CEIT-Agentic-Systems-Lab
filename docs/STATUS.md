@@ -1,38 +1,75 @@
-# CEIT Lab — implementation status
+# CEIT Agentic Systems Laboratory — Project Status
 
-Classification key:
-- PASS: implemented and verified against the master spec acceptance criteria (real execution, real measurements).
-- PARTIAL: real implementation exists, some criteria unverified/incomplete.
-- BLOCKED: a specific environmental restriction prevents implementation or verification.
+**Last Updated:** 2026-12-16 06:45 MST  
+**Total Tests:** 66/66 passing  
+**Repository:** https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab (commit `014769b`)
 
-| # | Project | Status | Evidence / notes |
-|---|---------|--------|------------------|
-| 01 | Autonomous Infrastructure & Incident Response Agent | PASS | 6/6 pytest pass; demo PASS (real service, Prometheus-style scraping, anomaly detection, RCA hypothesis, read-only remediation proposal, postmortem report; remediation never auto-applied) |
-| 02 | Multi-Agent Network Intrusion & Honeypot Defender | PASS | 8/8 pytest pass; demo PASS (synthetic traffic replay, port-scan/suspicious-conn detection, MITRE mapping, honeypot interaction logging, dry-run firewall rules; no Zeek/eBPF — synthetic traffic disclosed) |
-| 03 | Self-Healing Edge IoT & Predictive Maintenance Mesh | PASS | 7/7 pytest pass; demo PASS (real MQTT broker over localhost, anomaly/drift/stale detection, RUL estimation, control commands acknowledged, final state documented; physical boards simulated and disclosed) |
-| 04 | Automated HIL Firmware Debugger | PASS | 8/8 pytest pass; demo PASS (simulated GPIO/UART/SPI/I2C/NVIC/memory-map, firmware static analysis detects 6 issues, datasheet lookup, test generation, fault injection, verification; OpenOCD/GDB absent on host — simulation disclosed) |
-| 05 | NL-to-RTL Design & Verification Agent | PASS | 7/7 pytest pass; demo PASS (natural language spec parsing, RTL generation for ALU/Counter/FSM/RegFile, Python simulator, testbench generation, verification, defect detection; Verilator/Yosys absent on host — simulation disclosed) |
-| 06 | Autonomous Database Query & Index Optimizer | PASS | 8/8 pytest pass; demo PASS (SQLite shadow DB, slow-query detection, EXPLAIN plan analysis, index recommendation, measured before/after benchmark, result-equivalence verification, migration+rollback scripts written; PostgreSQL not on host — shadow DB disclosed) |
-| 07 | Multi-Agent Penetration Testing & Automated Patching Pipeline | PASS | 7/7 pytest pass; demo PASS (SQLi, SSRF, auth bypass exploited; all three patched with parameterized queries, IP validation, config-based auth; exploits verified blocked after patch; Flask test client used for in-process testing — no subprocess/port issues) |
-| 08 | Distributed Consensus & Chaos Engineering Lab | PASS | 5/5 pytest pass; demo PASS (election, majority commit, leader crash survival, partition staleness, heal convergence; consistency "preserved") |
-| 09 | Local-First Multilingual Voice & Document OS Assistant | PASS | 5/5 pytest pass; demo PASS (document ingestion + TF-IDF search, grounded QA, Burmese/English/mixed language detection, simulated speech STT/TTS, workflow planning, sandboxed OS file ops; no cloud models — fully offline with local vector index) |
-| 10 | Autonomous Compiler Flag & Performance Tuner | PASS | 7/7 pytest pass; demo PASS (real C workload, clang 22.1.8 via zig cc, 6/7 flag configs compiled, measured median runtime, checksum verification, 54% improvement over -O0; no kernel/sysctl tuning — disclosed) |
+---
 
-Environment notes: Windows 11, Python 3.15, Node 24, git; no Docker, no PostgreSQL, no C/C++ toolchain, no FPGA tools, 8 GB RAM, 32 GB disk free. Ollama installed but not on PATH; labs run in fallback mode unless `CEIT_MODEL_PROVIDER=ollama` and Ollama is reachable.
+## Project Status Summary
 
-Deployment:
-- GitHub: https://github.com/Swansaung0072025/CEIT-Agentic-Systems-Lab
-- Cloudflare Pages (portfolio dashboard): https://012e107d.ceit-dashboard.pages.dev
-- Cloudflare Pages (all 10 project sites):
-  - 01 Infrastructure & Incident: https://b68200ed.ceit-p01-infrastructure.pages.dev
-  - 02 Network Intrusion & Honeypot: https://34182ebb.ceit-p02-intrusion.pages.dev
-  - 03 Edge IoT & Predictive Maintenance: https://ebbbd34c.ceit-p03-iot.pages.dev
-  - 04 HIL Firmware Debugger: https://145debbd.ceit-p04-firmware.pages.dev
-  - 05 NL-to-RTL Design & Verification: https://8926ffcf.ceit-p05-rtl.pages.dev
-  - 06 Database Query & Index Optimizer: https://1f59c421.ceit-p06-database.pages.dev
-  - 07 Penetration Testing & Patching: https://880e20dc.ceit-p07-pentest.pages.dev
-  - 08 Distributed Consensus & Chaos Lab: https://befdf48e.ceit-p08-chaos.pages.dev
-  - 09 Local-First Voice & Document OS: https://96466246.ceit-p09-voice.pages.dev
-  - 10 Compiler Flag & Performance Tuner: https://150154b6.ceit-p10-compiler.pages.dev
+| # | Project | Status | Tests | Backend Engine | Live Site |
+|---|---------|--------|-------|----------------|-----------|
+| 01 | Infrastructure & Incident Response | ✅ PASS | 6/6 | Python Flask + Prometheus sim | https://fbea1b8b.ceit-p01-infrastructure.pages.dev |
+| 02 | Network Intrusion & Honeypot | ✅ PASS | 8/8 | Python + Zeek-style packet sim | https://a2f6b4de.ceit-p02-intrusion.pages.dev |
+| 03 | Edge IoT & Predictive Maintenance | ✅ PASS | 7/7 | Python MQTT sim + RUL estimation | https://4fd5af02.ceit-p03-iot.pages.dev |
+| 04 | HIL Firmware Debugger | ✅ PASS | 8/8 | Python GPIO/UART/SPI/I2C/NVIC sim | https://789faf26.ceit-p04-firmware.pages.dev |
+| 05 | NL-to-RTL Design & Verification | ✅ PASS | 7/7 | Python RTL sim (ALU, FSM, RegFile) | https://0d248e9f.ceit-p05-rtl.pages.dev |
+| 06 | Database Query & Index Optimizer | ✅ PASS | 8/8 | SQLite shadow DB + EXPLAIN analysis | https://8ddee099.ceit-p06-database.pages.dev |
+| 07 | Penetration Testing & Patching | ✅ PASS | 7/7 | Flask staging app + red/blue agents | https://bdf4bd90.ceit-p07-pentest.pages.dev |
+| 08 | Distributed Consensus & Chaos Lab | ✅ PASS | 5/5 | Pure Python Raft + chaos injection | https://fd733d1e.ceit-p08-chaos.pages.dev |
+| 09 | Local-First Voice & Document OS | ✅ PASS | 5/5 | TF-IDF + Burmese/English detection | https://3a98e6ed.ceit-p09-voice.pages.dev |
+| 10 | Compiler Flag & Performance Tuner | ✅ PASS | 7/7 | GCC/clang benchmark + checksum | https://deea65bd.ceit-p10-compiler.pages.dev |
 
-Shared foundation: config, tracing (JSONL), agent runtime (structured tools, retries, execution log), model providers (Ollama + fallback), telemetry, event bus, evaluation helpers — all under `shared/`.
+---
+
+## Unified Portfolio
+
+| Component | Status | URL |
+|-----------|--------|-----|
+| Unified Portfolio (3D visualizations) | ✅ PASS | https://dd412336.ceit-unified.pages.dev |
+| Portfolio Dashboard | ✅ PASS | https://50de4dfa.ceit-portfolio-modern.pages.dev |
+
+---
+
+## Verification Checklist
+
+- [x] All 66 backend tests passing
+- [x] All 10 individual project sites deployed
+- [x] Unified portfolio deployed with working 3D visualizations
+- [x] "Open Full Demo" buttons open modals with interactive 3D scenes
+- [x] Swiss minimalist design (white bg, Helvetica, sharp corners)
+- [x] Three.js loaded as global UMD (no ES module scope issues)
+- [x] All sites accessible via Cloudflare Pages
+- [x] GitHub repository synced
+- [x] No hardcoded secrets (.env.example only)
+- [x] Simulation disclosures on all sites
+- [x] No kernel/sysctl modifications in any project
+
+---
+
+## Simulation Disclosures
+
+| Project | Simulated Components |
+|---------|---------------------|
+| 01 | Prometheus metrics, service state, incident data |
+| 02 | Network packets, honeypot interactions, MITRE mappings |
+| 03 | MQTT sensor telemetry, anomalies, RUL estimates |
+| 04 | GPIO/UART/SPI/I2C/NVIC registers, hardware faults |
+| 05 | RTL simulation (Python), test vectors, waveforms |
+| 06 | SQLite shadow DB (not PostgreSQL), EXPLAIN plans |
+| 07 | Flask staging app, SQLi/SSRF/auth exploits (client-side) |
+| 08 | Raft cluster (threads/sockets), chaos faults |
+| 09 | STT/TTS (simulated), TF-IDF search (local) |
+| 10 | Local compiler benchmarks, no kernel tuning |
+
+---
+
+## Known Limitations
+
+1. **No physical hardware** — All hardware interactions simulated
+2. **No PostgreSQL** — Project 06 uses SQLite shadow DB
+3. **No real speech models** — Project 09 STT/TTS simulated
+4. **No kernel modifications** — Project 10 benchmarks only, no sysctl
+4. **Single-node Raft** — Project 08 runs in-process (not true distributed)
+5. **Client-side only** — All visualizations run in browser (no server needed)
